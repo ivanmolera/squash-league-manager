@@ -8,7 +8,6 @@ import {
   ChartNoAxesColumnIncreasing,
   ClipboardCheck,
   Flag,
-  House,
   ListOrdered,
   Settings2,
   Trophy,
@@ -21,11 +20,10 @@ import {
 type NavigationItem = {
   href: string;
   label: string;
-  section: "home" | "players" | "clubs" | "bookings" | "openMatches" | "leagues" | "tournaments" | "results" | "rankings" | "federations" | "profile";
+  section: "players" | "clubs" | "bookings" | "openMatches" | "leagues" | "tournaments" | "results" | "rankings" | "federations" | "profile";
 };
 
 const navigationIcons: Record<NavigationItem["section"], LucideIcon> = {
-  home: House,
   profile: UserRound,
   players: UsersRound,
   clubs: Building2,
@@ -40,7 +38,6 @@ const navigationIcons: Record<NavigationItem["section"], LucideIcon> = {
 
 function isCurrentSection(pathname: string, item: NavigationItem, profileHref?: string) {
   const { section } = item;
-  if (section === "home") return pathname === "/";
   if (section === "profile") return pathname === item.href || pathname.startsWith(`${item.href}/`);
   if (section === "players") return pathname.startsWith("/admin/players") || (pathname.startsWith("/players/") && !(profileHref && (pathname === profileHref || pathname.startsWith(`${profileHref}/`))));
   if (section === "clubs") return pathname.startsWith("/admin/clubs") || pathname.startsWith("/clubs/") || pathname.startsWith("/teams/");

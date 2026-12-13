@@ -126,6 +126,16 @@ export default async function Home() {
         <div className="home-courts">{featuredClubs.map(courtCard)}</div>
       </section>}
 
+      {clubs.some((club) => club.logoUrl) ? (
+        <section className="home-club-strip" aria-label={t.clubLogos}>
+          {clubs.filter((club) => club.logoUrl).map((club) => (
+            <Link href={`/clubs/${club.id}`} key={club.id} title={club.name}>
+              <ClubCrest logoUrl={club.logoUrl} clubName={club.name} size="tiny" />
+            </Link>
+          ))}
+        </section>
+      ) : null}
+
       <section className="module-grid" aria-label={t.publicAccess}>
         {modules.map((module) => {
           const Icon = module.icon;
@@ -138,16 +148,6 @@ export default async function Home() {
           );
         })}
       </section>
-
-      {clubs.some((club) => club.logoUrl) ? (
-        <section className="home-club-strip" aria-label={t.clubLogos}>
-          {clubs.filter((club) => club.logoUrl).map((club) => (
-            <Link href={`/clubs/${club.id}`} key={club.id} title={club.name}>
-              <ClubCrest logoUrl={club.logoUrl} clubName={club.name} size="tiny" />
-            </Link>
-          ))}
-        </section>
-      ) : null}
 
       <HomeTournamentCarousel slides={slides} title={t.featuredTournaments} posterLabel={t.poster} />
 

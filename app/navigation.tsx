@@ -21,7 +21,6 @@ export async function Navigation() {
   const isAdmin = Boolean(currentUser?.roles.some((role) => role.role === "admin"));
   const isFederationManager = Boolean(currentUser?.roles.some((role) => role.role === "manager_fed"));
   const links = [
-    { href: "/", label: t.home, section: "home" as const },
     ...(currentUser ? [{ href: currentUser.player ? `/players/${currentUser.player.id}` : "/players/me", label: t.myProfile, section: "profile" as const }] : []),
     { href: "/admin/players", label: t.players, section: "players" as const },
     { href: "/admin/clubs", label: t.clubs, section: "clubs" as const },
@@ -42,7 +41,7 @@ export async function Navigation() {
 
   return (
     <nav className={`nav${isAdmin || isFederationManager ? " nav-has-settings" : ""}`}>
-      <Link className="nav-brand" href="/" aria-label="SquashFlow">Squash<span>Flow</span><i aria-hidden="true" /></Link>
+      <Link className="nav-brand" href="/" aria-label={`SquashFlow: ${t.home}`}>Squash<span>Flow</span><i aria-hidden="true" /></Link>
       <NavigationLinks items={links} />
       <MobileNavigation items={links} quickItems={quickItems} moreLabel={t.more} quickNavLabel={t.quickNav} />
       <div className="nav-actions">
