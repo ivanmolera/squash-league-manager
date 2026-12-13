@@ -18,7 +18,8 @@ confirmation, with its own teal/coral palette and existing light/dark themes. Th
 map is initially collapsed on mobile. Login is requested after selection; both
 password login and Google login preserve the booking destination using an allowlist.
 
-The home page samples four different playable clubs on every request. Its totals
+The home page samples up to four different clubs with online bookings enabled and
+usable court inventory on every request. Disabling bookings hides the selection. Its totals
 and link to the full catalogue still cover every eligible club. Catalogue cards
 display the club's own crest when available. City photo attributions are linked
 beside SquashFlow in the shared footer at `/photo-credits`.
