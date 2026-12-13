@@ -1,0 +1,2269 @@
+[
+  {
+    "id": "c01",
+    "name": "Pavelló Municipal de Riu Clar",
+    "city": "Tarragona",
+    "province": "Tarragona",
+    "address": "Carrer B, 10A, 43006 Tarragona (barri Riu Clar / Icomar)",
+    "availableCourts": 2,
+    "latitude": 41.119745,
+    "longitude": 1.222177,
+    "phone": "+34 977 551 315",
+    "websiteUrl": "https://www.facebook.com/profile.php?id=100057590284165#",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c01-6fb29109f3129bdb.webp",
+        "alt": "Pavelló Municipal de Riu Clar · Pista",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c01-611de465614ab51a.webp",
+        "alt": "Pavelló Municipal de Riu Clar · Vista general · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c01-acd91d3f1cc8bdf4.webp",
+        "alt": "Pavelló Municipal de Riu Clar · Vista general · pista 2",
+        "court": "2"
+      },
+      {
+        "url": "/courts/c01-a01db3d5178b6901.webp",
+        "alt": "Pavelló Municipal de Riu Clar · Vista inversa · pista 2",
+        "court": "2"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c02",
+    "name": "Gimnàs Gent d’Or",
+    "city": "Valls",
+    "province": "Tarragona",
+    "address": "Ctra. Del Pla de Santa Maria 85 – 43800 Valls (Tarragona)",
+    "availableCourts": 2,
+    "latitude": 41.295465,
+    "longitude": 1.256073,
+    "phone": "+34 977 605 458",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c02-688d1217d34451be.webp",
+        "alt": "Gimnàs Gent d’Or · Pista",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c02-a35c016deccc243c.webp",
+        "alt": "Gimnàs Gent d’Or · Vista general · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c02-49ecdeef61fec017.webp",
+        "alt": "Gimnàs Gent d’Or · Vista inversa · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c02-c19179866b5dbf13.webp",
+        "alt": "Gimnàs Gent d’Or · Vista general · pista 2",
+        "court": "2"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c03",
+    "name": "Tipi Park · Club Esportiu Esquaix Costa Brava",
+    "city": "Santa Cristina d’Aro",
+    "province": "Girona",
+    "address": "Ctra. De Santa Cristina d’Aro a Platja d’Aro, km 2 17246-Santa Cristina d’Aro",
+    "availableCourts": 5,
+    "latitude": 41.812547,
+    "longitude": 3.019191,
+    "phone": "+34 972 837 712",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c03-d41fa63d4a6f4d29.webp",
+        "alt": "Tipi Park · Club Esportiu Esquaix Costa Brava · Vista general de l’aparcament",
+        "court": null
+      },
+      {
+        "url": "/courts/c03-a1eccca3213fb8fb.webp",
+        "alt": "Tipi Park · Club Esportiu Esquaix Costa Brava · Vista general de l’edifici",
+        "court": null
+      },
+      {
+        "url": "/courts/c03-47e053058d7be9f3.webp",
+        "alt": "Tipi Park · Club Esportiu Esquaix Costa Brava · Vista general de l’entrada",
+        "court": null
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2 · ús alternatiu",
+        "availability": "none"
+      },
+      {
+        "id": "3",
+        "name": "Pista 3",
+        "availability": "full"
+      },
+      {
+        "id": "4",
+        "name": "Pista 4",
+        "availability": "full"
+      },
+      {
+        "id": "5",
+        "name": "Pista 5",
+        "availability": "full"
+      },
+      {
+        "id": "6",
+        "name": "Pista 6",
+        "availability": "full"
+      },
+      {
+        "id": "7",
+        "name": "Pista 7 · ús alternatiu",
+        "availability": "none"
+      },
+      {
+        "id": "8",
+        "name": "Pista 8 · ús alternatiu",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "c04",
+    "name": "Servei d’Activitat Física · UAB",
+    "city": "Cerdanyola del Vallès",
+    "province": "Barcelona",
+    "address": "Campus de la UAB, s/n 08193 Bellaterra (Barcelona)",
+    "availableCourts": 3,
+    "latitude": 41.499264,
+    "longitude": 2.109713,
+    "phone": "+34 935 811 934",
+    "websiteUrl": "https://uab.deporsite.net/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c04-307e51c4e9db0c67.webp",
+        "alt": "Servei d’Activitat Física · UAB · Vista superior · pista 2",
+        "court": "2"
+      },
+      {
+        "url": "/courts/c04-2914e78466175165.webp",
+        "alt": "Servei d’Activitat Física · UAB · Vista inversa · pista 4",
+        "court": "4"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1 · ús alternatiu",
+        "availability": "none"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      },
+      {
+        "id": "3",
+        "name": "Pista 3",
+        "availability": "full"
+      },
+      {
+        "id": "4",
+        "name": "Pista 4",
+        "availability": "full"
+      },
+      {
+        "id": "5",
+        "name": "Pista 5 · ús alternatiu",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "c05",
+    "name": "DiR Rocafort",
+    "city": "Barcelona",
+    "province": "Barcelona",
+    "address": "Carrer de Floridablanca, 41 - 08015 Barcelona",
+    "availableCourts": 4,
+    "latitude": 41.37737,
+    "longitude": 2.156785,
+    "phone": "+34 934 264 717",
+    "websiteUrl": "https://www.esportiurocafort.com/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c05-c982747e5fe875be.webp",
+        "alt": "DiR Rocafort · Zona d’escalfament de la pista 6",
+        "court": "6"
+      }
+    ],
+    "courts": [
+      {
+        "id": "4",
+        "name": "Pista 4",
+        "availability": "full"
+      },
+      {
+        "id": "5",
+        "name": "Pista 5",
+        "availability": "full"
+      },
+      {
+        "id": "6",
+        "name": "Pista 6 · ús alternatiu",
+        "availability": "none"
+      },
+      {
+        "id": "10",
+        "name": "Pista 10",
+        "availability": "full"
+      },
+      {
+        "id": "11",
+        "name": "Pista 11",
+        "availability": "full"
+      },
+      {
+        "id": "alt",
+        "name": "Un altre espai recuperable",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "c06",
+    "name": "Bonasport",
+    "city": "Barcelona",
+    "province": "Barcelona",
+    "address": "Vistabella 11 – 08022 Barcelona",
+    "availableCourts": 3,
+    "latitude": 41.411233,
+    "longitude": 2.129546,
+    "phone": "+34 932 541 500",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c06-f6b36baefbca56e9.webp",
+        "alt": "Bonasport · Vista general de la pista d’esquaix",
+        "court": null
+      },
+      {
+        "url": "/courts/c06-6879714bc7340148.webp",
+        "alt": "Bonasport · Vista general de la pista d’esquaix",
+        "court": null
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      },
+      {
+        "id": "3",
+        "name": "Pista 3",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c07",
+    "name": "Club Natació Sant Andreu",
+    "city": "Barcelona",
+    "province": "Barcelona",
+    "address": "Rambla de Fabra i Puig 47, 08030, Barcelona",
+    "availableCourts": 3,
+    "latitude": 41.430125,
+    "longitude": 2.186622,
+    "phone": "+34 933 456 789",
+    "websiteUrl": "https://www.cnsantandreu.com/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c07-845e568c519d0983.webp",
+        "alt": "Club Natació Sant Andreu · Vista general · pista 2",
+        "court": "2"
+      },
+      {
+        "url": "/courts/c07-14e4a295c4371489.webp",
+        "alt": "Club Natació Sant Andreu · Vista general · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c07-2de4b2f0b89e90d7.webp",
+        "alt": "Club Natació Sant Andreu · Vista inversa · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c07-e3c5b12d92a94a0a.webp",
+        "alt": "Club Natació Sant Andreu · Vista general · pista 3",
+        "court": "3"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "none"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      },
+      {
+        "id": "3",
+        "name": "Pista 3",
+        "availability": "full"
+      },
+      {
+        "id": "4",
+        "name": "Pista 4",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c08",
+    "name": "Squash 4",
+    "city": "Terrassa",
+    "province": "Barcelona",
+    "address": "Carrer de la Rasa 72, 08221 Terrassa (Barcelona)",
+    "availableCourts": 4,
+    "latitude": 41.564235,
+    "longitude": 2.009723,
+    "phone": "+34 937 889 008",
+    "websiteUrl": "https://squash4.com/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c08-ba51dd74da767a02.webp",
+        "alt": "Squash 4 · Vista de la pista",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c08-0bc3b0122d2949f0.webp",
+        "alt": "Squash 4 · Vista general · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c08-14cec05921f7dee0.webp",
+        "alt": "Squash 4 · Vista inversa · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c08-10f735571a940678.webp",
+        "alt": "Squash 4 · Vista general · pista 2",
+        "court": "2"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      },
+      {
+        "id": "3",
+        "name": "Pista 3",
+        "availability": "full"
+      },
+      {
+        "id": "4",
+        "name": "Pista 4",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c09",
+    "name": "GEiEG · Grup Excursionista i Esportiu Gironí",
+    "city": "Girona",
+    "province": "Girona",
+    "address": "Carrer de l’Esport 16 – 17007 Girona",
+    "availableCourts": 2,
+    "latitude": 41.994428,
+    "longitude": 2.821382,
+    "phone": "+34 972 201 047",
+    "websiteUrl": "https://geieg.cat/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c09-8ac4c674428d9c30.webp",
+        "alt": "GEiEG · Grup Excursionista i Esportiu Gironí · Vista de la pista",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c09-da68d7e38785dd5a.webp",
+        "alt": "GEiEG · Grup Excursionista i Esportiu Gironí · Vista general · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c09-66dffa5e5cd23953.webp",
+        "alt": "GEiEG · Grup Excursionista i Esportiu Gironí · Vista inversa · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c09-850347e0c45a5171.webp",
+        "alt": "GEiEG · Grup Excursionista i Esportiu Gironí · Vista general · pista 2",
+        "court": "2"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c10",
+    "name": "Esquaix Marconi",
+    "city": "Terrassa",
+    "province": "Barcelona",
+    "address": "Carrer Marconi 240 – 08224 Terrassa (Barcelona)",
+    "availableCourts": 4,
+    "latitude": 41.562684,
+    "longitude": 1.99917,
+    "phone": "+34 933 079 560",
+    "websiteUrl": "https://www.squash.cat/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c10-1897e596059af2b4.webp",
+        "alt": "Esquaix Marconi · Vista superior de la pista 1",
+        "court": "1"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      },
+      {
+        "id": "3",
+        "name": "Pista 3",
+        "availability": "full"
+      },
+      {
+        "id": "4",
+        "name": "Pista 4",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c11",
+    "name": "Metropolitan Galileo",
+    "city": "Barcelona",
+    "province": "Barcelona",
+    "address": "Carrer Galileu 186 – 08028 – Barcelona",
+    "availableCourts": 2,
+    "latitude": 41.381655,
+    "longitude": 2.13342,
+    "phone": "+34 934 905 040",
+    "websiteUrl": "https://clubmetropolitan.com/club/barcelona/galileo/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c11-0820f518a3476a3a.webp",
+        "alt": "Metropolitan Galileo · Vista general · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c11-5691f26c08bc3fa5.webp",
+        "alt": "Metropolitan Galileo · Vista inversa · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c11-8c28ceb8d4b26269.webp",
+        "alt": "Metropolitan Galileo · Vista general · pista 2",
+        "court": "2"
+      },
+      {
+        "url": "/courts/c11-5179d22327aa1bb8.webp",
+        "alt": "Metropolitan Galileo · Vista inversa · pista 2",
+        "court": "2"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c12",
+    "name": "Club Tennis Mora",
+    "city": "Sant Andreu de Llavaneres",
+    "province": "Barcelona",
+    "address": "Camí de Can Pi 10, 08392, Sant Andreu de Llavaneres",
+    "availableCourts": 1,
+    "latitude": 41.563988,
+    "longitude": 2.497665,
+    "phone": "+34 937 926 371",
+    "websiteUrl": "https://clubtennismora.com/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c12-6134b667ad4dd5c3.webp",
+        "alt": "Club Tennis Mora · Vista de la pista en sentit invers",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c12-7725b77bf50e2ccf.webp",
+        "alt": "Club Tennis Mora · Vista general de la pista",
+        "court": "1"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c13",
+    "name": "Pavelló de Casagemes",
+    "city": "Badalona",
+    "province": "Barcelona",
+    "address": "Pl. de Casagemes, 12-14 - 08911 Badalona",
+    "availableCourts": 4,
+    "latitude": 41.45379,
+    "longitude": 2.256235,
+    "phone": "+34 934 644 736",
+    "websiteUrl": "https://equipaments.esport.gencat.cat/ceeree/equipaments/26166",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c13-ba5d9de00f305b02.webp",
+        "alt": "Pavelló de Casagemes · Vista · pista 4",
+        "court": "4"
+      },
+      {
+        "url": "/courts/c13-4f6e3bf9ea2ac68f.webp",
+        "alt": "Pavelló de Casagemes · Vista inversa · pista 4",
+        "court": "4"
+      },
+      {
+        "url": "/courts/c13-c70093653673063e.webp",
+        "alt": "Pavelló de Casagemes · Vista general del poliesportiu",
+        "court": null
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      },
+      {
+        "id": "3",
+        "name": "Pista 3",
+        "availability": "full"
+      },
+      {
+        "id": "4",
+        "name": "Pista 4",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c14",
+    "name": "Club Esquaix Atlètic Castellet",
+    "city": "Sant Vicenç de Castellet",
+    "province": "Barcelona",
+    "address": "Alfons XIII s/n, Pavelló Esportiu, 08295 Sant Vicenç de Castellet",
+    "availableCourts": 2,
+    "latitude": 41.66235,
+    "longitude": 1.862826,
+    "phone": "+34 938 331 418",
+    "websiteUrl": "https://www.svc.cat/municipi/entitats/esportives/club-esquaix-atletic-castellet/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c14-676fd58549672385.webp",
+        "alt": "Club Esquaix Atlètic Castellet · Vista · pista 2",
+        "court": "2"
+      },
+      {
+        "url": "/courts/c14-ad2a57c47411d3cc.webp",
+        "alt": "Club Esquaix Atlètic Castellet · Vista inversa · pista 1",
+        "court": "1"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c15",
+    "name": "Escola Bergantí",
+    "city": "El Masnou",
+    "province": "Barcelona",
+    "address": "Carrer Fra Juníper Serra 46, 08320, El Masnou",
+    "availableCourts": 1,
+    "latitude": 41.485973,
+    "longitude": 2.320193,
+    "phone": "+34 935 554 950",
+    "websiteUrl": "https://www.escolaberganti.org/",
+    "restricted": true,
+    "photos": [
+      {
+        "url": "/courts/c15-893ec279af10c207.webp",
+        "alt": "Escola Bergantí · Vista general de la pista",
+        "court": "1"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c16",
+    "name": "Club Tennis Sabadell",
+    "city": "Sabadell",
+    "province": "Barcelona",
+    "address": "Prat de la Riba, 9, 08206 Sabadell, Barcelona",
+    "availableCourts": 3,
+    "latitude": 41.550283,
+    "longitude": 2.092767,
+    "phone": "+34 937 264 500",
+    "websiteUrl": "https://cts.cat/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c16-290856fb1b69c19f.webp",
+        "alt": "Club Tennis Sabadell · Vista inversa · pista 1",
+        "court": "1"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      },
+      {
+        "id": "3",
+        "name": "Pista 3",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c17",
+    "name": "Monday Tibidabo",
+    "city": "Barcelona",
+    "province": "Barcelona",
+    "address": "Carrer de Lluís Muntadas 8, 08035 – Barcelona",
+    "availableCourts": 1,
+    "latitude": 41.415493,
+    "longitude": 2.132711,
+    "phone": "+34 936 597 937",
+    "websiteUrl": "https://mymonday.es/ubicaciones/tibidabo/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c17-7a0dccf517791754.webp",
+        "alt": "Monday Tibidabo · Vista de la pista en sentit invers",
+        "court": "1"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c18",
+    "name": "Complex Esportiu Les Vernedes",
+    "city": "Montornès del Vallès",
+    "province": "Barcelona",
+    "address": "Gran Vial 3, 08170 – Montornès del Vallès (Barcelona)",
+    "availableCourts": null,
+    "latitude": 41.545996,
+    "longitude": 2.262757,
+    "phone": "+34 935 686 907",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "unknown"
+      }
+    ]
+  },
+  {
+    "id": "c19",
+    "name": "Club Natació Sabadell",
+    "city": "Sabadell",
+    "province": "Barcelona",
+    "address": "Carrer de Montcada 2, 08203 – Sabadell",
+    "availableCourts": 3,
+    "latitude": 41.544678,
+    "longitude": 2.117819,
+    "phone": "+34 937 484 400",
+    "websiteUrl": "https://nataciosabadell.es/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c19-3dfd58b6b3e0f56a.webp",
+        "alt": "Club Natació Sabadell · Vista general · pista 3",
+        "court": "3"
+      },
+      {
+        "url": "/courts/c19-0939cbc986221b48.webp",
+        "alt": "Club Natació Sabadell · Vista inversa · pista 2",
+        "court": "2"
+      },
+      {
+        "url": "/courts/c19-d49df91646fee538.webp",
+        "alt": "Club Natació Sabadell · Vista general · pista 3",
+        "court": "3"
+      },
+      {
+        "url": "/courts/c19-1af455bd04f91c1c.webp",
+        "alt": "Club Natació Sabadell · Vista inversa · pista 1",
+        "court": "1"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      },
+      {
+        "id": "3",
+        "name": "Pista 3",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c20",
+    "name": "Club Esportiu Mediterrani",
+    "city": "Barcelona",
+    "province": "Barcelona",
+    "address": "Carrer de Begur 44, 08028, Barcelona",
+    "availableCourts": 3,
+    "latitude": 41.373372,
+    "longitude": 2.130433,
+    "phone": "+34 934 315 855",
+    "websiteUrl": "https://clubesportiumediterrani.com",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c20-33f714188631dcad.webp",
+        "alt": "Club Esportiu Mediterrani · Vista general · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c20-affb5a5e4fce180f.webp",
+        "alt": "Club Esportiu Mediterrani · Vista general · pista 2",
+        "court": "2"
+      },
+      {
+        "url": "/courts/c20-54c8506eb2843983.webp",
+        "alt": "Club Esportiu Mediterrani · Vista general inversa · pista 2",
+        "court": "2"
+      },
+      {
+        "url": "/courts/c20-fdaef94c28d560a8.webp",
+        "alt": "Club Esportiu Mediterrani · Vista general inversa · pista 3",
+        "court": "3"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      },
+      {
+        "id": "3",
+        "name": "Pista 3",
+        "availability": "full"
+      },
+      {
+        "id": "4",
+        "name": "Pista 4 · ús alternatiu",
+        "availability": "none"
+      },
+      {
+        "id": "5",
+        "name": "Pista 5 · ús alternatiu",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "c21",
+    "name": "Arsenal Masculino",
+    "city": "Barcelona",
+    "province": "Barcelona",
+    "address": "Carrer de Pomaret 49, 08017, Barcelona",
+    "availableCourts": 2,
+    "latitude": 41.406592,
+    "longitude": 2.122154,
+    "phone": "+34 932 128 400",
+    "websiteUrl": "https://www.arsenalmasculino.com/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c21-c4877535950bcc90.webp",
+        "alt": "Arsenal Masculino · Unió de la paret lateral amb la frontal · pista 2",
+        "court": "2"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1 · ús alternatiu",
+        "availability": "none"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      },
+      {
+        "id": "3",
+        "name": "Pista 3",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c22",
+    "name": "Hewlett Packard Sant Cugat",
+    "city": "Sant Cugat del Vallès",
+    "province": "Barcelona",
+    "address": "Camí de Can Graells 1-21 (edifici BCN01) 08174 Sant Cugat del Vallès",
+    "availableCourts": 2,
+    "latitude": 41.492378,
+    "longitude": 2.065686,
+    "phone": null,
+    "websiteUrl": "https://www.hp.com/es-es/contact-hp/office-locations.html",
+    "restricted": true,
+    "photos": [
+      {
+        "url": "/courts/c22-62e91b0a6a14892e.webp",
+        "alt": "Hewlett Packard Sant Cugat · Vista general · pista B",
+        "court": "2"
+      },
+      {
+        "url": "/courts/c22-0194c6d90ad9293a.webp",
+        "alt": "Hewlett Packard Sant Cugat · Vista general · pista A",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c22-cf21520c3e911684.webp",
+        "alt": "Hewlett Packard Sant Cugat · Vista inversa · pista B",
+        "court": "2"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista A",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista B",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c23",
+    "name": "Sport Club La Mallola",
+    "city": "Esplugues de Llobregat",
+    "province": "Barcelona",
+    "address": "Carrer Rafael de Casanovas i Comes 3, 08950 Esplugues de Llobregat, Barcelona",
+    "availableCourts": 1,
+    "latitude": 41.380725,
+    "longitude": 2.084376,
+    "phone": "+34 933 726 503",
+    "websiteUrl": "http://www.sportclublamallola.com/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c23-68a59aef9fb28716.webp",
+        "alt": "Sport Club La Mallola · Vista general de l’espai de la pista",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c23-0a3cb315dfbbf687.webp",
+        "alt": "Sport Club La Mallola · Vista general del parquet",
+        "court": "1"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2 · ús alternatiu",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "c24",
+    "name": "Col·legi Jesús, Maria i Josep · Manyanet Sant Andreu",
+    "city": "Barcelona",
+    "province": "Barcelona",
+    "address": "Carrer Sant Sebastià 55, Barcelona",
+    "availableCourts": 2,
+    "latitude": 41.428465,
+    "longitude": 2.191418,
+    "phone": "+34 933 112 161",
+    "websiteUrl": "https://santandreu.manyanet.org/",
+    "restricted": true,
+    "photos": [
+      {
+        "url": "/courts/c24-28dde79dbc4dc8f7.webp",
+        "alt": "Col·legi Jesús, Maria i Josep · Manyanet Sant Andreu · Vista general · pista 2",
+        "court": "2"
+      },
+      {
+        "url": "/courts/c24-bad88980dd30c424.webp",
+        "alt": "Col·legi Jesús, Maria i Josep · Manyanet Sant Andreu · Vista general · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c24-671a96ad8eef4e24.webp",
+        "alt": "Col·legi Jesús, Maria i Josep · Manyanet Sant Andreu · Vista inversa · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c24-9e794a6fd83089ca.webp",
+        "alt": "Col·legi Jesús, Maria i Josep · Manyanet Sant Andreu · Vista general · pista 2",
+        "court": "2"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c25",
+    "name": "Club de Tenis Pineda Gavà",
+    "city": "Gavà",
+    "province": "Barcelona",
+    "address": "C-31 Km 184,300 sortida de Gavà. 08850 – GAVÀ (Barcelona)",
+    "availableCourts": 2,
+    "latitude": 41.270931,
+    "longitude": 2.018706,
+    "phone": "+34 936 330 643",
+    "websiteUrl": "https://tenispineda.com/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c25-a5b5f5f85c646411.webp",
+        "alt": "Club de Tenis Pineda Gavà · Vista des de dalt · pista 2",
+        "court": "2"
+      },
+      {
+        "url": "/courts/c25-bc646d44bdebc134.webp",
+        "alt": "Club de Tenis Pineda Gavà · Vista general · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c25-1ffbc6462e6df5fb.webp",
+        "alt": "Club de Tenis Pineda Gavà · Vista inversa · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c25-f03c33c5f7bf6970.webp",
+        "alt": "Club de Tenis Pineda Gavà · Vista general · pista 2",
+        "court": "2"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c26",
+    "name": "Club Natació Lleida",
+    "city": "Lleida",
+    "province": "Lleida",
+    "address": "Partida de Balàfia, 132, 25196 Lleida",
+    "availableCourts": 2,
+    "latitude": 41.642885,
+    "longitude": 0.618162,
+    "phone": "+34 973 243 788",
+    "websiteUrl": "https://www.clubnataciolleida.com/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c26-1ddddd3aa394094e.webp",
+        "alt": "Club Natació Lleida · Vista general · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c26-979f77e98dabcaad.webp",
+        "alt": "Club Natació Lleida · Vista inversa · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c26-5054349ff4afc399.webp",
+        "alt": "Club Natació Lleida · Vista general · pista 2",
+        "court": "2"
+      },
+      {
+        "url": "/courts/c26-f4c31889a668ae83.webp",
+        "alt": "Club Natació Lleida · Vista general · pista 2",
+        "court": "2"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c27",
+    "name": "Pavelló Municipal de Tàrrega",
+    "city": "Tàrrega",
+    "province": "Lleida",
+    "address": "Carrer de Joan Brossa, 25300, Tàrrega",
+    "availableCourts": 1,
+    "latitude": 41.645282,
+    "longitude": 1.146454,
+    "phone": "+34 973 312 935",
+    "websiteUrl": "https://www.tarrega.cat/la-ciutat/equipaments-i-instal-lacions/equipaments-esportius/pavello-municipal",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c27-750378af0b602bf7.webp",
+        "alt": "Pavelló Municipal de Tàrrega · Vista general · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c27-5e8bdcad5d73eb0b.webp",
+        "alt": "Pavelló Municipal de Tàrrega · Vista inversa · pista 1",
+        "court": "1"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2 · ús alternatiu",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "c28",
+    "name": "Esquaix Can Busqué",
+    "city": "Igualada",
+    "province": "Barcelona",
+    "address": "N-IIa 555, 08700, Igualada",
+    "availableCourts": 2,
+    "latitude": 41.5828,
+    "longitude": 1.634481,
+    "phone": "+34 938 030 106",
+    "websiteUrl": "https://www.canbusque.cat/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c28-771d0d8d31c53648.webp",
+        "alt": "Esquaix Can Busqué · Vista general · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c28-54edd391ba13fe1a.webp",
+        "alt": "Esquaix Can Busqué · Vista inversa · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c28-1bf01a142e8296eb.webp",
+        "alt": "Esquaix Can Busqué · Vista general · pista 2",
+        "court": "2"
+      },
+      {
+        "url": "/courts/c28-ebc2f18d468aba79.webp",
+        "alt": "Esquaix Can Busqué · Vista inversa · pista 2",
+        "court": "2"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c29",
+    "name": "Club Tennis Arenys de Mar",
+    "city": "Arenys de Mar",
+    "province": "Barcelona",
+    "address": "Rial de la Serp s/n – 08350 – Arenys de Mar",
+    "availableCourts": 1,
+    "latitude": 41.584476,
+    "longitude": 2.56271,
+    "phone": null,
+    "websiteUrl": "https://www.facebook.com/ctenisarenys/?_rdr",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c29-34a7a6f305f2a768.webp",
+        "alt": "Club Tennis Arenys de Mar · Vista general de la pista",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c29-36ee7faa488df891.webp",
+        "alt": "Club Tennis Arenys de Mar · Vista general de la pista",
+        "court": "1"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c30",
+    "name": "Tennis Sant Jordi",
+    "city": "Sant Feliu de Llobregat",
+    "province": "Barcelona",
+    "address": "Carretera de Sanson 85, 08980 – Sant Feliu de Llobregat",
+    "availableCourts": 3,
+    "latitude": 41.393754,
+    "longitude": 2.050449,
+    "phone": "+34 936 661 036",
+    "websiteUrl": "https://www.tennissantjordi.cat/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c30-debd4f013d42981c.webp",
+        "alt": "Tennis Sant Jordi · Vista inversa · pista 2",
+        "court": "2"
+      },
+      {
+        "url": "/courts/c30-3af6e2f642ba74c3.webp",
+        "alt": "Tennis Sant Jordi · Vista general · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c30-231f838d2d4ad581.webp",
+        "alt": "Tennis Sant Jordi · Vista general · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c30-5be8254287c26b10.webp",
+        "alt": "Tennis Sant Jordi · Vista inversa · pista 1",
+        "court": "1"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      },
+      {
+        "id": "3",
+        "name": "Pista 3",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c31",
+    "name": "Squash Malgrat",
+    "city": "Malgrat de Mar",
+    "province": "Barcelona",
+    "address": "Carrer Ausiàs March 7, 08380 – Malgrat de Mar (Barcelona)",
+    "availableCourts": 2,
+    "latitude": 41.638632,
+    "longitude": 2.731403,
+    "phone": "+34 937 654 476",
+    "websiteUrl": "https://www.instagram.com/squashmalgrat/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c31-8a5be175484b8d66.webp",
+        "alt": "Squash Malgrat · Vista inversa · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c31-7bc5733f7eac82e1.webp",
+        "alt": "Squash Malgrat · Vista general · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c31-9815a8ad8f31a82d.webp",
+        "alt": "Squash Malgrat · Vista general · pista 2",
+        "court": "2"
+      },
+      {
+        "url": "/courts/c31-a60e538768f60237.webp",
+        "alt": "Squash Malgrat · Vista inversa · pista 2",
+        "court": "2"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c32",
+    "name": "Club Tennis Seva",
+    "city": "Seva",
+    "province": "Barcelona",
+    "address": "Carrer de la Bellida, 08553 – Seva (Barcelona)",
+    "availableCourts": 1,
+    "latitude": 41.834543,
+    "longitude": 2.2807,
+    "phone": "+34 938 840 355",
+    "websiteUrl": "https://www.clubtennisseva.cat/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c32-8e2cbba331786020.webp",
+        "alt": "Club Tennis Seva · Vista general · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c32-c1a8f23cfa187790.webp",
+        "alt": "Club Tennis Seva · Vista inversa · pista 1",
+        "court": "1"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2 · ús alternatiu",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "c33",
+    "name": "Club Natació Barcelona",
+    "city": "Barcelona",
+    "province": "Barcelona",
+    "address": "Passeig Joan de Borbó, 93, 08039 – Barcelona",
+    "availableCourts": 2,
+    "latitude": 41.371297,
+    "longitude": 2.187833,
+    "phone": "+34 932 214 600",
+    "websiteUrl": "https://www.cnb.cat/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c33-10e1eaac2e4e16f7.webp",
+        "alt": "Club Natació Barcelona · Vista general · pista 2",
+        "court": "2"
+      },
+      {
+        "url": "/courts/c33-c9522f5865d17e72.webp",
+        "alt": "Club Natació Barcelona · Vista general · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c33-b50d1188e8bc872a.webp",
+        "alt": "Club Natació Barcelona · Vista inversa · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c33-4b20a0a6b56a2ecb.webp",
+        "alt": "Club Natació Barcelona · Vista inversa · pista 2",
+        "court": "2"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      },
+      {
+        "id": "3",
+        "name": "Pista 3 · ús alternatiu",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "c34",
+    "name": "Pavelló Municipal de Torelló",
+    "city": "Torelló",
+    "province": "Barcelona",
+    "address": "Passeig dels Esports 08570 – Torelló (Barcelona)",
+    "availableCourts": 1,
+    "latitude": 42.04387,
+    "longitude": 2.258443,
+    "phone": "+34 938 593 200",
+    "websiteUrl": "https://www.equipamentstorello.cat/esquaix1",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c34-68295ddbe14affe7.webp",
+        "alt": "Pavelló Municipal de Torelló · Vista des de dalt · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c34-30f7c17881cf5ea5.webp",
+        "alt": "Pavelló Municipal de Torelló · Vista general · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c34-a51bd761cdc18f03.webp",
+        "alt": "Pavelló Municipal de Torelló · Vista inversa · pista 1",
+        "court": "1"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2 · ús alternatiu",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "c35",
+    "name": "Pavelló Municipal de Moià",
+    "city": "Moià",
+    "province": "Barcelona",
+    "address": "Carrer de l'Esport, s/n, 08180 – Moià",
+    "availableCourts": 1,
+    "latitude": 41.805829,
+    "longitude": 2.098235,
+    "phone": null,
+    "websiteUrl": "https://www.instagram.com/pavellomoia/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c35-d27401f119140802.webp",
+        "alt": "Pavelló Municipal de Moià · Vista general · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c35-55703a2b4ae606e6.webp",
+        "alt": "Pavelló Municipal de Moià · Vista inversa · pista 1",
+        "court": "1"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2 · ús alternatiu",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "c36",
+    "name": "Pavelló Esportiu de Sant Joan de Vilatorrada",
+    "city": "Sant Joan de Vilatorrada",
+    "province": "Barcelona",
+    "address": "Ctra/ BV-3008 a Calaf, km. 0.3, 08250 – Sant Joan de Vilatorrada",
+    "availableCourts": 2,
+    "latitude": 41.750117,
+    "longitude": 1.805519,
+    "phone": "+34 938 764 067",
+    "websiteUrl": "https://www.santjoanvilatorrada.cat/ca/planol/17",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c36-06fe2adead6a3542.webp",
+        "alt": "Pavelló Esportiu de Sant Joan de Vilatorrada · Vista des de dalt · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c36-35af3a0a96af4f35.webp",
+        "alt": "Pavelló Esportiu de Sant Joan de Vilatorrada · Vista general · pista 1",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c36-f95e7df1039f3ccf.webp",
+        "alt": "Pavelló Esportiu de Sant Joan de Vilatorrada · Vista inversa · pista 1",
+        "court": "1"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c37",
+    "name": "Club Tennis Vilafranca",
+    "city": "Pacs del Penedès",
+    "province": "Barcelona",
+    "address": "Camí de Can Lleó, s/n, 08796 Pacs del Penedès",
+    "availableCourts": 1,
+    "latitude": 41.366369,
+    "longitude": 1.649156,
+    "phone": "+34 938 171 083",
+    "websiteUrl": "https://tennisvilafranca.com/",
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c37-b6ec039bc1e92195.webp",
+        "alt": "Club Tennis Vilafranca · Vista general de la pista",
+        "court": "1"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2 · ús alternatiu",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "c38",
+    "name": "Pista particular de Viladecavalls",
+    "city": "Viladecavalls",
+    "province": "Barcelona",
+    "address": null,
+    "availableCourts": 1,
+    "latitude": null,
+    "longitude": null,
+    "phone": null,
+    "websiteUrl": null,
+    "restricted": true,
+    "photos": [],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "c39",
+    "name": "Almadraba Park Hotel",
+    "city": "Roses",
+    "province": "Girona",
+    "address": "Avinguda de Díaz Pacheco 70, 17480, Roses",
+    "availableCourts": 0,
+    "latitude": 42.242335,
+    "longitude": 3.20329,
+    "phone": "+34 972 256 550",
+    "websiteUrl": "https://www.almadrabapark.com/es/",
+    "restricted": false,
+    "photos": [],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "none"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "c40",
+    "name": "Pavelló Municipal de Castellterçol",
+    "city": "Castellterçol",
+    "province": "Barcelona",
+    "address": "Diputació, s/n - 08183 Castellterçol",
+    "availableCourts": 0,
+    "latitude": 41.749487,
+    "longitude": 2.118629,
+    "phone": "+34 938 666 442",
+    "websiteUrl": "https://www.castelltersol.cat/viure-a-castelltercol/serveis-i-equipaments/pavello-poliesportiu.html",
+    "restricted": false,
+    "photos": [],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1 · ús alternatiu",
+        "availability": "none"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2 · ús alternatiu",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "c41",
+    "name": "Club Tennis Camprodon",
+    "city": "Camprodon",
+    "province": "Girona",
+    "address": "Carrer de Bac de Sant Pere 4, 17867, Camprodon",
+    "availableCourts": 0,
+    "latitude": 42.312467,
+    "longitude": 2.373509,
+    "phone": "+34 972 740 812",
+    "websiteUrl": "https://www.instagram.com/clubtenniscamprodon/",
+    "restricted": false,
+    "photos": [],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "c42",
+    "name": "Club de Tennis Port Romà",
+    "city": "Creixell",
+    "province": "Tarragona",
+    "address": "Carrer de l’Illa de Malta 5, 43839 – Creixell (Tarragona)",
+    "availableCourts": 1,
+    "latitude": 41.161923,
+    "longitude": 1.452316,
+    "phone": null,
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [
+      {
+        "url": "/courts/c42-de4277fe754d6e6d.webp",
+        "alt": "Club de Tennis Port Romà · Vista general de la pista",
+        "court": "1"
+      }
+    ],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "x00",
+    "name": "Centre Penitenciari Brians 2",
+    "city": "Sant Esteve Sesrovires",
+    "province": "Barcelona",
+    "address": "Ctra. de Martorell a Capellades km 23",
+    "availableCourts": 3,
+    "latitude": 41.47327,
+    "longitude": 1.88118,
+    "phone": "+34 936 935 000",
+    "websiteUrl": null,
+    "restricted": true,
+    "photos": [],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Pista 1",
+        "availability": "full"
+      },
+      {
+        "id": "2",
+        "name": "Pista 2",
+        "availability": "full"
+      },
+      {
+        "id": "3",
+        "name": "Pista 3",
+        "availability": "full"
+      }
+    ]
+  },
+  {
+    "id": "x01",
+    "name": "Club Tennis Les Sureres",
+    "city": "Mataró",
+    "province": "Barcelona",
+    "address": "Carrer del Riu Ter, 11, 08304 Mataró",
+    "availableCourts": 0,
+    "latitude": 41.560915,
+    "longitude": 2.433349,
+    "phone": "+34 937 989 797",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": []
+  },
+  {
+    "id": "x03",
+    "name": "Centre de Natació Mataró",
+    "city": "Mataró",
+    "province": "Barcelona",
+    "address": "Passeig Marítim 92, 08302, Mataró (Catalunya)",
+    "availableCourts": 0,
+    "latitude": 41.537614,
+    "longitude": 2.452194,
+    "phone": "+34 937 962 902",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Antiga pista · una altra activitat esportiva",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "x04",
+    "name": "Club de Golf de Barcelona",
+    "city": "Sant Esteve Sesrovires",
+    "province": "Barcelona",
+    "address": "Av. Golf Masia Bach, 1, 08635 Sant Esteve Sesrovires, Barcelona",
+    "availableCourts": 0,
+    "latitude": 41.492249,
+    "longitude": 1.84822,
+    "phone": "+34 937 728 800",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Antiga pista · simulador de golf",
+        "availability": "none"
+      },
+      {
+        "id": "2",
+        "name": "Antiga pista · sala de dansa i ballet",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "x05",
+    "name": "Club Náutico Castelldefels",
+    "city": "Castelldefels",
+    "province": "Barcelona",
+    "address": "Carrer dels Navegants, 1, 08860 Castelldefels, Barcelona",
+    "availableCourts": 0,
+    "latitude": 41.265051,
+    "longitude": 1.964332,
+    "phone": null,
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Antiga pista · gimnàstica dirigida",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "x06",
+    "name": "Club Tennis Tarragona",
+    "city": "Tarragona",
+    "province": "Tarragona",
+    "address": "(Urb. Cala Romana)",
+    "availableCourts": 0,
+    "latitude": 41.127344,
+    "longitude": 1.29284,
+    "phone": null,
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": []
+  },
+  {
+    "id": "x07",
+    "name": "HOTEL ESTIVAL PARK Club Euro Sports",
+    "city": "Vila-seca",
+    "province": "Tarragona",
+    "address": "Camí del Recó, 15-17, La Pineda Platja 43481 Vila-Seca (Tarragona)",
+    "availableCourts": 0,
+    "latitude": 41.070166,
+    "longitude": 1.175988,
+    "phone": "+34 977 370 410",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": []
+  },
+  {
+    "id": "x08",
+    "name": "Club de Tennis Vall Parc",
+    "city": "Barcelona",
+    "province": "Barcelona",
+    "address": "Ctra. de l'Arrabassada, 107-127, 08035 Barcelona",
+    "availableCourts": 0,
+    "latitude": 41.424045,
+    "longitude": 2.134712,
+    "phone": "+34 932 126 789",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": []
+  },
+  {
+    "id": "x09",
+    "name": "Spai Sport Wellness & Padel",
+    "city": "Caldes de Malavella",
+    "province": "Girona",
+    "address": "C/Sant Sebastià, 41 - 17455 - Caldes de Malavella",
+    "availableCourts": 0,
+    "latitude": 41.836504,
+    "longitude": 2.799962,
+    "phone": "+34 872 000 307",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": []
+  },
+  {
+    "id": "x10",
+    "name": "Mèlich Sportsclub",
+    "city": "Sant Just Desvern",
+    "province": "Barcelona",
+    "address": "Avinguda Onze de Setembre, s/n, Sant Just Desvern",
+    "availableCourts": 0,
+    "latitude": 41.389405,
+    "longitude": 2.071599,
+    "phone": "+34 938 292 450",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Antiga pista · possible recuperació, pendent de verificar",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "x11",
+    "name": "Club Natació Catalunya (CEM Can Toda)",
+    "city": "Barcelona",
+    "province": "Barcelona",
+    "address": "Ana María Matute Ausejo, 25- 08024 Barcelona",
+    "availableCourts": 0,
+    "latitude": 41.415936,
+    "longitude": 2.157531,
+    "phone": "+34 932 134 344",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Antiga pista · espai 1",
+        "availability": "none"
+      },
+      {
+        "id": "2",
+        "name": "Antiga pista · espai 2",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "x12",
+    "name": "Padel Top Club",
+    "city": "L’Hospitalet de Llobregat",
+    "province": "Barcelona",
+    "address": "Carretera del mig 39, l'Hospitalet de Llobregat",
+    "availableCourts": 0,
+    "latitude": 41.35814,
+    "longitude": 2.112727,
+    "phone": null,
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Antiga pista · sala de fitnes",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "x13",
+    "name": "Club Tennis Mataró",
+    "city": "Mataró",
+    "province": "Barcelona",
+    "address": "Carrer del tennis núm. 19, 08301, Mataró",
+    "availableCourts": 0,
+    "latitude": 41.555081,
+    "longitude": 2.460105,
+    "phone": null,
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Antiga pista · preparació física de l’escola de tennis",
+        "availability": "none"
+      },
+      {
+        "id": "2",
+        "name": "Antiga pista · pilates",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "x14",
+    "name": "Penya Arlequinada Sports Club",
+    "city": "Castellar del Vallès",
+    "province": "Barcelona",
+    "address": "Carrer de Can Avellaneda 24, 08211, Castellar del Vallès",
+    "availableCourts": 0,
+    "latitude": 41.593894,
+    "longitude": 2.065459,
+    "phone": null,
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": []
+  },
+  {
+    "id": "x15",
+    "name": "Club de Tennis El Molí",
+    "city": "Sant Joan Despí",
+    "province": "Barcelona",
+    "address": "Carrer de Josep Bastús i Planas 1, 08970, Sant Joan Despí",
+    "availableCourts": 0,
+    "latitude": 41.373981,
+    "longitude": 2.062288,
+    "phone": "+34 933 731 750",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Antiga pista · espai 1",
+        "availability": "none"
+      },
+      {
+        "id": "2",
+        "name": "Antiga pista · espai 2",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "x16",
+    "name": "Cercle Sabadelles 1856",
+    "city": "Sabadell",
+    "province": "Barcelona",
+    "address": "Carrer del Torrent de Guiany, 1, Sabadell",
+    "availableCourts": 0,
+    "latitude": 41.515002,
+    "longitude": 2.09616,
+    "phone": "+34 937 215 154",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Antiga pista · activitats dirigides",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "x17",
+    "name": "Club Tenis Reixac",
+    "city": "Montcada i Reixac",
+    "province": "Barcelona",
+    "address": "Carretera de Sant Adrià a la Roca, 8, 08110 Montcada i Reixac,",
+    "availableCourts": 0,
+    "latitude": 41.495157,
+    "longitude": 2.199323,
+    "phone": null,
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": []
+  },
+  {
+    "id": "x18",
+    "name": "Complex Esportiu Les Cremades",
+    "city": "Caldes de Montbui",
+    "province": "Barcelona",
+    "address": "Complex Esportiu les Cremades - 08140 Caldes de Montbui",
+    "availableCourts": 0,
+    "latitude": 41.637121,
+    "longitude": 2.159051,
+    "phone": "+34 938 650 423",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": []
+  },
+  {
+    "id": "x19",
+    "name": "Olympic Sport Club",
+    "city": "Lloret de Mar",
+    "province": "Girona",
+    "address": "C/ Carles Riba s/n, 17310 – Lloret de Mar",
+    "availableCourts": 0,
+    "latitude": 41.703259,
+    "longitude": 2.837707,
+    "phone": null,
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": []
+  },
+  {
+    "id": "x20",
+    "name": "Club Tennis Lleida",
+    "city": "Lleida",
+    "province": "Lleida",
+    "address": "Partida de boixadors 60, 25198 Lleida",
+    "availableCourts": 0,
+    "latitude": 41.632766,
+    "longitude": 0.599291,
+    "phone": "+34 973 240 010",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Antiga pista · classes dirigides",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "x21",
+    "name": "Royal Lleida Sport Center",
+    "city": "Lleida",
+    "province": "Lleida",
+    "address": "C/Baró de Maials 117, 25005 Lleida",
+    "availableCourts": 0,
+    "latitude": 41.629179,
+    "longitude": 0.626037,
+    "phone": "+34 973 100 133",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": []
+  },
+  {
+    "id": "x22",
+    "name": "Hotel Rey Don Jaime",
+    "city": "Castelldefels",
+    "province": "Barcelona",
+    "address": "Avinguda de l'Hotel, 22, 08860 Castelldefels",
+    "availableCourts": 0,
+    "latitude": 41.270441,
+    "longitude": 1.961776,
+    "phone": "+34 936 651 300",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": []
+  },
+  {
+    "id": "x23",
+    "name": "Fes la Salle",
+    "city": "Barcelona",
+    "province": "Barcelona",
+    "address": "Carrer Sant Joan de la Salle, 20, 08022 Barcelona",
+    "availableCourts": 0,
+    "latitude": 41.40884,
+    "longitude": 2.131157,
+    "phone": "+34 932 902 478",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Antiga pista · espai 1",
+        "availability": "none"
+      },
+      {
+        "id": "2",
+        "name": "Antiga pista · espai 2",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "x24",
+    "name": "Palau d’Esports",
+    "city": "Granollers",
+    "province": "Barcelona",
+    "address": "C. de Francesc Macià, s/n. 08401 Granollers",
+    "availableCourts": 0,
+    "latitude": 41.598273,
+    "longitude": 2.286941,
+    "phone": "+34 938 796 095",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": [
+      {
+        "id": "1",
+        "name": "Antiga pista · espai 1",
+        "availability": "none"
+      },
+      {
+        "id": "2",
+        "name": "Antiga pista · espai 2",
+        "availability": "none"
+      }
+    ]
+  },
+  {
+    "id": "x25",
+    "name": "Club Ciudad Diagonal",
+    "city": "Esplugues de Llobregat",
+    "province": "Barcelona",
+    "address": "Disseminat de Can Oliveras, 9999, Sant Just Desvern",
+    "availableCourts": 0,
+    "latitude": 41.395043,
+    "longitude": 2.096364,
+    "phone": "+34 934 739 671",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": []
+  },
+  {
+    "id": "x26",
+    "name": "CarPol Alella",
+    "city": "Alella",
+    "province": "Barcelona",
+    "address": "Carrer de la Riera de la Coma Clara 2, 08328, Alella",
+    "availableCourts": null,
+    "latitude": 41.500598,
+    "longitude": 2.29573,
+    "phone": null,
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": []
+  },
+  {
+    "id": "x27",
+    "name": "Centre Esportiu i Cultural Olímpic",
+    "city": "Mollet del Vallès",
+    "province": "Barcelona",
+    "address": "Carrer de Sant Josep 15, 08100, Mollet del Vallès",
+    "availableCourts": null,
+    "latitude": 41.541276,
+    "longitude": 2.204155,
+    "phone": "+34 935 703 663",
+    "websiteUrl": null,
+    "restricted": false,
+    "photos": [],
+    "courts": []
+  }
+]

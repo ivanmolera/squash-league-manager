@@ -55,6 +55,10 @@ Las cuentas suspendidas siguen sin poder acceder.
 
 ## Modelo de datos
 
+El catálogo de pistas y su flujo de reserva se describen en
+`docs/court-catalogue-and-booking.md`. El censo de Catalunya se importa sin modificar
+los IDs ni las reservas de los clubes existentes y sin activar reservas automáticamente.
+
 La migracion inicial esta en `db/migrations/V1__initial_squash_domain.sql`.
 La auditoria, autenticacion local inicial y nombres historicos estan en `db/migrations/V2__audit_auth_and_historical_names.sql`.
 

@@ -5,13 +5,14 @@ import {
   cancelCourtReservationAction,
   cancelMatchProposalAction,
   proposeMatchAction,
-  reserveCourtAction,
   reviewClubJoinRequestAction
 } from "@/app/admin/actions";
 import { Navigation } from "@/app/navigation";
 import { MatchProposalResultForm } from "@/app/match-proposal-result-form";
 import { ClubLeagueStandings } from "./club-league-standings";
 import { ClubCrest } from "@/src/components/club-crest";
+import { CourtGallery } from "@/src/components/court-gallery";
+import { courtPhotos } from "@/src/lib/court-catalogue";
 import { RankingCodeBadge } from "@/src/components/ranking-code-picker";
 import { autonomousCommunityForClub } from "@/src/lib/autonomous-communities";
 import { getCurrentUser, isManagerFor } from "@/src/lib/auth";
@@ -41,6 +42,7 @@ async function getClub(id: string) {
       federation: { select: { active: true, code: true, ranking: { select: { code: true } } } },
       manager: true,
       managerPlayer: true,
+      censusCourts: { orderBy: { sourceId: "asc" } },
       teams: {
         include: { rosters: { include: { player: true }, orderBy: [{ rosterOrder: "asc" }, { playerNameAtThatTime: "asc" }] } },
         orderBy: [{ name: "asc" }]
@@ -274,12 +276,18 @@ export default async function ClubDetailPage({
             <h1>{club.name}</h1>
           </div>
         </div>
-        {canEdit ? <Link className="primary-link" href={`/clubs/${club.id}/edit`}>{t.edit}</Link> : null}
+        <div className="heading-actions">
+          {showBookings ? <Link className="primary-link" href="#reservas">{t.bookCourt}</Link> : null}
+          {canEdit ? <Link className="secondary-link" href={`/clubs/${club.id}/edit`}>{t.edit}</Link> : null}
+        </div>
       </section>
       <section className="detail-grid">
         {query?.joinReviewed === "1" ? (
           <p className="success-message full-width" role="status">{t.clubJoinRequestReviewed}</p>
         ) : null}
+        <div className="club-visual-summary full-width">
+          <CourtGallery photos={courtPhotos(club.courtPhotos)} previous={t.previousPhoto} next={t.nextPhoto} />
+        </div>
         <article className="list-panel club-detail-panel full-width">
           <h2>{t.clubDetails}</h2>
           <div className={mapUrl ? "club-detail-content has-map" : "club-detail-content"}>
@@ -305,7 +313,7 @@ export default async function ClubDetailPage({
               <p><strong>{t.assignedManager}:</strong> {club.managerPlayer
                 ? `${club.managerPlayer.firstName} ${club.managerPlayer.lastName}`
                 : club.manager?.displayName ?? club.manager?.email ?? t.noManager}</p>
-              <p><strong>{t.availableCourts}:</strong> {club.availableCourts}</p>
+              <p><strong>{t.availableCourts}:</strong> {club.censusAvailableCourts ?? club.availableCourts}</p>
               <p><strong>{t.courtAccess}:</strong> {club.publicCourtAccess ? t.publicCourtAccess : t.membersOnlyCourtAccess}</p>
             </div>
             {mapUrl ? (
@@ -319,6 +327,7 @@ export default async function ClubDetailPage({
             ) : null}
           </div>
         </article>
+        {club.censusCourts.length ? <details className="census-court-details full-width"><summary>{t.censusCourts}</summary><ul>{club.censusCourts.map((court) => <li key={court.sourceId}><strong>{court.name}</strong><span>{court.availability === "full" || court.availability === "partial" ? t.courtInUse : t.courtOtherUse}</span></li>)}</ul></details> : null}
         {showBookings ? (
           <article className="list-panel full-width" id="reservas">
             <h2>{t.courtBookings}</h2>
@@ -327,6 +336,7 @@ export default async function ClubDetailPage({
             {showMatchProposals && currentPlayer && !currentPlayer.skillLevelConfirmed ? <p className="warning-box">{t.skillQuestionnaireCompetitiveWarning}</p> : null}
             {selectedDayUserReservationCount >= 3 || query?.bookingNotice === "limit" ? <p className="warning-box">{t.activeCourtReservationWarning}</p> : null}
             {query?.bookingNotice === "overlap" ? <p className="warning-box">{t.courtBookingOverlapWarning}</p> : null}
+            {query?.bookingNotice === "unavailable" ? <p className="warning-box" role="alert">{t.bookingSlotUnavailable}</p> : null}
             <div className="court-booking-toolbar">
               {previousBookingDate ? (
                 <Link aria-label={t.previousDay} className="court-booking-arrow" href={`/clubs/${club.id}?bookingDate=${previousBookingDate}#reservas`}>‹</Link>
@@ -406,12 +416,7 @@ export default async function ClubDetailPage({
                             ) : canBook ? (
                               <details className="slot-booking-details">
                                 <summary>{formatTime(startsAt)}</summary>
-                                <form className="slot-booking-form" action={reserveCourtAction}>
-                                  <input type="hidden" name="clubId" value={club.id} />
-                                  <input type="hidden" name="courtNumber" value={courtIndex + 1} />
-                                  <input type="hidden" name="startsAt" value={startsAt.toISOString()} />
-                                  <button type="submit">{t.bookCourt}</button>
-                                </form>
+                                <Link className="court-booking-confirm-link" href={`/clubs/${club.id}/book?date=${selectedBookingDateKey}&hour=${slot.hour}&court=${courtIndex + 1}`}>{t.bookCourt}</Link>
                                 {showMatchProposals && currentPlayer ? (
                                   <form className="slot-booking-form" action={proposeMatchAction}>
                                     <input type="hidden" name="clubId" value={club.id} />
@@ -430,6 +435,8 @@ export default async function ClubDetailPage({
                                   </form>
                                 ) : null}
                               </details>
+                            ) : !currentUser && !isPast ? (
+                              <Link href={`/clubs/${club.id}/book?date=${selectedBookingDateKey}&hour=${slot.hour}&court=${courtIndex + 1}`}>{formatTime(startsAt)}</Link>
                             ) : (
                               <span>{formatTime(startsAt)}</span>
                             )}

@@ -7,14 +7,16 @@ import { loginAction, type LoginState } from "./actions";
 const initialState: LoginState = {};
 
 export function LoginForm({
-  labels
+  labels, returnTo
 }: {
   labels: { email: string; password: string; signingIn: string; signIn: string };
+  returnTo?: string;
 }) {
   const [state, formAction, isPending] = useActionState(loginAction, initialState);
 
   return (
     <form className="auth-form" action={formAction}>
+      <input type="hidden" name="returnTo" value={returnTo ?? ""} />
       <label>
         {labels.email}
         <input name="email" type="email" autoComplete="email" required />

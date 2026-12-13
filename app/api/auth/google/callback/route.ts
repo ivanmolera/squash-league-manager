@@ -3,6 +3,7 @@ import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 import { createSessionToken, getCurrentUser, hashSessionToken, sessionCookieName } from "@/src/lib/auth";
 import { appBaseUrl } from "@/src/lib/email";
+import { safeBookingReturn } from "@/src/lib/court-catalogue";
 import { isFeatureEnabled } from "@/src/lib/features";
 import {
   googleOAuthClient,
@@ -157,7 +158,7 @@ export async function GET(request: NextRequest) {
     const token = createSessionToken();
     const expiresAt = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
     await prisma.authSession.create({ data: { userId, tokenHash: hashSessionToken(token), expiresAt } });
-    const response = NextResponse.redirect(new URL("/dashboard", attempt.origin));
+    const response = NextResponse.redirect(new URL(safeBookingReturn(attempt.returnTo), attempt.origin));
     response.cookies.set(sessionCookieName, token, {
       httpOnly: true,
       secure: process.env.NODE_ENV === "production",

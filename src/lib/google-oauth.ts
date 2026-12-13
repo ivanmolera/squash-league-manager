@@ -13,6 +13,7 @@ export type GoogleOAuthAttempt = {
   verifier: string;
   linkUserId: string | null;
   origin: string;
+  returnTo?: string;
 };
 
 export function googleOAuthConfigured() {

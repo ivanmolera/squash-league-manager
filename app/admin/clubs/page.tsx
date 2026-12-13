@@ -1,13 +1,13 @@
-import type { Prisma } from "@prisma/client";
 import Link from "next/link";
+import { Clock3, ImageOff, MapPin, Map, SlidersHorizontal, Pencil, Plus } from "lucide-react";
 import { ClubDirectoryMap } from "@/app/admin/clubs/club-directory-map";
 import { Navigation } from "@/app/navigation";
-import { ClubCrest } from "@/src/components/club-crest";
+import { CourtSearch } from "@/src/components/court-search";
 import { SaveConfirmation } from "@/app/leagues/[id]/edit/save-confirmation";
-import { RankingCodeBadge } from "@/src/components/ranking-code-picker";
-import { autonomousCommunityForClub } from "@/src/lib/autonomous-communities";
 import { getCurrentUser, isManagerFor } from "@/src/lib/auth";
-import { activeClubWhere } from "@/src/lib/entity-activity";
+import { catalunyaCatalogueWhere } from "@/src/lib/entity-activity";
+import { freeCourtNumbers, courtPhotos, matchesCourtSearch } from "@/src/lib/court-catalogue";
+import { addDaysToCourtDateKey, courtDateKey, courtLocalDateTimeToUtc, courtWeekStart, formatCourtBookingTime } from "@/src/lib/court-booking-time";
 import { getFeatureSettings } from "@/src/lib/features";
 import { getDictionary } from "@/src/lib/i18n";
 import { formatClubManagerName } from "@/src/lib/names";
@@ -15,103 +15,91 @@ import { prisma } from "@/src/lib/prisma";
 
 export const dynamic = "force-dynamic";
 
-type ClubListItem = Prisma.ClubGetPayload<{
-  include: { manager: true; managerPlayer: true; federation: { include: { ranking: true } } };
-}>;
-
-function groupClubsByCommunity(clubs: ClubListItem[], unknownLabel: string) {
-  const groups = new Map<string, { code: string | null; name: string; clubs: ClubListItem[] }>();
-
-  for (const club of clubs) {
-    const community = autonomousCommunityForClub(club);
-    const key = community?.code ?? "unknown";
-    const group = groups.get(key) ?? {
-      code: community?.code ?? null,
-      name: community?.name ?? unknownLabel,
-      clubs: []
-    };
-    group.clubs.push(club);
-    groups.set(key, group);
-  }
-
-  return [...groups.values()].sort((left, right) => left.name.localeCompare(right.name));
-}
-
-export default async function ClubsPage({
-  searchParams
-}: {
-  searchParams?: Promise<{ clubError?: string; saved?: string }>;
+export default async function ClubsPage({ searchParams }: {
+  searchParams?: Promise<{ q?: string; date?: string; hour?: string; booking?: string; map?: string; clubError?: string; saved?: string }>;
 }) {
-  const query = await searchParams;
-  const [clubs, currentUser, dictionary, features] = await Promise.all([
+  const query = await searchParams ?? {};
+  const now = new Date();
+  const today = courtDateKey(now);
+  const lastDay = addDaysToCourtDateKey(courtDateKey(courtWeekStart(now)), 13);
+  const date = query.date && /^\d{4}-\d{2}-\d{2}$/.test(query.date) && query.date >= today && query.date <= lastDay
+    && courtDateKey(courtLocalDateTimeToUtc(query.date)) === query.date ? query.date : today;
+  const dayStart = courtLocalDateTimeToUtc(date);
+  const dayEnd = courtLocalDateTimeToUtc(addDaysToCourtDateKey(date, 1));
+  const [clubs, currentUser, { t, locale }, features] = await Promise.all([
     prisma.club.findMany({
-      where: activeClubWhere,
-      include: { manager: true, managerPlayer: true, federation: { include: { ranking: true } } },
-      orderBy: [{ province: "asc" }, { name: "asc" }]
+      where: catalunyaCatalogueWhere,
+      include: {
+        manager: { select: { displayName: true } }, managerPlayer: { select: { firstName: true, lastName: true } },
+        closedDays: { where: { closedOn: new Date(`${date}T00:00:00Z`) }, select: { id: true } },
+        courtReservations: { where: { status: "active", startsAt: { lt: dayEnd }, endsAt: { gt: dayStart } }, select: { courtNumber: true, startsAt: true, endsAt: true } }
+      },
+      orderBy: [{ managesCourtBookings: "desc" }, { name: "asc" }]
     }),
-    getCurrentUser(),
-    getDictionary(),
-    getFeatureSettings()
+    getCurrentUser(), getDictionary(), getFeatureSettings()
   ]);
-  const { t } = dictionary;
-  const isAdmin = Boolean(currentUser?.roles.some((role) => role.role === "admin"));
-  const clubGroups = groupClubsByCommunity(clubs, t.unknownAutonomousCommunity);
-  const hasGeocodedClubs = features.club_maps && clubs.some((club) =>
-    typeof club.latitude === "number" &&
-    Number.isFinite(club.latitude) &&
-    typeof club.longitude === "number" &&
-    Number.isFinite(club.longitude)
-  );
+  const isAdmin = currentUser?.roles.some((role) => role.role === "admin");
+  const items = clubs.filter((club) => matchesCourtSearch(club, query.q ?? "")).map((club) => {
+    const online = features.court_bookings && club.managesCourtBookings && club.availableCourts > 0;
+    const slots = online && !club.closedDays.length ? Array.from({ length: 13 }, (_, index) => {
+      const startsAt = courtLocalDateTimeToUtc(date, index + 8);
+      const free = freeCourtNumbers(club.availableCourts, club.courtReservations, startsAt);
+      return { startsAt, hour: index + 8, courtNumber: free[0] };
+    }).filter((slot) => slot.startsAt > now && slot.courtNumber && (!query.hour || query.hour === String(slot.hour))) : [];
+    return { club, online, slots };
+  }).filter((item) => query.booking !== "online" || (item.online && item.slots.length > 0));
+  const mapClubs = items.map(({ club }) => ({ id: club.id, name: club.name, city: club.city, latitude: club.latitude, longitude: club.longitude }));
+  const showMap = features.club_maps && query.map !== "0" && mapClubs.some((club) => club.latitude !== null && club.longitude !== null);
+  const url = (updates: Record<string, string>) => {
+    const params = new URLSearchParams({ q: query.q ?? "", date, hour: query.hour ?? "", booking: query.booking ?? "", map: query.map ?? "1", ...updates });
+    return `/admin/clubs?${params}`;
+  };
 
   return (
-    <main className="app-shell">
+    <main className="app-shell court-catalogue">
       <Navigation />
-      <section className="page-heading">
-        <h1>{t.clubs}</h1>
-        {query?.saved ? <SaveConfirmation key={query.saved} message={t.savedChanges} /> : null}
-        {!isAdmin ? <p className="muted">{t.signInToEditClub}</p> : null}
-        {isAdmin ? (
-          <div className="heading-actions">
-            <Link className="primary-link" href="/admin/clubs/new">{t.createNewClub}</Link>
-            <Link className="secondary-link" href="/admin/visibility?kind=clubs">{t.entityActivity}</Link>
-          </div>
-        ) : null}
-      </section>
-      <section className={`club-directory-grid full-width${hasGeocodedClubs ? "" : " without-map"}`}>
-        <div className="list-panel club-directory-list">
-          {query?.clubError ? <p className="warning-box">{t.clubFormError}</p> : null}
-          {clubGroups.map((group) => (
-            <section className="club-community-group" key={group.code ?? "unknown"}>
-              <h3>
-                {group.code ? <RankingCodeBadge code={group.code} /> : null}
-              </h3>
-              {group.clubs.map((club) => {
-                const address = club.address ?? t.noAddress;
-                const city = club.city ?? t.noCity;
-                const managerName = formatClubManagerName(club.managerPlayer, club.manager);
-                const canEdit = isAdmin || isManagerFor(currentUser, club.managerUserId);
-
-                return (
-                  <article className="club-list-row" key={club.id}>
-                    <div>
-                      <strong>
-                        <Link className="club-list-name" href={`/clubs/${club.id}`}>
-                          <ClubCrest logoUrl={club.logoUrl} clubName={club.name} size="tiny" />
-                          {club.name}
-                        </Link>
-                      </strong>
-                      <span className="club-list-address">{address}</span>
-                      <span className="club-list-city">{city}</span>
-                      {managerName ? <span className="club-list-manager">{t.assignedManager}: {managerName}</span> : null}
-                    </div>
-                    {canEdit ? <Link className="secondary-link" href={`/clubs/${club.id}/edit`}>{t.edit}</Link> : null}
-                  </article>
-                );
-              })}
-            </section>
-          ))}
+      <header className="catalogue-heading">
+        <div><p className="eyebrow">CATALUNYA</p><h1>{t.squashCourts}</h1></div>
+        {isAdmin ? <div className="heading-actions"><Link className="secondary-link" href="/admin/clubs/new"><Plus size={18} />{t.createNewClub}</Link><Link className="secondary-link" href="/admin/visibility?kind=clubs">{t.entityActivity}</Link></div> : null}
+      </header>
+      {query.saved ? <SaveConfirmation message={t.savedChanges} /> : null}
+      {query.clubError ? <p className="warning-box">{t.clubFormError}</p> : null}
+      <CourtSearch t={t} query={query.q} date={date} compact />
+      <form className="catalogue-filters" action="/admin/clubs">
+        <input type="hidden" name="q" value={query.q ?? ""} /><input type="hidden" name="date" value={date} /><input type="hidden" name="map" value={query.map ?? "1"} />
+        <label><Clock3 size={17} aria-hidden="true" /><select aria-label={t.time} name="hour" defaultValue={query.hour ?? ""}><option value="">{t.time}</option>{Array.from({ length: 13 }, (_, i) => <option value={i + 8} key={i}>{String(i + 8).padStart(2, "0")}:00</option>)}</select></label>
+        {features.court_bookings ? <label><select aria-label={t.onlineBooking} name="booking" defaultValue={query.booking ?? ""}><option value="">{t.allClubs}</option><option value="online">{t.onlineBooking}</option></select></label> : null}
+        <button type="submit" className="secondary-button"><SlidersHorizontal size={17} />{t.filter}</button>
+        <Link className="catalogue-reset" href="/admin/clubs">{t.clearFilters}</Link>
+        {features.club_maps ? <Link className="secondary-link catalogue-map-toggle" href={url({ map: showMap ? "0" : "1" })}><Map size={17} />{showMap ? t.hideMap : t.showMap}</Link> : null}
+        {features.club_maps && query.map === undefined ? <Link className="secondary-link catalogue-mobile-map-toggle" href={url({ map: "1" })}><Map size={17} />{t.showMap}</Link> : null}
+      </form>
+      <div className="catalogue-results-count"><strong>{items.length}</strong> {t.clubs} <span>·</span> {new Intl.DateTimeFormat(locale, { day: "numeric", month: "long", weekday: "long", timeZone: "Europe/Madrid" }).format(dayStart)}</div>
+      <section className={`catalogue-layout${showMap ? " has-map" : ""}${query.map === undefined ? " map-default" : ""}`}>
+        <div className="court-card-grid">
+          {!items.length ? <p className="muted">{t.noMatchingClubs}</p> : null}
+          {items.map(({ club, online, slots }) => {
+            const photo = courtPhotos(club.courtPhotos)[0];
+            const manager = formatClubManagerName(club.managerPlayer, club.manager ? { ...club.manager, email: "" } : null);
+            return (
+              <article className="court-card" key={club.id}>
+                <Link className="court-card-photo" href={`/clubs/${club.id}?bookingDate=${date}`}>
+                  {photo ? <img src={photo.url} alt={photo.alt} width="600" height="400" loading="lazy" /> : <div className="court-no-photo"><ImageOff size={28} /><span>{t.courtPhotoUnavailable}</span></div>}
+                  <span className="court-count">{club.censusAvailableCourts ?? club.availableCourts} {t.usableCourts}</span>
+                </Link>
+                <div className="court-card-body">
+                  <div className="court-card-title"><h2><Link href={`/clubs/${club.id}?bookingDate=${date}`}>{club.name}</Link></h2>{isAdmin || isManagerFor(currentUser, club.managerUserId) ? <Link className="court-edit" title={t.edit} href={`/clubs/${club.id}/edit`}><Pencil size={16} /><span className="sr-only">{t.edit}</span></Link> : null}</div>
+                  <p className="court-card-location"><MapPin size={15} />{club.city}</p>
+                  {manager ? <p className="court-card-manager">{t.assignedManager}: {manager}</p> : null}
+                  {online ? <><p className="court-card-status"><Clock3 size={15} />{club.publicCourtAccess ? t.onlineBooking : t.membersOnlyCourtAccess}</p><div className="court-quick-slots">{slots.slice(0, 4).map((slot) => <Link key={slot.hour} href={`/clubs/${club.id}/book?date=${date}&hour=${slot.hour}&court=${slot.courtNumber}`}><strong>{formatCourtBookingTime(slot.startsAt)}</strong><span>60 min</span></Link>)}{!slots.length ? <span className="muted">{t.noAvailableSlots}</span> : null}</div></>
+                    : <p className="court-card-status">{t.contactClub}</p>}
+                  <Link className="court-card-link" href={`/clubs/${club.id}?bookingDate=${date}${online ? "#reservas" : ""}`}>{online ? t.viewAllCourts : t.viewClub}</Link>
+                </div>
+              </article>
+            );
+          })}
         </div>
-        {hasGeocodedClubs ? <ClubDirectoryMap clubs={clubs} /> : null}
+        {showMap ? <ClubDirectoryMap clubs={mapClubs} /> : null}
       </section>
     </main>
   );

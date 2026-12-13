@@ -5,7 +5,8 @@ import { useEffect, useMemo, useRef } from "react";
 type LeafletApi = {
   map: (element: HTMLElement, options?: Record<string, unknown>) => LeafletMap;
   tileLayer: (url: string, options?: Record<string, unknown>) => { addTo: (map: LeafletMap) => void };
-  marker: (coordinates: [number, number]) => LeafletMarker;
+  marker: (coordinates: [number, number], options?: Record<string, unknown>) => LeafletMarker;
+  divIcon: (options: Record<string, unknown>) => unknown;
   latLngBounds: (coordinates: Array<[number, number]>) => LeafletBounds;
 };
 
@@ -95,8 +96,9 @@ export function ClubDirectoryMap({ clubs }: { clubs: ClubMapItem[] }) {
       }).addTo(map);
 
       for (const club of geocodedClubs) {
-        const label = `<strong>${escapeHtml(club.name)}</strong>${club.city ? `<br>${escapeHtml(club.city)}` : ""}`;
-        leaflet.marker([club.latitude!, club.longitude!]).addTo(map).bindPopup(label);
+        const label = `<a href="/clubs/${encodeURIComponent(club.id)}"><strong>${escapeHtml(club.name)}</strong></a>${club.city ? `<br>${escapeHtml(club.city)}` : ""}`;
+        const icon = leaflet.divIcon({ className: "court-map-marker", html: "<span></span>", iconSize: [20, 20], iconAnchor: [10, 10] });
+        leaflet.marker([club.latitude!, club.longitude!], { icon, title: club.name }).addTo(map).bindPopup(label);
       }
 
       if (coordinates.length === 1) {

@@ -361,6 +361,9 @@ model Club {
   geocodedAt    DateTime?              @map("geocoded_at") @db.Timestamptz(6)
   geocodingQuery String?               @map("geocoding_query")
   availableCourts Int                   @default(0) @map("available_courts")
+  censusId      String?                @unique @map("census_id") @db.VarChar(16)
+  censusAvailableCourts Int?           @map("census_available_courts")
+  courtPhotos   Json                   @default("[]") @map("court_photos")
   phone         String?
   managesCourtBookings Boolean          @default(false) @map("manages_court_bookings")
   publicCourtAccess Boolean             @default(true) @map("public_court_access")
@@ -383,9 +386,21 @@ model Club {
   courtReservations CourtReservation[]
   matchProposals MatchProposal[]
   closedDays CourtClosedDay[]
+  censusCourts CensusCourt[]
 
   @@index([active])
   @@map("clubs")
+}
+
+model CensusCourt {
+  clubId        String  @map("club_id") @db.Uuid
+  sourceId      String  @map("source_id") @db.VarChar(32)
+  name          String
+  availability  String  @db.VarChar(16)
+  club          Club    @relation(fields: [clubId], references: [id], onDelete: Cascade)
+
+  @@id([clubId, sourceId])
+  @@map("census_courts")
 }
 
 model AppFeatureSetting {

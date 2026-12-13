@@ -10,6 +10,7 @@ import {
 } from "@/src/lib/auth";
 import { getDictionary } from "@/src/lib/i18n";
 import { prisma } from "@/src/lib/prisma";
+import { safeBookingReturn } from "@/src/lib/court-catalogue";
 
 const loginSchema = z.object({
   email: z.string().email(),
@@ -71,5 +72,5 @@ export async function loginAction(_state: LoginState, formData: FormData): Promi
   });
 
   await setSessionCookie(token, expiresAt);
-  redirect("/dashboard");
+  redirect(safeBookingReturn(formData.get("returnTo")));
 }

@@ -3,8 +3,10 @@ import { ArrowUpRight, Building2, ListOrdered, Trophy, UsersRound } from "lucide
 import { HomeTournamentCarousel, type HomeTournamentSlide } from "@/app/home-tournament-carousel";
 import { Navigation } from "@/app/navigation";
 import { ClubCrest } from "@/src/components/club-crest";
+import { CourtSearch } from "@/src/components/court-search";
+import { courtPhotos } from "@/src/lib/court-catalogue";
 import { getCurrentUser } from "@/src/lib/auth";
-import { activeClubWhere, activePlayerWhere } from "@/src/lib/entity-activity";
+import { activeClubWhere, activePlayerWhere, catalunyaCatalogueWhere } from "@/src/lib/entity-activity";
 import { getFeatureSettings } from "@/src/lib/features";
 import { getDictionary } from "@/src/lib/i18n";
 import { prisma } from "@/src/lib/prisma";
@@ -73,14 +75,14 @@ export default async function Home() {
     getCurrentUser(),
     getDictionary(),
     prisma.club.findMany({
-      where: { ...activeClubWhere, logoUrl: { not: null } },
+      where: { AND: [activeClubWhere, { censusAvailableCourts: { gt: 0 } }] },
       orderBy: [{ province: "asc" }, { name: "asc" }],
-      select: { id: true, name: true, logoUrl: true },
-      take: 18
+      select: { id: true, name: true, logoUrl: true, city: true, courtPhotos: true, censusAvailableCourts: true },
+      take: 8
     }),
     getFeatureSettings(),
     prisma.player.count({ where: activePlayerWhere }),
-    prisma.club.count({ where: activeClubWhere }),
+    prisma.club.count({ where: catalunyaCatalogueWhere }),
     prisma.competition.count({ where: { type: { in: ["individual_league", "team_league"] } } }),
     prisma.competition.count({ where: { type: "tournament" } })
   ]);
@@ -91,16 +93,27 @@ export default async function Home() {
     ...(features.leagues ? [{ title: t.leagues, count: leagueCount, icon: ListOrdered, href: "/admin/leagues" }] : []),
     ...(features.tournaments ? [{ title: t.tournaments, count: tournamentCount, icon: Trophy, href: "/manager/tournaments" }] : [])
   ];
-  const sponsors = ["DROPSHOT", "VIBORA", "RACQTECH", "COURTLY", "SQUASH TV", "AUREA"];
   const slides = tournamentSlides({ tournaments: homeTournaments, locale, labels: t });
 
   return (
-    <main className="app-shell">
+    <main className="app-shell squash-home">
       <Navigation />
-      <section className="public-hero">
-        <p className="eyebrow">{new Intl.DateTimeFormat(locale, { weekday: "long", day: "numeric", month: "long", year: "numeric" }).format(now)}</p>
-        <h1>Squash<span>Flow</span><i aria-hidden="true">.</i></h1>
-        {user ? <p className="hero-greeting">{t.hello}, {user.displayName ?? user.email}</p> : null}
+      <section className="court-home-hero">
+        <img className="court-hero-image" src="/courts/hero.webp" alt={t.squashCourts} width="1600" height="1200" fetchPriority="high" />
+        <div className="court-hero-content">
+          <p className="court-hero-brand">SQUASHFLOW<span>.</span></p>
+          <h1><span>{t.squashCourts}</span><br /><span>{t.playInCatalunya}<i>.</i></span></h1>
+          <CourtSearch t={t} />
+          <div className="court-popular-cities">{["Barcelona", "Badalona", "Terrassa", "Girona"].map((city) => <Link href={`/admin/clubs?q=${encodeURIComponent(city)}`} key={city}>{city}</Link>)}</div>
+        </div>
+      </section>
+
+      <section className="home-court-section">
+        <div className="home-section-heading"><h2>{t.courtsInCatalunya}</h2><Link href="/admin/clubs">{t.viewAllCourts}</Link></div>
+        <div className="home-courts">{clubs.filter((club) => courtPhotos(club.courtPhotos).length).slice(0, 4).map((club) => {
+          const photo = courtPhotos(club.courtPhotos)[0];
+          return <Link href={`/clubs/${club.id}`} className="home-court" key={club.id}><img src={photo.url} alt={photo.alt} width="600" height="400" loading="lazy" /><h3>{club.name}</h3><span>{club.city} · {club.censusAvailableCourts} {t.usableCourts}</span></Link>;
+        })}</div>
       </section>
 
       <section className="module-grid" aria-label={t.publicAccess}>
@@ -116,9 +129,9 @@ export default async function Home() {
         })}
       </section>
 
-      {clubs.length ? (
+      {clubs.some((club) => club.logoUrl) ? (
         <section className="home-club-strip" aria-label={t.clubLogos}>
-          {clubs.map((club) => (
+          {clubs.filter((club) => club.logoUrl).map((club) => (
             <Link href={`/clubs/${club.id}`} key={club.id} title={club.name}>
               <ClubCrest logoUrl={club.logoUrl} clubName={club.name} size="tiny" />
             </Link>
@@ -128,14 +141,6 @@ export default async function Home() {
 
       <HomeTournamentCarousel slides={slides} title={t.featuredTournaments} posterLabel={t.poster} />
 
-      <section className="sponsor-strip" aria-label={t.sponsors}>
-        <h2>{t.sponsors}</h2>
-        <div>
-          {sponsors.map((sponsor) => (
-            <span className="sponsor-logo" key={sponsor}>{sponsor}</span>
-          ))}
-        </div>
-      </section>
     </main>
   );
 }
