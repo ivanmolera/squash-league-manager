@@ -11,10 +11,11 @@ export function CityDiscovery({ clubs, t }: { clubs: { city: string | null; cens
     { icon: "club", label: t.clubs, count: clubs.length }
   ];
   return <section className="city-discovery" aria-label={t.exploreCities}>
-    <dl className="discovery-totals">{stats.map(stat => <div key={stat.icon}>
-      <dt><img alt="" src={`/discover/${stat.icon}.svg`} width="60" height="60" /><span>{stat.label}</span></dt>
-      <dd>{stat.count}</dd>
-    </div>)}</dl>
+    <div className="discovery-totals">{stats.map(stat => <Link href="/admin/clubs" key={stat.icon}>
+      <img alt="" src={`/discover/${stat.icon}.svg`} width="60" height="60" />
+      <strong>{stat.count}</strong>
+      <span>{stat.label}</span>
+    </Link>)}</div>
     {featured.length > 0 ? <>
       <h2>{t.exploreCities}</h2>
       <div className="city-tiles">{featured.map(city => <Link className="city-tile" href={`/admin/clubs?city=${encodeURIComponent(city.name)}`} key={city.slug}>
