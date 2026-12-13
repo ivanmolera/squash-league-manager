@@ -30,9 +30,10 @@ details. Both booking and proposal feature toggles must be enabled.
 Source: the reviewed public derivatives and structured census used for Pistes Esquaix,
 from its local `atlas/seed` directory. Only selected public photos and public centre
 contact/location fields are exported. No audit documents, private photos or personal
-contact details are imported. The private Viladecavalls court is entirely excluded.
+contact details are imported. SquashFlow excludes both the private Viladecavalls court
+and Centre Penitenciari Brians 2 without altering the source atlas.
 
-After excluding that private facility, 38 clubs with 84 playable courts remain;
+After those exclusions, 37 clubs with 81 playable courts remain;
 37 have curated court photography. The selectors in `data/court-photo-selection.json`
 prioritize floor and court views; a missing photograph stays missing. The import links
 existing clubs explicitly by reviewed name aliases, preserves their IDs and sporting
@@ -51,8 +52,8 @@ Regenerate the sanitized catalogue and selected public assets:
 
 ```sh
 node scripts/prepare-court-census.mjs /path/to/atlas /path/to/public-media
-node scripts/import-court-census.mjs --dry-run --align-catalogue --expect-playable=38
-node scripts/import-court-census.mjs --apply --align-catalogue --expect-playable=38
+node scripts/import-court-census.mjs --dry-run --align-catalogue --expect-playable=37
+node scripts/import-court-census.mjs --apply --align-catalogue --expect-playable=37
 ```
 
 The import requires DATABASE_URL. Explicit alignment enables bookings on playable clubs
@@ -63,8 +64,11 @@ preserve subsequent administrative changes on existing clubs.
 
 Times are displayed only when the administrative booking feature is enabled and the
 club has enabled SquashFlow reservations. They use the actual active reservations,
-club closed dates, Europe/Madrid time, the existing 08:00-21:00 hourly schedule and
-current/next-week booking horizon. Guests may consult times but cannot confirm.
+club closed dates, Europe/Madrid time and the current/next-week booking horizon.
+New bookings and match proposals occupy one 45-minute slot. Seventeen consecutive
+slots fit between 08:00 and 21:00, from 08:00-08:45 to 20:00-20:45. Existing
+reservations retain their stored times and block any overlapping new slot.
+Guests may consult times but cannot confirm.
 Restricted clubs still require an eligible club member with an active player profile.
 The server validates access and availability again when submitting. PostgreSQL's
 existing exclusion constraint prevents simultaneous reservations of the same court.

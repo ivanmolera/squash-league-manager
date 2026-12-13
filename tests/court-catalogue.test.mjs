@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFile } from "node:fs/promises";
-import { availableCourtCount, bookingCourts, courtLabel, courtPhotos, freeCourtNumbers, matchesCourtSearch, safeBookingReturn } from "../src/lib/court-catalogue.ts";
+import { availableCourtCount, bookingCourts, courtLabel, courtPhotos, matchesCourtSearch, safeBookingReturn } from "../src/lib/court-catalogue.ts";
+import { freeCourtNumbers } from "../src/lib/court-booking-time.ts";
 
 test("club search ignores accents, case and punctuation and can be cleared", () => {
   const club = { name: "Club Natació Sabadell", city: "Sabadell", province: "Barcelona" };
@@ -49,12 +50,12 @@ test("gallery accepts only local published court photos", () => {
   assert.deepEqual(courtPhotos(null), []);
 });
 
-test("catalogue includes 38 playable sites and 84 courts, curated public photos only, no private facility", async () => {
+test("catalogue includes 37 playable sites and 81 courts, excludes private and penitentiary facilities", async () => {
   const catalogue = JSON.parse(await readFile(new URL("../data/catalunya-courts.json", import.meta.url), "utf8"));
   const selection = JSON.parse(await readFile(new URL("../data/court-photo-selection.json", import.meta.url), "utf8"));
-  assert.equal(catalogue.filter((club) => club.availableCourts > 0).length, 38);
-  assert.equal(catalogue.reduce((sum, club) => sum + (club.availableCourts ?? 0), 0), 84);
-  assert.equal(catalogue.some(club => club.id === "c38"), false);
+  assert.equal(catalogue.filter((club) => club.availableCourts > 0).length, 37);
+  assert.equal(catalogue.reduce((sum, club) => sum + (club.availableCourts ?? 0), 0), 81);
+  assert.equal(catalogue.some(club => ["c38", "x00"].includes(club.id)), false);
   assert.equal(catalogue.filter(club => club.photos.length).length, 37);
   for (const club of catalogue) for (const photo of club.photos) {
     assert.ok(selection[club.id]?.length);

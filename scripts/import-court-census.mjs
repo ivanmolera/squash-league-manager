@@ -1,5 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { PrismaClient } from "@prisma/client";
+import excludedClubs from "../data/excluded-census-clubs.json" with { type: "json" };
 
 const prisma = new PrismaClient();
 const apply = process.argv.includes("--apply");
@@ -14,7 +15,8 @@ const aliases = {
 };
 
 try {
-  const data = JSON.parse(await readFile(new URL("../data/catalunya-courts.json", import.meta.url), "utf8"));
+  const data = JSON.parse(await readFile(new URL("../data/catalunya-courts.json", import.meta.url), "utf8"))
+    .filter(item => !excludedClubs.includes(item.id));
   const clubs = await prisma.club.findMany({ select: { id: true, name: true, censusId: true, active: true, federationId: true, managesCourtBookings: true } });
   const federation = await prisma.federation.findFirstOrThrow({ where: { code: "CAT" }, select: { id: true, active: true } });
   const plan = data.map((item) => {
@@ -33,7 +35,7 @@ try {
   }
   if (align) {
     const expected = Number(process.argv.find(arg => arg.startsWith("--expect-playable="))?.split("=")[1]);
-    if (!expected || playable.length !== expected || !federation.active || data.some(item => item.id === "c38") ||
+    if (!expected || playable.length !== expected || !federation.active ||
       new Set(ids).size !== ids.length || new Set(data.map(item => item.id)).size !== data.length)
       throw new Error("Catalogue or expected playable count does not match; review before alignment");
     for (const { item, existing } of playable) {

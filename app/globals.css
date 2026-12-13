@@ -161,14 +161,15 @@ body {
 .court-card-location, .court-card-status { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; margin: 5px 0; }
 .court-card-location svg, .court-card-status svg { flex: 0 0 auto; }
 .court-card-manager { font-size: 13px; color: var(--muted); margin: 5px 0 8px; }
-.court-card-status { margin-top: 12px; }
-.court-quick-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.court-card-booking { margin-top: auto; padding-top: 12px; }
+.court-card-status { margin: 0; }
+.court-quick-slots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, 1fr); min-block-size: calc(2 * 3.5rem + 6px); gap: 6px; margin-top: 10px; }
 .court-quick-slots a { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 7px 4px; background: var(--surface-muted); text-decoration: none; border: 1px solid var(--line); border-radius: 5px; min-height: 52px; }
 .court-quick-slots a:hover { border-color: var(--accent); color: var(--accent-strong); }
 .court-quick-slots strong { font-size: 14px; }
 .court-quick-slots a > span { color: var(--muted); font-size: 12px; }
 .court-quick-slots > .muted { grid-column: 1/-1; font-size: 13px; }
-.court-card-link { align-self: flex-start; font-size: 13px; font-weight: 650; margin-top: auto; padding-top: 14px; }
+.court-card-link { align-self: flex-start; font-size: 13px; font-weight: 650; padding-top: 14px; }
 .catalogue-layout .club-directory-map { position: sticky; top: 20px; height: min(75vh, 760px); min-height: 440px; border-radius: 8px; overflow: hidden; z-index: 0; }
 .catalogue-layout .club-directory-map-canvas { height: 100%; min-height: 440px; }
 .club-visual-summary:has(.court-gallery) { margin-bottom: 0; }
@@ -256,7 +257,7 @@ body {
 }
 @media (max-width: 420px) {
   .court-card-grid, .has-map .court-card-grid { grid-template-columns: minmax(0, 1fr); }
-  .court-quick-slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .court-quick-slots { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: 1fr; min-block-size: 3.5rem; }
   .court-hero-content h1 { font-size: 25px; }
   .home-courts { gap: 14px; }
 }

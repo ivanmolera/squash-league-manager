@@ -1,5 +1,6 @@
 import { readFile, mkdir, copyFile, writeFile } from "node:fs/promises";
 import path from "node:path";
+import excludedClubs from "../data/excluded-census-clubs.json" with { type: "json" };
 
 const source = process.argv[2];
 const media = process.argv[3];
@@ -14,7 +15,7 @@ await mkdir(target, { recursive: true });
 await copyFile(path.join(source, "static", "hero.webp"), path.join(target, "hero.webp"));
 const catalogue = [];
 for (const club of clubs) {
-  if (club.id === "c38") continue; // Private residence, excluded from SquashFlow.
+  if (excludedClubs.includes(club.id)) continue;
   const publicPhotos = club.availableCount > 0 ? (photos[club.id] ?? []).filter((photo) => photo.public &&
     (!photo.court || club.courts.some((court) => court.id === photo.court && ["full", "partial"].includes(court.availability)))) : [];
   const selected = (selection[club.id] ?? []).map((id) => publicPhotos.find((photo) => photo.id === id)).filter(Boolean);
@@ -32,7 +33,7 @@ for (const club of clubs) {
     longitude: geo[club.id]?.lng ?? null,
     phone: club.details["Telèfon del centre (cens)"] ?? null,
     websiteUrl: club.details["Web del centre"] ?? null,
-    restricted: ["c15", "c22", "c24", "x00"].includes(club.id),
+    restricted: ["c15", "c22", "c24"].includes(club.id),
     photos: gallery,
     courts: club.courts.map((court) => ({ id: court.id, name: court.name, availability: court.availability }))
   });

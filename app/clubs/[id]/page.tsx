@@ -21,11 +21,14 @@ import { clubMapUrl } from "@/src/lib/club-map";
 import { isClubEffectivelyActive } from "@/src/lib/entity-activity";
 import {
   addDaysToCourtDateKey,
+  courtBookingUrl,
   courtDateKey,
   courtLocalDateTimeToUtc,
+  courtSlots,
   courtWeekStart,
   formatCourtBookingDay,
-  formatCourtBookingTime
+  formatCourtBookingTime,
+  overlapsCourtSlot
 } from "@/src/lib/court-booking-time";
 import { getFeatureSettings } from "@/src/lib/features";
 import { getDictionary } from "@/src/lib/i18n";
@@ -78,10 +81,6 @@ function addDays(date: Date, days: number) {
   return courtLocalDateTimeToUtc(addDaysToCourtDateKey(courtDateKey(date), days));
 }
 
-function slotDate(day: Date, hour: number, minute: number) {
-  return courtLocalDateTimeToUtc(courtDateKey(day), hour, minute);
-}
-
 function formatDay(date: Date, locale: string) {
   return formatCourtBookingDay(date, locale);
 }
@@ -104,11 +103,6 @@ function clampDate(date: Date, start: Date, endExclusive: Date) {
 
 function formatTime(date: Date) {
   return formatCourtBookingTime(date);
-}
-
-function isSlotOverlapping(reservation: { startsAt: Date; endsAt: Date }, startsAt: Date) {
-  const endsAt = new Date(startsAt.getTime() + 60 * 60 * 1000);
-  return reservation.startsAt < endsAt && reservation.endsAt > startsAt;
 }
 
 function playerName(player: { firstName: string; lastName: string }) {
@@ -240,10 +234,7 @@ export default async function ClubDetailPage({
         orderBy: [{ courtReservation: { startsAt: "asc" } }]
       })
     : [];
-  const slots = Array.from({ length: 13 }, (_, index) => ({
-    hour: 8 + index,
-    minute: 0
-  }));
+  const slots = courtSlots.map((slot) => ({ ...slot, startsAt: courtLocalDateTimeToUtc(selectedBookingDateKey, slot.hour, slot.minute) }));
   const now = new Date();
   const localLeagues = features.leagues ? await prisma.competition.findMany({
     where: {
@@ -351,12 +342,12 @@ export default async function ClubDetailPage({
                 </thead>
                 <tbody>
                   {slots.map((slot) => (
-                    <tr key={`${slot.hour}:${slot.minute}`}>
-                      <th>{`${String(slot.hour).padStart(2, "0")}:${String(slot.minute).padStart(2, "0")}`}</th>
+                    <tr key={slot.time}>
+                      <th>{slot.time}</th>
                       {courts.map((court) => {
-                        const startsAt = slotDate(selectedBookingDate, slot.hour, slot.minute);
-                        const reservation = selectedDayReservations.find((item) => item.courtNumber === court.number && isSlotOverlapping(item, startsAt));
-                        const isPast = startsAt < new Date();
+                        const { startsAt } = slot;
+                        const reservation = selectedDayReservations.find((item) => item.courtNumber === court.number && overlapsCourtSlot(item, startsAt));
+                        const isPast = startsAt < now;
                         const isClosed = closedDayKeys.has(selectedBookingDateKey);
                         const canBook = currentUser && canUseClubCourts && !reservation && !isPast && !isClosed && selectedDayUserReservationCount < 3;
                         const proposal = showMatchProposals ? reservation?.matchProposal : null;
@@ -407,7 +398,7 @@ export default async function ClubDetailPage({
                             ) : canBook ? (
                               <details className="slot-booking-details">
                                 <summary>{formatTime(startsAt)}</summary>
-                                <Link className="court-booking-confirm-link" href={`/clubs/${club.id}/book?date=${selectedBookingDateKey}&hour=${slot.hour}&court=${court.number}`}>{t.bookCourt}</Link>
+                                <Link className="court-booking-confirm-link" href={courtBookingUrl(club.id, selectedBookingDateKey, slot, court.number)}>{t.bookCourt}</Link>
                                 {showMatchProposals && currentPlayer ? (
                                   <form className="slot-booking-form" action={proposeMatchAction}>
                                     <input type="hidden" name="clubId" value={club.id} />
@@ -427,7 +418,7 @@ export default async function ClubDetailPage({
                                 ) : null}
                               </details>
                             ) : !currentUser && !isPast ? (
-                              <Link href={`/clubs/${club.id}/book?date=${selectedBookingDateKey}&hour=${slot.hour}&court=${court.number}`}>{formatTime(startsAt)}</Link>
+                              <Link href={courtBookingUrl(club.id, selectedBookingDateKey, slot, court.number)}>{slot.time}</Link>
                             ) : (
                               <span>{formatTime(startsAt)}</span>
                             )}

@@ -1668,37 +1668,6 @@
     ]
   },
   {
-    "id": "x00",
-    "name": "Centre Penitenciari Brians 2",
-    "city": "Sant Esteve Sesrovires",
-    "province": "Barcelona",
-    "address": "Ctra. de Martorell a Capellades km 23",
-    "availableCourts": 3,
-    "latitude": 41.47327,
-    "longitude": 1.88118,
-    "phone": "+34 936 935 000",
-    "websiteUrl": null,
-    "restricted": true,
-    "photos": [],
-    "courts": [
-      {
-        "id": "1",
-        "name": "Pista 1",
-        "availability": "full"
-      },
-      {
-        "id": "2",
-        "name": "Pista 2",
-        "availability": "full"
-      },
-      {
-        "id": "3",
-        "name": "Pista 3",
-        "availability": "full"
-      }
-    ]
-  },
-  {
     "id": "x01",
     "name": "Club Tennis Les Sureres",
     "city": "Mataró",

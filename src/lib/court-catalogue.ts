@@ -30,12 +30,6 @@ export function courtLabel(number: number, inventory: Inventory) {
   return inventory.find((court) => court.sourceId === String(number))?.name.replace(/^Pista\s+/i, "") ?? String(number);
 }
 
-export function freeCourtNumbers(numbers: number[], reservations: { courtNumber: number; startsAt: Date; endsAt: Date }[], startsAt: Date) {
-  const end = new Date(startsAt.getTime() + 60 * 60 * 1000);
-  return numbers.filter((number) =>
-    !reservations.some((reservation) => reservation.courtNumber === number && reservation.startsAt < end && reservation.endsAt > startsAt));
-}
-
 export function safeBookingReturn(value: unknown) {
   if (value === "/open-matches" || value === "/open-matches?create=1#pick-club") return value;
   return typeof value === "string" && /^\/clubs\/[a-f0-9-]{36}\/book\?(?:[^\\\r\n])*$/i.test(value) ? value : "/dashboard";

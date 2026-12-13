@@ -1,4 +1,36 @@
 export const COURT_BOOKING_TIME_ZONE = "Europe/Madrid";
+export const COURT_SLOT_MINUTES = 45;
+const openingMinute = 8 * 60;
+const closingMinute = 21 * 60;
+
+export const courtSlots = Array.from({ length: Math.floor((closingMinute - openingMinute) / COURT_SLOT_MINUTES) }, (_, index) => {
+  const start = openingMinute + index * COURT_SLOT_MINUTES;
+  const hour = Math.floor(start / 60), minute = start % 60;
+  return { hour, minute, time: `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}` };
+});
+
+export function courtSlotEnd(startsAt: Date) {
+  return new Date(startsAt.getTime() + COURT_SLOT_MINUTES * 60_000);
+}
+
+export function overlapsCourtSlot(reservation: { startsAt: Date; endsAt: Date }, startsAt: Date) {
+  return reservation.startsAt < courtSlotEnd(startsAt) && reservation.endsAt > startsAt;
+}
+
+export function freeCourtNumbers(numbers: number[], reservations: { courtNumber: number; startsAt: Date; endsAt: Date }[], startsAt: Date) {
+  return numbers.filter((number) => !reservations.some((r) => r.courtNumber === number && overlapsCourtSlot(r, startsAt)));
+}
+
+export function courtBookingUrl(id: string, date: string, { hour, minute }: { hour: number; minute: number }, court: number) {
+  return `/clubs/${id}/book?date=${date}&hour=${hour}&minute=${minute}&court=${court}`;
+}
+
+export function isBookableCourtSlot(startsAt: Date, now = new Date()) {
+  if (!Number.isFinite(+startsAt) || startsAt < now || startsAt.getUTCSeconds() || startsAt.getUTCMilliseconds()) return false;
+  const { hour, minute } = courtBookingHourMinute(startsAt);
+  return courtSlots.some((slot) => slot.hour === hour && slot.minute === minute) &&
+    courtDateKey(startsAt) < addDaysToCourtDateKey(courtDateKey(courtWeekStart(now)), 14);
+}
 
 type CourtBookingDateParts = {
   day: number;
@@ -8,17 +40,19 @@ type CourtBookingDateParts = {
   year: number;
 };
 
+const partsFormatter = new Intl.DateTimeFormat("en-GB", {
+  day: "2-digit",
+  hour: "2-digit",
+  hourCycle: "h23",
+  hour12: false,
+  minute: "2-digit",
+  month: "2-digit",
+  timeZone: COURT_BOOKING_TIME_ZONE,
+  year: "numeric"
+});
+
 function courtBookingParts(date: Date): CourtBookingDateParts {
-  const parts = new Intl.DateTimeFormat("en-GB", {
-    day: "2-digit",
-    hour: "2-digit",
-    hourCycle: "h23",
-    hour12: false,
-    minute: "2-digit",
-    month: "2-digit",
-    timeZone: COURT_BOOKING_TIME_ZONE,
-    year: "numeric"
-  }).formatToParts(date);
+  const parts = partsFormatter.formatToParts(date);
 
   const value = (type: Intl.DateTimeFormatPartTypes) => Number(parts.find((part) => part.type === type)?.value);
 

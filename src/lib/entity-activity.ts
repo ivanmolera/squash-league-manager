@@ -1,4 +1,5 @@
 import type { Prisma } from "@prisma/client";
+import excludedClubs from "../../data/excluded-census-clubs.json" with { type: "json" };
 
 export const activePlayerWhere = {
   active: true,
@@ -20,7 +21,7 @@ export const activeFederationWhere = {
 
 export const catalunyaCatalogueWhere = {
   ...activeClubWhere,
-  censusId: { not: "c38" },
+  censusId: { notIn: excludedClubs },
   federation: { is: { code: "CAT", active: true } },
   censusAvailableCourts: { gt: 0 }
 } satisfies Prisma.ClubWhereInput;

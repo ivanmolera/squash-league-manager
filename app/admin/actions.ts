@@ -9,10 +9,10 @@ import { getCurrentUser, isManagerFor } from "@/src/lib/auth";
 import { maxTournamentSeedCount } from "@/src/lib/competition-rules";
 import {
   addDaysToCourtDateKey,
-  courtBookingHourMinute,
   courtDateKey,
   courtLocalDateTimeToUtc,
-  courtWeekStart
+  courtSlotEnd,
+  isBookableCourtSlot
 } from "@/src/lib/court-booking-time";
 import { featureKeys, isFeatureAvailable, isFeatureEnabled } from "@/src/lib/features";
 import { syncClubManagerAccount, syncFederationManagerAccount } from "@/src/lib/manager-access";
@@ -283,23 +283,6 @@ function clubJoinRequestEmailHtml({
   `;
 }
 
-function weekStart(date = new Date()) {
-  return courtWeekStart(date);
-}
-
-function isBookableCourtSlot(startsAt: Date) {
-  const currentWeekStart = weekStart();
-  const nextWeekEnd = courtLocalDateTimeToUtc(addDaysToCourtDateKey(courtDateKey(currentWeekStart), 14));
-  const { hour, minute } = courtBookingHourMinute(startsAt);
-
-  return startsAt >= new Date() &&
-    startsAt >= currentWeekStart &&
-    startsAt < nextWeekEnd &&
-    minute === 0 &&
-    hour >= 8 &&
-    hour <= 20;
-}
-
 function clampSkillLevel(value: number) {
   return Math.max(0, Math.min(7, Math.round(value * 100) / 100));
 }
@@ -371,7 +354,7 @@ async function assertCourtBookingAllowed({
     throw new Error("Solo los jugadores abonados a este club pueden reservar sus pistas.");
   }
 
-  const endsAt = new Date(startsAt.getTime() + 60 * 60 * 1000);
+  const endsAt = courtSlotEnd(startsAt);
   const overlappingUserReservation = await prisma.courtReservation.findFirst({
     where: {
       userId: currentUserId,
@@ -431,7 +414,7 @@ async function assertCourtSlotAvailable({
     throw new Error("El club está cerrado en la fecha seleccionada.");
   }
 
-  const endsAt = new Date(startsAt.getTime() + 60 * 60 * 1000);
+  const endsAt = courtSlotEnd(startsAt);
   const overlapping = await prisma.courtReservation.findFirst({
     where: {
       clubId,
@@ -3519,7 +3502,7 @@ export async function reserveCourtAction(formData: FormData) {
     startsAt: textValue(formData.get("startsAt"))
   });
   const startsAt = new Date(parsed.startsAt);
-  const endsAt = new Date(startsAt.getTime() + 60 * 60 * 1000);
+  const endsAt = courtSlotEnd(startsAt);
 
   if (!isBookableCourtSlot(startsAt)) {
     throw new Error("La franja seleccionada no se puede reservar.");
@@ -3598,7 +3581,7 @@ export async function proposeMatchAction(formData: FormData) {
     confirmOverlap: formData.get("confirmOverlap") === "on"
   });
   const startsAt = new Date(parsed.startsAt);
-  const endsAt = new Date(startsAt.getTime() + 60 * 60 * 1000);
+  const endsAt = courtSlotEnd(startsAt);
 
   if (!isBookableCourtSlot(startsAt)) {
     throw new Error("La franja seleccionada no se puede reservar.");

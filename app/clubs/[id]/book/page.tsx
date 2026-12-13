@@ -5,7 +5,7 @@ import { Navigation } from "@/app/navigation";
 import { getCurrentUser } from "@/src/lib/auth";
 import { bookingCourts, censusCourtFields, courtPhotos } from "@/src/lib/court-catalogue";
 import { getBookingPlayer } from "@/src/lib/booking-player";
-import { courtDateKey, courtLocalDateTimeToUtc, courtWeekStart, addDaysToCourtDateKey, formatCourtBookingDay, formatCourtBookingTime } from "@/src/lib/court-booking-time";
+import { COURT_SLOT_MINUTES, courtBookingUrl, courtDateKey, courtLocalDateTimeToUtc, courtSlotEnd, formatCourtBookingDay, formatCourtBookingTime, isBookableCourtSlot } from "@/src/lib/court-booking-time";
 import { catalunyaCatalogueWhere } from "@/src/lib/entity-activity";
 import { requireFeature } from "@/src/lib/features";
 import { getDictionary } from "@/src/lib/i18n";
@@ -16,20 +16,19 @@ export const dynamic = "force-dynamic";
 
 export default async function ConfirmBooking({ params, searchParams }: {
   params: Promise<{ id: string }>;
-  searchParams: Promise<{ date?: string; hour?: string; court?: string }>;
+  searchParams: Promise<{ date?: string; hour?: string; minute?: string; court?: string }>;
 }) {
   await requireFeature("court_bookings");
   const { id } = await params;
   const query = await searchParams;
   if (!/^[a-f0-9-]{36}$/i.test(id) || !/^\d{4}-\d{2}-\d{2}$/.test(query.date ?? "")) notFound();
   const hour = Number(query.hour);
+  const minute = Number(query.minute ?? 0);
   const court = Number(query.court);
-  if (!Number.isInteger(hour) || hour < 8 || hour > 20 || !Number.isInteger(court) || court < 1) notFound();
-  const startsAt = courtLocalDateTimeToUtc(query.date!, hour);
+  if (!Number.isInteger(hour) || hour < 8 || hour > 20 || !Number.isInteger(minute) || minute < 0 || minute > 59 || !Number.isInteger(court) || court < 1) notFound();
+  const startsAt = courtLocalDateTimeToUtc(query.date!, hour, minute);
   if (Number.isNaN(startsAt.getTime()) || courtDateKey(startsAt) !== query.date) notFound();
-  const endsAt = new Date(startsAt.getTime() + 3600000);
-  const now = new Date();
-  const endWindow = courtLocalDateTimeToUtc(addDaysToCourtDateKey(courtDateKey(courtWeekStart(now)), 14));
+  const endsAt = courtSlotEnd(startsAt);
   const [club, user, { locale, t }] = await Promise.all([
     prisma.club.findFirst({ where: { ...catalunyaCatalogueWhere, id, managesCourtBookings: true }, include: { censusCourts: { select: censusCourtFields }, closedDays: { where: { closedOn: new Date(`${query.date}T00:00:00Z`) } } } }),
     getCurrentUser(), getDictionary()
@@ -37,10 +36,10 @@ export default async function ConfirmBooking({ params, searchParams }: {
   const resource = club && bookingCourts(club).find((item) => item.number === court);
   if (!club || !resource) notFound();
   const overlap = await prisma.courtReservation.count({ where: { clubId: id, courtNumber: court, status: "active", startsAt: { lt: endsAt }, endsAt: { gt: startsAt } } });
-  const available = startsAt > now && startsAt < endWindow && courtDateKey(startsAt) === query.date && !club.closedDays.length && !overlap;
+  const available = isBookableCourtSlot(startsAt) && !club.closedDays.length && !overlap;
   const player = user ? await getBookingPlayer(user.id) : null;
   const allowed = player?.active && (club.publicCourtAccess || player.memberships.some((membership) => membership.clubId === id));
-  const returnTo = `/clubs/${id}/book?date=${query.date}&hour=${hour}&court=${court}`;
+  const returnTo = courtBookingUrl(id, query.date!, { hour, minute }, court);
   const photo = courtPhotos(club.courtPhotos)[0];
 
   return <main className="app-shell"><Navigation /><section className="booking-confirmation">
@@ -51,7 +50,7 @@ export default async function ConfirmBooking({ params, searchParams }: {
       <div className="booking-confirmation-data">
         <h2>{club.name}</h2><p><MapPin size={18} />{club.city}</p>
         <p><CalendarDays size={18} />{formatCourtBookingDay(startsAt, locale)}</p>
-        <p><Clock3 size={18} />{formatCourtBookingTime(startsAt)} - {formatCourtBookingTime(endsAt)} · 60 min</p>
+        <p><Clock3 size={18} />{formatCourtBookingTime(startsAt)} - {formatCourtBookingTime(endsAt)} · {COURT_SLOT_MINUTES} min</p>
         <p><strong>{t.court} {resource.label}</strong></p>
         <p className="booking-payment-note">{t.bookingNoPayment}</p>
         {!available ? <p className="warning-box" role="alert">{t.bookingSlotUnavailable}</p>
