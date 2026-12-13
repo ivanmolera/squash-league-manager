@@ -4,7 +4,6 @@ import {
   acceptMatchProposalAction,
   cancelCourtReservationAction,
   cancelMatchProposalAction,
-  proposeMatchAction,
   reviewClubJoinRequestAction
 } from "@/app/admin/actions";
 import { Navigation } from "@/app/navigation";
@@ -319,6 +318,8 @@ export default async function ClubDetailPage({
             {selectedDayUserReservationCount >= 3 || query?.bookingNotice === "limit" ? <p className="warning-box">{t.activeCourtReservationWarning}</p> : null}
             {query?.bookingNotice === "overlap" ? <p className="warning-box">{t.courtBookingOverlapWarning}</p> : null}
             {query?.bookingNotice === "unavailable" ? <p className="warning-box" role="alert">{t.bookingSlotUnavailable}</p> : null}
+            {query?.bookingNotice === "proposed" ? <p className="success-message" role="status">{t.proposalCreated}</p> : null}
+            {query?.bookingNotice === "proposalFailed" ? <p className="warning-box" role="alert">{t.proposalFailed}</p> : null}
             <div className="court-booking-toolbar">
               {previousBookingDate ? (
                 <Link aria-label={t.previousDay} className="court-booking-arrow" href={`/clubs/${club.id}?bookingDate=${previousBookingDate}#reservas`}>‹</Link>
@@ -400,7 +401,7 @@ export default async function ClubDetailPage({
                                 <summary>{formatTime(startsAt)}</summary>
                                 <Link className="court-booking-confirm-link" href={courtBookingUrl(club.id, selectedBookingDateKey, slot, court.number)}>{t.bookCourt}</Link>
                                 {showMatchProposals && currentPlayer ? (
-                                  <form className="slot-booking-form" action={proposeMatchAction}>
+                                  <form className="slot-booking-form" action="/open-matches/propose" method="post">
                                     <input type="hidden" name="clubId" value={club.id} />
                                     <input type="hidden" name="courtNumber" value={court.number} />
                                     <input type="hidden" name="startsAt" value={startsAt.toISOString()} />

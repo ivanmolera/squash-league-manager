@@ -166,10 +166,17 @@ try {
   const row = page.locator("#reservas tbody tr").filter({ has: page.getByRole("rowheader", { name: "11:45", exact: true }) });
   const picker = row.locator("details").first();
   await picker.locator("summary").click();
+  const form = await picker.locator(".slot-booking-form").evaluate(el => Object.fromEntries(new FormData(el)));
   await picker.locator(".slot-booking-form button").click();
+  await page.waitForURL(url => url.pathname === `/clubs/${publicClub.id}` && url.searchParams.get("bookingNotice") === "proposed");
+  assert.ok(await page.locator("#reservas [role=status]").isVisible());
   await page.waitForFunction(() => [...document.querySelectorAll("#reservas tbody tr")].find(r => r.querySelector("th")?.textContent === "11:45")?.querySelector(".reserved-slot"));
   const proposed = await prisma.courtReservation.findFirstOrThrow({ where: { userId: joiner.user.id, startsAt: courtLocalDateTimeToUtc(nextDay, 11, 45), matchProposal: { is: { type: "friendly" } } } });
   assert.equal(+proposed.endsAt, +courtSlotEnd(proposed.startsAt));
+  const duplicate = await ctx.request.post(new URL("/open-matches/propose", app).href, { form, headers: { Origin: app.origin }, maxRedirects: 0 });
+  assert.equal(duplicate.status(), 303);
+  assert.match(duplicate.headers().location, /bookingNotice=proposalFailed/);
+  assert.equal(await prisma.courtReservation.count({ where: { clubId: publicClub.id, startsAt: proposed.startsAt, courtNumber: proposed.courtNumber } }), 1);
   await ctx.close();
   console.log("Desktop, tablet, mobile: four random courts per load, club crests, translated footer credits, aligned slots, 45-minute bookings and QR verified.");
 } finally {

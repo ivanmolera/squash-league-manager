@@ -3607,7 +3607,7 @@ export async function proposeMatchAction(formData: FormData) {
     });
   } catch (error) {
     if (error instanceof CourtBookingNotice) {
-      redirect(courtBookingNoticeUrl(club.id, startsAt, error.notice));
+      return courtBookingNoticeUrl(club.id, startsAt, error.notice);
     }
     throw error;
   }
@@ -3646,6 +3646,7 @@ export async function proposeMatchAction(formData: FormData) {
   });
 
   revalidatePath(`/clubs/${club.id}`);
+  return `/clubs/${club.id}?bookingDate=${courtDateKey(startsAt)}&bookingNotice=proposed#reservas`;
 }
 
 export async function acceptMatchProposalAction(formData: FormData) {
