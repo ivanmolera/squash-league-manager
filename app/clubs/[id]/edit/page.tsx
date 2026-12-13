@@ -66,7 +66,6 @@ export default async function EditClubPage({
           <label>{t.clubPhone}<input name="phone" type="tel" defaultValue={club.phone ?? ""} /></label>
           <label>{t.website}<input name="websiteUrl" type="url" defaultValue={club.websiteUrl ?? ""} /></label>
           <label>{t.closedDays}<textarea name="closedDays" defaultValue={club.closedDays.map((day) => day.closedOn.toISOString().slice(0, 10)).join("\n")} placeholder="2026-01-01" /></label>
-          <label className="check-line"><input name="showContactPublic" type="checkbox" defaultChecked={club.showContactPublic} /> {t.showClubContactPublic}</label>
           <label>{t.assignedManager}
             <select name="managerSelection" defaultValue={club.managerPlayerId
               ? `player:${club.managerPlayerId}`

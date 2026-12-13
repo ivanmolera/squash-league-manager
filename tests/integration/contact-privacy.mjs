@@ -57,6 +57,23 @@ try {
   await prisma.playerLinkRequest.create({ data: { userId: accountOnly.id, candidatePlayerId: withoutAccount.id,
     requestedFirstName: "Unlinked", requestedLastName: "Fixture", requestedEmail: accountOnlyEmail, matchScore: 90 } });
   const club = await prisma.club.findFirstOrThrow({ where: { active: true, censusAvailableCourts: { gt: 0 }, publicCourtAccess: true } });
+  const phone = "club-phone-" + tag;
+  const websiteUrl = `https://${tag}.example.invalid/club`;
+  secrets.push(phone, websiteUrl);
+  try {
+    for (const showContactPublic of [true, false]) {
+      await prisma.club.update({ where: { id: club.id }, data: { phone, websiteUrl, managerUserId: manager.id, showContactPublic } });
+      for (const viewer of [null, "other", "manager", "federation", "admin"]) {
+        const present = ["manager", "admin"].includes(viewer) ? [phone, websiteUrl] : [websiteUrl];
+        for (const rsc of [false, true]) await check("/clubs/" + club.id, viewer, { present, rsc });
+      }
+    }
+  } finally {
+    secrets.splice(-2);
+    await prisma.club.update({ where: { id: club.id }, data: {
+      phone: club.phone, websiteUrl: club.websiteUrl, managerUserId: club.managerUserId, showContactPublic: club.showContactPublic
+    } });
+  }
   await prisma.club.update({ where: { id: club.id }, data: { managerUserId: manager.id } });
   await prisma.clubJoinRequest.create({ data: { clubId: club.id, playerId: owner.player.id } });
   const path = "/players/" + owner.player.id;

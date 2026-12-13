@@ -62,10 +62,6 @@ export function ClubFields({
           ))}
         </select>
       </label>
-      <label className="check-line">
-        <input name="showContactPublic" type="checkbox" defaultChecked={club?.showContactPublic ?? true} />
-        {labels.showClubContactPublic}
-      </label>
     </>
   );
 }

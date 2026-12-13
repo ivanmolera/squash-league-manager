@@ -42,7 +42,10 @@ type Dictionary = Awaited<ReturnType<typeof getDictionary>>["t"];
 async function getClub(id: string) {
   return prisma.club.findUnique({
     where: { id },
-    include: {
+    select: {
+      id: true, name: true, active: true, managerUserId: true, logoUrl: true, websiteUrl: true,
+      city: true, province: true, address: true, postalCode: true, latitude: true, longitude: true,
+      publicCourtAccess: true, managesCourtBookings: true, availableCourts: true, censusAvailableCourts: true, courtPhotos: true,
       federation: { select: { active: true, code: true, ranking: { select: { code: true } } } },
       manager: { select: { displayName: true } },
       managerPlayer: { select: { firstName: true, lastName: true } },
@@ -162,9 +165,9 @@ export default async function ClubDetailPage({
   const isAdmin = Boolean(currentUser?.roles.some((role) => role.role === "admin"));
   const canEdit = isAdmin || isManagerFor(currentUser, club.managerUserId);
   if (!isClubEffectivelyActive(club) && !canEdit) notFound();
-  const canSeeContact = canEdit || club.showContactPublic;
+  const privateContact = canEdit ? await prisma.club.findUnique({ where: { id }, select: { phone: true } }) : null;
   const membershipsBySeason = groupMembershipsBySeason(club.memberships);
-  const mapUrl = features.club_maps && canSeeContact ? clubMapUrl(club) : null;
+  const mapUrl = features.club_maps ? clubMapUrl(club) : null;
   const community = autonomousCommunityForClub(club);
   const courts = bookingCourts(club);
   const showBookings = features.court_bookings && isClubEffectivelyActive(club) && club.managesCourtBookings && courts.length > 0;
@@ -279,7 +282,7 @@ export default async function ClubDetailPage({
               {community ? <div className="club-detail-community-flag"><RankingCodeBadge code={community.code} /></div> : null}
               <div className="club-location-lines">
                 <p>{club.city ?? t.notProvidedFemale}</p>
-                <p>{canSeeContact ? club.address ?? t.notProvidedFemale : t.privateFemaleValue}</p>
+                <p>{club.address ?? t.notProvidedFemale}</p>
                 <p>
                   {club.postalCode ?? t.notProvided}
                   {club.province ? ` (${club.province})` : ""}
@@ -287,13 +290,11 @@ export default async function ClubDetailPage({
               </div>
               <p>
                 <strong>{t.website}:</strong>{" "}
-                {canSeeContact
-                  ? club.websiteUrl
-                    ? <a href={websiteHref(club.websiteUrl)} rel="noreferrer" target="_blank">{websiteLabel(club.websiteUrl)}</a>
-                    : t.notProvidedFemale
-                  : t.privateFemaleValue}
+                {club.websiteUrl
+                  ? <a href={websiteHref(club.websiteUrl)} rel="noreferrer" target="_blank">{websiteLabel(club.websiteUrl)}</a>
+                  : t.notProvidedFemale}
               </p>
-              <p><strong>{t.clubPhone}:</strong> {canSeeContact ? club.phone ?? t.notProvided : t.privateValue}</p>
+              {privateContact ? <p><strong>{t.clubPhone}:</strong> {privateContact.phone ?? t.notProvided}</p> : null}
               <p><strong>{t.assignedManager}:</strong> {formatClubManagerName(club.managerPlayer, club.manager) ?? (club.managerUserId ? t.notProvided : t.noManager)}</p>
               <p><strong>{t.availableCourts}:</strong> {club.censusAvailableCourts ?? club.availableCourts}</p>
               <p><strong>{t.courtAccess}:</strong> {club.publicCourtAccess ? t.publicCourtAccess : t.membersOnlyCourtAccess}</p>

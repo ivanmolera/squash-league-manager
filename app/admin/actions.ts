@@ -131,7 +131,6 @@ const clubSchema = z.object({
   publicCourtAccess: z.coerce.boolean().default(true),
   closedDays: z.string().optional(),
   websiteUrl: z.string().url().optional().or(z.literal("")),
-  showContactPublic: z.coerce.boolean().default(false),
   managerSelection: z.string(),
   federationId: z.string().uuid().optional().or(z.literal(""))
 });
@@ -2349,7 +2348,6 @@ export async function saveClubAction(formData: FormData) {
     publicCourtAccess: formData.get("publicCourtAccess") === "on",
     closedDays: formData.get("closedDays")?.toString(),
     websiteUrl: textValue(formData.get("websiteUrl")) ?? "",
-    showContactPublic: formData.get("showContactPublic") === "on",
     managerSelection: textValue(formData.get("managerSelection")) ?? "",
     federationId: textValue(formData.get("federationId")) ?? ""
   });
@@ -2440,7 +2438,6 @@ export async function saveClubAction(formData: FormData) {
           publicCourtAccess: parsed.publicCourtAccess,
           websiteUrl: parsed.websiteUrl || null,
           logoUrl,
-          showContactPublic: parsed.showContactPublic,
           managerUserId: isAdmin ? managerUserId : undefined,
           managerPlayerId: isAdmin ? managerPlayerId : undefined,
           federationId: isAdmin ? parsed.federationId || null : undefined
@@ -2460,7 +2457,7 @@ export async function saveClubAction(formData: FormData) {
           publicCourtAccess: parsed.publicCourtAccess,
           websiteUrl: parsed.websiteUrl || null,
           logoUrl: logoUrl ?? null,
-          showContactPublic: parsed.showContactPublic,
+          showContactPublic: false,
           managerUserId,
           managerPlayerId,
           federationId: parsed.federationId || null
