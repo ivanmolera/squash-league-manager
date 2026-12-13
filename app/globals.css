@@ -81,10 +81,9 @@ body {
 .court-hero-content { width: min(100%, 900px); margin: auto; }
 .court-hero-brand { color: #17251f; font-size: 15px; font-weight: 900; margin: 0 0 14px; }
 .court-hero-brand span { color: #c94b34; }
-.court-hero-content h1 { font-size: 44px; line-height: 1.35; margin: 0 0 28px; font-weight: 900; }
-.court-hero-content h1 span { background: #10251c; color: white; padding: 4px 12px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.court-hero-content h1 { display: grid; justify-items: start; width: fit-content; max-width: 100%; font-size: 44px; line-height: 1.15; margin: 0 0 28px; font-weight: 900; transform: rotate(-1.5deg); }
+.court-hero-content h1 span { max-width: 100%; background: #080808; color: white; padding: 4px 12px; border-radius: 8px; }
 .court-hero-content h1 span:last-child { color: #7ce9bb; }
-.court-hero-content h1 i { color: #ff997e; font-style: normal; }
 .court-search { display: grid; grid-template-columns: minmax(170px, 1.5fr) minmax(180px, 1fr) auto; gap: 12px; background: white; color: #182b21; border: 1px solid #d5e0d9; padding: 12px; border-radius: 8px; align-items: center; }
 .court-search label { display: flex; flex-direction: row; align-items: center; gap: 12px; margin: 0; padding: 0 12px; min-width: 0; font-size: 14px; font-weight: 700; }
 .court-search label + label { border-left: 1px solid #d7e2db; }

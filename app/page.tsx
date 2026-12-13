@@ -115,7 +115,7 @@ export default async function Home() {
         <img className="court-hero-image" src="/courts/hero.webp" alt={t.squashCourts} width="1600" height="1200" fetchPriority="high" />
         <div className="court-hero-content">
           <p className="court-hero-brand">SQUASHFLOW<span>.</span></p>
-          <h1><span>{t.findYourCourt}<i>.</i></span></h1>
+          <h1><span>{t.findYourCourt}.</span>{" "}<span>{t.findYourMatch}.</span></h1>
           <CourtSearch t={t} />
         </div>
       </section>
