@@ -93,12 +93,17 @@ try {
     await page.goto(new URL(`/admin/clubs?city=Terrassa&date=${nextDay}&map=0`, app).href);
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator(".court-card-manager").count(), 1);
-    const title = page.locator(`.court-card-title h2 a[href*="${publicClub.id}"]`);
-    assert.equal(await title.getByRole("img").count(), 0); // Adjacent to the linked name, the crest is decorative.
-    assert.equal(await title.locator("img").getAttribute("src"), "/icon.svg");
-    await title.locator("img").evaluate(img => img.decode());
+    assert.match(await page.locator(".court-card-manager").innerText(), /:\nTest Player$/);
+    const card = page.locator(".court-card").filter({ has: page.getByRole("heading", { name: publicClub.name, exact: true }) });
+    const crest = card.locator(".court-card-info img");
+    assert.equal(await crest.getAttribute("src"), "/icon.svg");
+    await crest.evaluate(img => img.decode());
+    const logoBox = await crest.boundingBox(), titleBox = await card.locator(".court-card-title").boundingBox();
+    assert.equal(logoBox.width, 60);
+    assert.ok(logoBox.y >= titleBox.y + titleBox.height);
+    assert.ok(Math.abs((logoBox.x + logoBox.width) - (titleBox.x + titleBox.width)) < 1);
     const otherClub = clubs.find(c => c.city === "Terrassa" && c.id !== publicClub.id);
-    assert.equal(await page.locator(`.court-card-title h2 a[href*="${otherClub.id}"] img`).count(), otherClub.logoUrl ? 1 : 0);
+    assert.equal(await page.locator(".court-card").filter({ has: page.getByRole("heading", { name: otherClub.name, exact: true }) }).locator(".court-card-info img").count(), otherClub.logoUrl ? 1 : 0);
     const checkAlignment = async () => {
       const positions = await page.locator(".court-card").evaluateAll(items => items.map(card => {
         const box = card.getBoundingClientRect();

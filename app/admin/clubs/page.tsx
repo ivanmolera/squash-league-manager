@@ -97,14 +97,15 @@ export default async function ClubsPage({ searchParams }: {
                 </Link>
                 <div className="court-card-body">
                   <div className="court-card-title">
-                    <h2><Link href={`/clubs/${club.id}?bookingDate=${date}`}>
-                      {club.logoUrl ? <ClubCrest clubName={club.name} logoUrl={club.logoUrl} size="tiny" decorative /> : null}
-                      <span>{club.name}</span>
-                    </Link></h2>
+                    <h2><Link href={`/clubs/${club.id}?bookingDate=${date}`}>{club.name}</Link></h2>
                     {isAdmin || isManagerFor(currentUser, club.managerUserId) ? <Link className="court-edit" title={t.edit} href={`/clubs/${club.id}/edit`}><Pencil size={16} /><span className="sr-only">{t.edit}</span></Link> : null}
                   </div>
-                  <p className="court-card-location"><MapPin size={15} />{club.city}</p>
-                  {manager ? <p className="court-card-manager">{t.assignedManager}: {manager}</p> : null}
+                  <div className="court-card-info">
+                    <div><p className="court-card-location"><MapPin size={15} />{club.city}</p>
+                      {manager ? <p className="court-card-manager">{t.assignedManager}:<br />{manager}</p> : null}
+                    </div>
+                    {club.logoUrl ? <ClubCrest clubName={club.name} logoUrl={club.logoUrl} decorative /> : null}
+                  </div>
                   <div className="court-card-booking">
                     {online ? <>
                       <p className="court-card-status"><Clock3 size={15} />{club.publicCourtAccess ? t.onlineBooking : t.membersOnlyCourtAccess}</p>

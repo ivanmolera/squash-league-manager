@@ -152,6 +152,8 @@ body {
 .court-card h2 { font-size: 16px; line-height: 1.45; margin: 0; min-width: 0; flex: 1; }
 .court-card h2 a { display: inline-flex; align-items: center; gap: 8px; min-height: 30px; max-width: 100%; text-decoration: none; }
 .court-edit { padding: 3px; color: var(--muted); }
+.court-card-info { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; column-gap: 10px; }
+.court-card-info .club-crest { width: 60px; height: 60px; padding: 4px; border-radius: 6px; justify-self: end; }
 .court-card-location, .court-card-status { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; margin: 5px 0; }
 .court-card-location svg, .court-card-status svg { flex: 0 0 auto; }
 .court-card-manager { font-size: 13px; color: var(--muted); margin: 5px 0 8px; }
