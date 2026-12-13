@@ -18,36 +18,46 @@ confirmation, with its own teal/coral palette and existing light/dark themes. Th
 map is initially collapsed on mobile. Login is requested after selection; both
 password login and Google login preserve the booking destination using an allowlist.
 
+The [Anybuddy open-match directory](https://www.anybuddyapp.com/en-fr/matchs)
+informed the list, locality/date/type filters, map and propose/join flow at
+`/open-matches`. SquashFlow uses its own proposal records and one available place
+per singles match. Guests see public offers; only current members see restricted
+ones. A competitive match displays the proposer's level, never personal contact
+details. Both booking and proposal feature toggles must be enabled.
+
 ## Catalogue data
 
 Source: the reviewed public derivatives and structured census used for Pistes Esquaix,
 from its local `atlas/seed` directory. Only selected public photos and public centre
 contact/location fields are exported. No audit documents, private photos or personal
-contact details are imported. The private Viladecavalls court has no precise location.
+contact details are imported. The private Viladecavalls court is entirely excluded.
 
-The source contains 39 facilities with 85 usable squash courts. The import links
+After excluding that private facility, 38 clubs with 84 playable courts remain;
+37 have curated court photography. The selectors in `data/court-photo-selection.json`
+prioritize floor and court views; a missing photograph stays missing. The import links
 existing clubs explicitly by reviewed name aliases, preserves their IDs and sporting
 history, and creates missing facilities. Existing records keep their managers,
-address, booking settings and reservable court count. The census inventory is stored
+address and public/member access policy. The census inventory is stored
 separately (`census_courts`), including original labels and courts with alternative
-uses. It is not automatically bound to reservation resource numbers.
+uses. Playable resources retain their original court numbers and display labels.
 
 The public catalogue is restricted to effectively active Catalunya clubs and excludes
 facilities the census confirms have no usable squash courts. Other regions remain in
-the database for historical results and existing relationships. Other active Catalunya
-clubs not yet in the census are retained. The administrator's entity-management page
-continues to list all entities.
+the database for historical results and existing relationships. The alignment deactivates
+out-of-scope clubs and non-Catalan federations without deleting them. Entity management
+still lists these clubs, grouped by federation.
 
 Regenerate the sanitized catalogue and selected public assets:
 
 ```sh
 node scripts/prepare-court-census.mjs /path/to/atlas /path/to/public-media
-node scripts/import-court-census.mjs --dry-run
-node scripts/import-court-census.mjs --apply
+node scripts/import-court-census.mjs --dry-run --align-catalogue --expect-playable=38
+node scripts/import-court-census.mjs --apply --align-catalogue --expect-playable=38
 ```
 
-The import requires the existing DATABASE_URL. It does not activate booking for new
-clubs, alter existing reservations or infer actual opening hours from an audit.
+The import requires DATABASE_URL. Explicit alignment enables bookings on playable clubs
+and checks that no future reservation would lose its court. Ordinary metadata imports
+preserve subsequent administrative changes on existing clubs.
 
 ## Booking safeguards
 
@@ -65,6 +75,5 @@ No live reservation was created and no booking email was sent during visual chec
 
 Real opening hours, prices, cancellation/refund policy and external calendar
 synchronization must come from each club. A census proves a court exists, not that a
-particular hour is available. Booking inventory should be reconciled with physical
-court labels before enabling new centres. Payments and shared payments are not
+particular hour is free of reservations made outside SquashFlow. Payments and shared payments are not
 implemented and are not represented as available.

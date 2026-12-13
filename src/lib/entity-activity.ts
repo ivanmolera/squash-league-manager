@@ -19,10 +19,10 @@ export const activeFederationWhere = {
 } satisfies Prisma.FederationWhereInput;
 
 export const catalunyaCatalogueWhere = {
-  AND: [activeClubWhere,
-    { OR: [{ censusId: { not: null } }, { province: { in: ["Barcelona", "Girona", "Lleida", "Tarragona"] } }, { federation: { is: { code: "CAT" } } }] },
-    { OR: [{ censusAvailableCourts: null }, { censusAvailableCourts: { gt: 0 } }] }
-  ]
+  ...activeClubWhere,
+  censusId: { not: "c38" },
+  federation: { is: { code: "CAT", active: true } },
+  censusAvailableCourts: { gt: 0 }
 } satisfies Prisma.ClubWhereInput;
 
 export function isClubEffectivelyActive(club: { active: boolean; federation?: { active: boolean } | null }) {

@@ -25,7 +25,7 @@ export default async function FederationsPage({
       include: {
         manager: { include: { player: true } },
         ranking: true,
-        _count: { select: { clubs: true, competitions: true } }
+        _count: { select: { clubs: { where: { active: true } }, competitions: true } }
       },
       orderBy: [{ name: "asc" }]
     })

@@ -3,9 +3,10 @@ import { notFound } from "next/navigation";
 import { CalendarDays, Clock3, MapPin, Check, LockKeyhole } from "lucide-react";
 import { Navigation } from "@/app/navigation";
 import { getCurrentUser } from "@/src/lib/auth";
-import { courtPhotos } from "@/src/lib/court-catalogue";
+import { bookingCourts, censusCourtFields, courtPhotos } from "@/src/lib/court-catalogue";
+import { getBookingPlayer } from "@/src/lib/booking-player";
 import { courtDateKey, courtLocalDateTimeToUtc, courtWeekStart, addDaysToCourtDateKey, formatCourtBookingDay, formatCourtBookingTime } from "@/src/lib/court-booking-time";
-import { activeClubWhere } from "@/src/lib/entity-activity";
+import { catalunyaCatalogueWhere } from "@/src/lib/entity-activity";
 import { requireFeature } from "@/src/lib/features";
 import { getDictionary } from "@/src/lib/i18n";
 import { prisma } from "@/src/lib/prisma";
@@ -30,14 +31,15 @@ export default async function ConfirmBooking({ params, searchParams }: {
   const now = new Date();
   const endWindow = courtLocalDateTimeToUtc(addDaysToCourtDateKey(courtDateKey(courtWeekStart(now)), 14));
   const [club, user, { locale, t }] = await Promise.all([
-    prisma.club.findFirst({ where: { AND: [activeClubWhere, { id, managesCourtBookings: true }] }, include: { closedDays: { where: { closedOn: new Date(`${query.date}T00:00:00Z`) } } } }),
+    prisma.club.findFirst({ where: { ...catalunyaCatalogueWhere, id, managesCourtBookings: true }, include: { censusCourts: { select: censusCourtFields }, closedDays: { where: { closedOn: new Date(`${query.date}T00:00:00Z`) } } } }),
     getCurrentUser(), getDictionary()
   ]);
-  if (!club || court > club.availableCourts) notFound();
+  const resource = club && bookingCourts(club).find((item) => item.number === court);
+  if (!club || !resource) notFound();
   const overlap = await prisma.courtReservation.count({ where: { clubId: id, courtNumber: court, status: "active", startsAt: { lt: endsAt }, endsAt: { gt: startsAt } } });
   const available = startsAt > now && startsAt < endWindow && courtDateKey(startsAt) === query.date && !club.closedDays.length && !overlap;
-  const player = user ? await prisma.player.findFirst({ where: { userId: user.id, active: true, isSportsProfile: true, mergedIntoPlayerId: null }, include: { memberships: { where: { toDate: null } } } }) : null;
-  const allowed = player && (club.publicCourtAccess || player.memberships.some((membership) => membership.clubId === id));
+  const player = user ? await getBookingPlayer(user.id) : null;
+  const allowed = player?.active && (club.publicCourtAccess || player.memberships.some((membership) => membership.clubId === id));
   const returnTo = `/clubs/${id}/book?date=${query.date}&hour=${hour}&court=${court}`;
   const photo = courtPhotos(club.courtPhotos)[0];
 
@@ -50,7 +52,7 @@ export default async function ConfirmBooking({ params, searchParams }: {
         <h2>{club.name}</h2><p><MapPin size={18} />{club.city}</p>
         <p><CalendarDays size={18} />{formatCourtBookingDay(startsAt, locale)}</p>
         <p><Clock3 size={18} />{formatCourtBookingTime(startsAt)} - {formatCourtBookingTime(endsAt)} · 60 min</p>
-        <p><strong>{t.court} {court}</strong></p>
+        <p><strong>{t.court} {resource.label}</strong></p>
         <p className="booking-payment-note">{t.bookingNoPayment}</p>
         {!available ? <p className="warning-box" role="alert">{t.bookingSlotUnavailable}</p>
           : !user ? <Link className="primary-link" href={`/login?next=${encodeURIComponent(returnTo)}`}><LockKeyhole size={18} />{t.signIn}</Link>

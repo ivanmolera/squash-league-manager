@@ -16,18 +16,18 @@ export default async function NewLeaguePage() {
   const [players, clubs, currentUser, dictionary, activeRankingCodes] = await Promise.all([
     prisma.player.findMany({
       where: activePlayerWhere,
-      include: {
-        user: true,
+      select: {
+        firstName: true, lastName: true, id: true,
         memberships: {
           where: { toDate: null },
-          include: { club: true },
+          select: { clubId: true, clubNameAtThatTime: true },
           orderBy: { fromDate: "desc" },
           take: 1
         }
       },
       orderBy: [{ lastName: "asc" }, { firstName: "asc" }]
     }),
-    prisma.club.findMany({ where: activeClubWhere, orderBy: [{ province: "asc" }, { name: "asc" }] }),
+    prisma.club.findMany({ where: activeClubWhere, select: { id: true, name: true, province: true }, orderBy: [{ province: "asc" }, { name: "asc" }] }),
     getCurrentUser(),
     getDictionary(),
     getActiveRankingCodes()

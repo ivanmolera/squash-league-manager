@@ -11,7 +11,6 @@ export type PlayerFieldData = {
   racketBrand?: string | null;
   profilePhotoUrl?: string | null;
   clubId?: string;
-  showContactPublic?: boolean;
   showPhysicalPublic?: boolean;
   receivesMatchCommunications?: boolean;
 };
@@ -56,10 +55,6 @@ export function PlayerFields({
           </select>
         </label>
       </div>
-      <label className="check-line">
-        <input name="showContactPublic" type="checkbox" defaultChecked={player?.showContactPublic ?? true} />
-        {labels.showContactPublic}
-      </label>
       <label className="check-line">
         <input name="showPhysicalPublic" type="checkbox" defaultChecked={player?.showPhysicalPublic ?? true} />
         {labels.showPhysicalPublic}

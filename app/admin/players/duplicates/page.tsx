@@ -22,11 +22,11 @@ export default async function PlayerDuplicatesPage() {
   const [pendingRequests, duplicateCandidates, players] = await Promise.all([
     prisma.playerLinkRequest.findMany({
       where: { status: "pending" },
-      include: {
-        user: true,
+      select: {
+        id: true, userId: true, candidatePlayerId: true, requestedLastName: true, requestedFirstName: true, matchScore: true, matchReasons: true,
         candidatePlayer: {
-          include: {
-            user: true,
+          select: {
+            firstName: true, lastName: true,
             memberships: {
               orderBy: { fromDate: "desc" },
               take: 1,
@@ -61,7 +61,7 @@ export default async function PlayerDuplicatesPage() {
             <div>
               <p className="eyebrow">{t.matchScore}: {request.matchScore}</p>
               <h3>{request.requestedLastName}, {request.requestedFirstName}</h3>
-              <p className="muted">{t.requestedAccount}: {request.requestedEmail}</p>
+              <p className="muted">{t.requestedAccount}: #{request.userId.slice(0, 8)}</p>
               <p>
                 {t.existingPlayerProfile}:{" "}
                 <Link href={`/players/${request.candidatePlayerId}`}>

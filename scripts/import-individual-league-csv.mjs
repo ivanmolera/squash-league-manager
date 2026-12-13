@@ -136,7 +136,7 @@ async function getOrCreatePlayer(rawName, playersByName) {
       gender: "not_specified",
       dominantHand: "not_specified",
       genericProfileVariant: "neutral",
-      showContactPublic: true,
+      showContactPublic: false,
       showPhysicalPublic: true
     },
     include: {

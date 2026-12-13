@@ -415,7 +415,7 @@ async function createDemoClubsAndPlayers(season, categoriesByKey) {
           heightCm: profile.heightCm,
           weightKg: profile.weightKg,
           racketBrand: profile.racketBrand,
-          showContactPublic: true,
+          showContactPublic: false,
           showPhysicalPublic: playerIndex % 5 !== 0
         }
       });

@@ -13,19 +13,14 @@
     "restricted": false,
     "photos": [
       {
-        "url": "/courts/c01-6fb29109f3129bdb.webp",
-        "alt": "Pavelló Municipal de Riu Clar · Pista",
-        "court": "1"
+        "url": "/courts/c01-acd91d3f1cc8bdf4.webp",
+        "alt": "Pavelló Municipal de Riu Clar · Vista general · pista 2",
+        "court": "2"
       },
       {
         "url": "/courts/c01-611de465614ab51a.webp",
         "alt": "Pavelló Municipal de Riu Clar · Vista general · pista 1",
         "court": "1"
-      },
-      {
-        "url": "/courts/c01-acd91d3f1cc8bdf4.webp",
-        "alt": "Pavelló Municipal de Riu Clar · Vista general · pista 2",
-        "court": "2"
       },
       {
         "url": "/courts/c01-a01db3d5178b6901.webp",
@@ -60,18 +55,13 @@
     "restricted": false,
     "photos": [
       {
-        "url": "/courts/c02-688d1217d34451be.webp",
-        "alt": "Gimnàs Gent d’Or · Pista",
-        "court": "1"
+        "url": "/courts/c02-588edaddf21cb587.webp",
+        "alt": "Gimnàs Gent d’Or · Dues pistes encarades",
+        "court": null
       },
       {
         "url": "/courts/c02-a35c016deccc243c.webp",
         "alt": "Gimnàs Gent d’Or · Vista general · pista 1",
-        "court": "1"
-      },
-      {
-        "url": "/courts/c02-49ecdeef61fec017.webp",
-        "alt": "Gimnàs Gent d’Or · Vista inversa · pista 1",
         "court": "1"
       },
       {
@@ -107,18 +97,8 @@
     "restricted": false,
     "photos": [
       {
-        "url": "/courts/c03-d41fa63d4a6f4d29.webp",
-        "alt": "Tipi Park · Club Esportiu Esquaix Costa Brava · Vista general de l’aparcament",
-        "court": null
-      },
-      {
-        "url": "/courts/c03-a1eccca3213fb8fb.webp",
-        "alt": "Tipi Park · Club Esportiu Esquaix Costa Brava · Vista general de l’edifici",
-        "court": null
-      },
-      {
-        "url": "/courts/c03-47e053058d7be9f3.webp",
-        "alt": "Tipi Park · Club Esportiu Esquaix Costa Brava · Vista general de l’entrada",
+        "url": "/courts/c03-a15c2571d8eb03e2.webp",
+        "alt": "Tipi Park · Club Esportiu Esquaix Costa Brava · Detall de la paret frontal",
         "court": null
       }
     ],
@@ -179,9 +159,14 @@
     "restricted": false,
     "photos": [
       {
-        "url": "/courts/c04-307e51c4e9db0c67.webp",
-        "alt": "Servei d’Activitat Física · UAB · Vista superior · pista 2",
+        "url": "/courts/c04-7cb8509dee697104.webp",
+        "alt": "Servei d’Activitat Física · UAB · Vista · pista 2",
         "court": "2"
+      },
+      {
+        "url": "/courts/c04-6fabb96e89378982.webp",
+        "alt": "Servei d’Activitat Física · UAB · Vista superior · pista 4",
+        "court": "4"
       },
       {
         "url": "/courts/c04-2914e78466175165.webp",
@@ -231,8 +216,8 @@
     "restricted": false,
     "photos": [
       {
-        "url": "/courts/c05-908525338cb6e336.webp",
-        "alt": "DiR Rocafort · Paret de la zona del boast",
+        "url": "/courts/c05-6c58bb98b34319e2.webp",
+        "alt": "DiR Rocafort · Detall del parquet",
         "court": null
       }
     ],
@@ -283,13 +268,18 @@
     "restricted": false,
     "photos": [
       {
+        "url": "/courts/c06-6879714bc7340148.webp",
+        "alt": "Bonasport · Vista general de la pista d’esquaix",
+        "court": null
+      },
+      {
         "url": "/courts/c06-f6b36baefbca56e9.webp",
         "alt": "Bonasport · Vista general de la pista d’esquaix",
         "court": null
       },
       {
-        "url": "/courts/c06-6879714bc7340148.webp",
-        "alt": "Bonasport · Vista general de la pista d’esquaix",
+        "url": "/courts/c06-157cbc7ad2d9a134.webp",
+        "alt": "Bonasport · Pista d’esquaix vista des de la paret frontal",
         "court": null
       }
     ],
@@ -325,9 +315,9 @@
     "restricted": false,
     "photos": [
       {
-        "url": "/courts/c07-845e568c519d0983.webp",
-        "alt": "Club Natació Sant Andreu · Vista general · pista 2",
-        "court": "2"
+        "url": "/courts/c07-d454eeb06828753e.webp",
+        "alt": "Club Natació Sant Andreu · Vista general · pista 4",
+        "court": "4"
       },
       {
         "url": "/courts/c07-e3c5b12d92a94a0a.webp",
@@ -335,13 +325,8 @@
         "court": "3"
       },
       {
-        "url": "/courts/c07-c6c1b1ce732646a7.webp",
-        "alt": "Club Natació Sant Andreu · Vista inversa · pista 3",
-        "court": "3"
-      },
-      {
-        "url": "/courts/c07-d454eeb06828753e.webp",
-        "alt": "Club Natació Sant Andreu · Vista general · pista 4",
+        "url": "/courts/c07-3e64b67fac251a1d.webp",
+        "alt": "Club Natació Sant Andreu · Vista inversa · pista 4",
         "court": "4"
       }
     ],
@@ -382,24 +367,19 @@
     "restricted": false,
     "photos": [
       {
-        "url": "/courts/c08-ba51dd74da767a02.webp",
-        "alt": "Squash 4 · Vista de la pista",
-        "court": "1"
-      },
-      {
         "url": "/courts/c08-0bc3b0122d2949f0.webp",
         "alt": "Squash 4 · Vista general · pista 1",
         "court": "1"
       },
       {
-        "url": "/courts/c08-14cec05921f7dee0.webp",
-        "alt": "Squash 4 · Vista inversa · pista 1",
-        "court": "1"
+        "url": "/courts/c08-77a0a75333c79354.webp",
+        "alt": "Squash 4 · Vista general · pista 3",
+        "court": "3"
       },
       {
-        "url": "/courts/c08-10f735571a940678.webp",
-        "alt": "Squash 4 · Vista general · pista 2",
-        "court": "2"
+        "url": "/courts/c08-f1f9ec05c731088b.webp",
+        "alt": "Squash 4 · Vista inversa · pista 4",
+        "court": "4"
       }
     ],
     "courts": [
@@ -444,19 +424,14 @@
         "court": "1"
       },
       {
-        "url": "/courts/c09-da68d7e38785dd5a.webp",
-        "alt": "GEiEG · Grup Excursionista i Esportiu Gironí · Vista general · pista 1",
-        "court": "1"
+        "url": "/courts/c09-850347e0c45a5171.webp",
+        "alt": "GEiEG · Grup Excursionista i Esportiu Gironí · Vista general · pista 2",
+        "court": "2"
       },
       {
         "url": "/courts/c09-66dffa5e5cd23953.webp",
         "alt": "GEiEG · Grup Excursionista i Esportiu Gironí · Vista inversa · pista 1",
         "court": "1"
-      },
-      {
-        "url": "/courts/c09-850347e0c45a5171.webp",
-        "alt": "GEiEG · Grup Excursionista i Esportiu Gironí · Vista general · pista 2",
-        "court": "2"
       }
     ],
     "courts": [
@@ -486,9 +461,19 @@
     "restricted": false,
     "photos": [
       {
+        "url": "/courts/c10-c7ca6f46080ddc76.webp",
+        "alt": "Esquaix Marconi · Vista de la pista",
+        "court": "1"
+      },
+      {
         "url": "/courts/c10-1897e596059af2b4.webp",
         "alt": "Esquaix Marconi · Vista superior de la pista 1",
         "court": "1"
+      },
+      {
+        "url": "/courts/c10-e79a02b853b0e7c0.webp",
+        "alt": "Esquaix Marconi · Pista 3 vista en sentit invers",
+        "court": "3"
       }
     ],
     "courts": [
@@ -528,23 +513,18 @@
     "restricted": false,
     "photos": [
       {
-        "url": "/courts/c11-0820f518a3476a3a.webp",
-        "alt": "Metropolitan Galileo · Vista general · pista 1",
-        "court": "1"
-      },
-      {
         "url": "/courts/c11-5691f26c08bc3fa5.webp",
         "alt": "Metropolitan Galileo · Vista inversa · pista 1",
         "court": "1"
       },
       {
-        "url": "/courts/c11-8c28ceb8d4b26269.webp",
-        "alt": "Metropolitan Galileo · Vista general · pista 2",
-        "court": "2"
+        "url": "/courts/c11-0820f518a3476a3a.webp",
+        "alt": "Metropolitan Galileo · Vista general · pista 1",
+        "court": "1"
       },
       {
-        "url": "/courts/c11-5179d22327aa1bb8.webp",
-        "alt": "Metropolitan Galileo · Vista inversa · pista 2",
+        "url": "/courts/c11-8c28ceb8d4b26269.webp",
+        "alt": "Metropolitan Galileo · Vista general · pista 2",
         "court": "2"
       }
     ],
@@ -575,13 +555,13 @@
     "restricted": false,
     "photos": [
       {
-        "url": "/courts/c12-6134b667ad4dd5c3.webp",
-        "alt": "Club Tennis Mora · Vista de la pista en sentit invers",
+        "url": "/courts/c12-7725b77bf50e2ccf.webp",
+        "alt": "Club Tennis Mora · Vista general de la pista",
         "court": "1"
       },
       {
-        "url": "/courts/c12-7725b77bf50e2ccf.webp",
-        "alt": "Club Tennis Mora · Vista general de la pista",
+        "url": "/courts/c12-6134b667ad4dd5c3.webp",
+        "alt": "Club Tennis Mora · Vista de la pista en sentit invers",
         "court": "1"
       }
     ],
@@ -607,6 +587,11 @@
     "restricted": false,
     "photos": [
       {
+        "url": "/courts/c13-c5410ef6f9fbc834.webp",
+        "alt": "Pavelló de Casagemes · Vista · pista 3",
+        "court": "3"
+      },
+      {
         "url": "/courts/c13-ba5d9de00f305b02.webp",
         "alt": "Pavelló de Casagemes · Vista · pista 4",
         "court": "4"
@@ -615,11 +600,6 @@
         "url": "/courts/c13-4f6e3bf9ea2ac68f.webp",
         "alt": "Pavelló de Casagemes · Vista inversa · pista 4",
         "court": "4"
-      },
-      {
-        "url": "/courts/c13-c70093653673063e.webp",
-        "alt": "Pavelló de Casagemes · Vista general del poliesportiu",
-        "court": null
       }
     ],
     "courts": [
@@ -699,6 +679,11 @@
         "url": "/courts/c15-893ec279af10c207.webp",
         "alt": "Escola Bergantí · Vista general de la pista",
         "court": "1"
+      },
+      {
+        "url": "/courts/c15-e307f0daf163e063.webp",
+        "alt": "Escola Bergantí · Vista de la pista en sentit invers",
+        "court": "1"
       }
     ],
     "courts": [
@@ -726,6 +711,16 @@
         "url": "/courts/c16-290856fb1b69c19f.webp",
         "alt": "Club Tennis Sabadell · Vista inversa · pista 1",
         "court": "1"
+      },
+      {
+        "url": "/courts/c16-66dcaab4d49cc200.webp",
+        "alt": "Club Tennis Sabadell · Vista · pista 2",
+        "court": "2"
+      },
+      {
+        "url": "/courts/c16-53033ef0b09751db.webp",
+        "alt": "Club Tennis Sabadell · Vista superior de les pistes",
+        "court": null
       }
     ],
     "courts": [
@@ -762,6 +757,16 @@
       {
         "url": "/courts/c17-7a0dccf517791754.webp",
         "alt": "Monday Tibidabo · Vista de la pista en sentit invers",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c17-9a4b9bd8cfaddb3c.webp",
+        "alt": "Monday Tibidabo · Vista superior de la pista",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c17-1d70e8da9f54c66e.webp",
+        "alt": "Monday Tibidabo · Pista d’esquaix",
         "court": "1"
       }
     ],
@@ -808,24 +813,14 @@
     "restricted": false,
     "photos": [
       {
-        "url": "/courts/c19-3dfd58b6b3e0f56a.webp",
-        "alt": "Club Natació Sabadell · Vista general · pista 3",
-        "court": "3"
+        "url": "/courts/c19-1af455bd04f91c1c.webp",
+        "alt": "Club Natació Sabadell · Vista inversa · pista 1",
+        "court": "1"
       },
       {
         "url": "/courts/c19-0939cbc986221b48.webp",
         "alt": "Club Natació Sabadell · Vista inversa · pista 2",
         "court": "2"
-      },
-      {
-        "url": "/courts/c19-d49df91646fee538.webp",
-        "alt": "Club Natació Sabadell · Vista general · pista 3",
-        "court": "3"
-      },
-      {
-        "url": "/courts/c19-1af455bd04f91c1c.webp",
-        "alt": "Club Natació Sabadell · Vista inversa · pista 1",
-        "court": "1"
       }
     ],
     "courts": [
@@ -865,18 +860,8 @@
         "court": "1"
       },
       {
-        "url": "/courts/c20-affb5a5e4fce180f.webp",
-        "alt": "Club Esportiu Mediterrani · Vista general · pista 2",
-        "court": "2"
-      },
-      {
-        "url": "/courts/c20-54c8506eb2843983.webp",
-        "alt": "Club Esportiu Mediterrani · Vista general inversa · pista 2",
-        "court": "2"
-      },
-      {
-        "url": "/courts/c20-fdaef94c28d560a8.webp",
-        "alt": "Club Esportiu Mediterrani · Vista general inversa · pista 3",
+        "url": "/courts/c20-a425fe205e39373d.webp",
+        "alt": "Club Esportiu Mediterrani · Vista general · pista 3",
         "court": "3"
       }
     ],
@@ -922,8 +907,8 @@
     "restricted": false,
     "photos": [
       {
-        "url": "/courts/c21-c4877535950bcc90.webp",
-        "alt": "Arsenal Masculino · Unió de la paret lateral amb la frontal · pista 2",
+        "url": "/courts/c21-4671fa7e88223ca3.webp",
+        "alt": "Arsenal Masculino · Entrada · pista 2",
         "court": "2"
       }
     ],
@@ -964,8 +949,8 @@
         "court": "2"
       },
       {
-        "url": "/courts/c22-0194c6d90ad9293a.webp",
-        "alt": "Hewlett Packard Sant Cugat · Vista general · pista A",
+        "url": "/courts/c22-d70920b71ef7b38d.webp",
+        "alt": "Hewlett Packard Sant Cugat · Vista des de dalt · pista A",
         "court": "1"
       },
       {
@@ -1001,13 +986,13 @@
     "restricted": false,
     "photos": [
       {
-        "url": "/courts/c23-68a59aef9fb28716.webp",
-        "alt": "Sport Club La Mallola · Vista general de l’espai de la pista",
-        "court": "1"
+        "url": "/courts/c23-e3a1e41cb3090dd4.webp",
+        "alt": "Sport Club La Mallola · Vista des de dalt",
+        "court": null
       },
       {
-        "url": "/courts/c23-0a3cb315dfbbf687.webp",
-        "alt": "Sport Club La Mallola · Vista general del parquet",
+        "url": "/courts/c23-9a896977358d4bfd.webp",
+        "alt": "Sport Club La Mallola · Vista de la pista en sentit invers",
         "court": "1"
       }
     ],
@@ -1048,13 +1033,8 @@
         "court": "1"
       },
       {
-        "url": "/courts/c24-671a96ad8eef4e24.webp",
-        "alt": "Col·legi Jesús, Maria i Josep · Manyanet Sant Andreu · Vista inversa · pista 1",
-        "court": "1"
-      },
-      {
-        "url": "/courts/c24-9e794a6fd83089ca.webp",
-        "alt": "Col·legi Jesús, Maria i Josep · Manyanet Sant Andreu · Vista general · pista 2",
+        "url": "/courts/c24-b100be14d2f13e8d.webp",
+        "alt": "Col·legi Jesús, Maria i Josep · Manyanet Sant Andreu · Vista inversa · pista 2",
         "court": "2"
       }
     ],
@@ -1085,8 +1065,8 @@
     "restricted": false,
     "photos": [
       {
-        "url": "/courts/c25-a5b5f5f85c646411.webp",
-        "alt": "Club de Tenis Pineda Gavà · Vista des de dalt · pista 2",
+        "url": "/courts/c25-f03c33c5f7bf6970.webp",
+        "alt": "Club de Tenis Pineda Gavà · Vista general · pista 2",
         "court": "2"
       },
       {
@@ -1095,13 +1075,8 @@
         "court": "1"
       },
       {
-        "url": "/courts/c25-1ffbc6462e6df5fb.webp",
-        "alt": "Club de Tenis Pineda Gavà · Vista inversa · pista 1",
-        "court": "1"
-      },
-      {
-        "url": "/courts/c25-f03c33c5f7bf6970.webp",
-        "alt": "Club de Tenis Pineda Gavà · Vista general · pista 2",
+        "url": "/courts/c25-a5b5f5f85c646411.webp",
+        "alt": "Club de Tenis Pineda Gavà · Vista des de dalt · pista 2",
         "court": "2"
       }
     ],
@@ -1132,9 +1107,9 @@
     "restricted": false,
     "photos": [
       {
-        "url": "/courts/c26-1ddddd3aa394094e.webp",
-        "alt": "Club Natació Lleida · Vista general · pista 1",
-        "court": "1"
+        "url": "/courts/c26-5054349ff4afc399.webp",
+        "alt": "Club Natació Lleida · Vista general · pista 2",
+        "court": "2"
       },
       {
         "url": "/courts/c26-979f77e98dabcaad.webp",
@@ -1142,14 +1117,9 @@
         "court": "1"
       },
       {
-        "url": "/courts/c26-5054349ff4afc399.webp",
-        "alt": "Club Natació Lleida · Vista general · pista 2",
-        "court": "2"
-      },
-      {
-        "url": "/courts/c26-f4c31889a668ae83.webp",
-        "alt": "Club Natació Lleida · Vista general · pista 2",
-        "court": "2"
+        "url": "/courts/c26-1ddddd3aa394094e.webp",
+        "alt": "Club Natació Lleida · Vista general · pista 1",
+        "court": "1"
       }
     ],
     "courts": [
@@ -1182,11 +1152,6 @@
         "url": "/courts/c27-750378af0b602bf7.webp",
         "alt": "Pavelló Municipal de Tàrrega · Vista general · pista 1",
         "court": "1"
-      },
-      {
-        "url": "/courts/c27-5e8bdcad5d73eb0b.webp",
-        "alt": "Pavelló Municipal de Tàrrega · Vista inversa · pista 1",
-        "court": "1"
       }
     ],
     "courts": [
@@ -1216,23 +1181,13 @@
     "restricted": false,
     "photos": [
       {
-        "url": "/courts/c28-771d0d8d31c53648.webp",
-        "alt": "Esquaix Can Busqué · Vista general · pista 1",
-        "court": "1"
-      },
-      {
-        "url": "/courts/c28-54edd391ba13fe1a.webp",
-        "alt": "Esquaix Can Busqué · Vista inversa · pista 1",
-        "court": "1"
+        "url": "/courts/c28-ebc2f18d468aba79.webp",
+        "alt": "Esquaix Can Busqué · Vista inversa · pista 2",
+        "court": "2"
       },
       {
         "url": "/courts/c28-1bf01a142e8296eb.webp",
         "alt": "Esquaix Can Busqué · Vista general · pista 2",
-        "court": "2"
-      },
-      {
-        "url": "/courts/c28-ebc2f18d468aba79.webp",
-        "alt": "Esquaix Can Busqué · Vista inversa · pista 2",
         "court": "2"
       }
     ],
@@ -1266,11 +1221,6 @@
         "url": "/courts/c29-34a7a6f305f2a768.webp",
         "alt": "Club Tennis Arenys de Mar · Vista general de la pista",
         "court": "1"
-      },
-      {
-        "url": "/courts/c29-36ee7faa488df891.webp",
-        "alt": "Club Tennis Arenys de Mar · Vista general de la pista",
-        "court": "1"
       }
     ],
     "courts": [
@@ -1295,24 +1245,14 @@
     "restricted": false,
     "photos": [
       {
-        "url": "/courts/c30-debd4f013d42981c.webp",
-        "alt": "Tennis Sant Jordi · Vista inversa · pista 2",
-        "court": "2"
+        "url": "/courts/c30-9114ba350107f385.webp",
+        "alt": "Tennis Sant Jordi · Vista inversa · pista 3",
+        "court": "3"
       },
       {
-        "url": "/courts/c30-3af6e2f642ba74c3.webp",
-        "alt": "Tennis Sant Jordi · Vista general · pista 1",
-        "court": "1"
-      },
-      {
-        "url": "/courts/c30-231f838d2d4ad581.webp",
-        "alt": "Tennis Sant Jordi · Vista general · pista 1",
-        "court": "1"
-      },
-      {
-        "url": "/courts/c30-5be8254287c26b10.webp",
-        "alt": "Tennis Sant Jordi · Vista inversa · pista 1",
-        "court": "1"
+        "url": "/courts/c30-7ec7dc85b18d8efa.webp",
+        "alt": "Tennis Sant Jordi · Vista general · pista 3",
+        "court": "3"
       }
     ],
     "courts": [
@@ -1347,19 +1287,14 @@
     "restricted": false,
     "photos": [
       {
-        "url": "/courts/c31-8a5be175484b8d66.webp",
-        "alt": "Squash Malgrat · Vista inversa · pista 1",
-        "court": "1"
-      },
-      {
         "url": "/courts/c31-7bc5733f7eac82e1.webp",
         "alt": "Squash Malgrat · Vista general · pista 1",
         "court": "1"
       },
       {
-        "url": "/courts/c31-9815a8ad8f31a82d.webp",
-        "alt": "Squash Malgrat · Vista general · pista 2",
-        "court": "2"
+        "url": "/courts/c31-1055ffc6ae3d05ad.webp",
+        "alt": "Squash Malgrat · Vista des de dalt · pista 1",
+        "court": "1"
       },
       {
         "url": "/courts/c31-a60e538768f60237.webp",
@@ -1438,11 +1373,6 @@
       {
         "url": "/courts/c33-c9522f5865d17e72.webp",
         "alt": "Club Natació Barcelona · Vista general · pista 1",
-        "court": "1"
-      },
-      {
-        "url": "/courts/c33-b50d1188e8bc872a.webp",
-        "alt": "Club Natació Barcelona · Vista inversa · pista 1",
         "court": "1"
       },
       {
@@ -1530,6 +1460,11 @@
         "court": "1"
       },
       {
+        "url": "/courts/c35-9a66cbdac2f6788c.webp",
+        "alt": "Pavelló Municipal de Moià · Vista des de dalt · pista 1",
+        "court": "1"
+      },
+      {
         "url": "/courts/c35-55703a2b4ae606e6.webp",
         "alt": "Pavelló Municipal de Moià · Vista inversa · pista 1",
         "court": "1"
@@ -1562,13 +1497,13 @@
     "restricted": false,
     "photos": [
       {
-        "url": "/courts/c36-06fe2adead6a3542.webp",
-        "alt": "Pavelló Esportiu de Sant Joan de Vilatorrada · Vista des de dalt · pista 1",
+        "url": "/courts/c36-35af3a0a96af4f35.webp",
+        "alt": "Pavelló Esportiu de Sant Joan de Vilatorrada · Vista general · pista 1",
         "court": "1"
       },
       {
-        "url": "/courts/c36-35af3a0a96af4f35.webp",
-        "alt": "Pavelló Esportiu de Sant Joan de Vilatorrada · Vista general · pista 1",
+        "url": "/courts/c36-06fe2adead6a3542.webp",
+        "alt": "Pavelló Esportiu de Sant Joan de Vilatorrada · Vista des de dalt · pista 1",
         "court": "1"
       },
       {
@@ -1607,6 +1542,11 @@
         "url": "/courts/c37-b6ec039bc1e92195.webp",
         "alt": "Club Tennis Vilafranca · Vista general de la pista",
         "court": "1"
+      },
+      {
+        "url": "/courts/c37-6f8b6baee0af493c.webp",
+        "alt": "Club Tennis Vilafranca · Vista de la pista en sentit invers",
+        "court": "1"
       }
     ],
     "courts": [
@@ -1619,27 +1559,6 @@
         "id": "2",
         "name": "Pista 2 · ús alternatiu",
         "availability": "none"
-      }
-    ]
-  },
-  {
-    "id": "c38",
-    "name": "Pista particular de Viladecavalls",
-    "city": "Viladecavalls",
-    "province": "Barcelona",
-    "address": null,
-    "availableCourts": 1,
-    "latitude": null,
-    "longitude": null,
-    "phone": null,
-    "websiteUrl": null,
-    "restricted": true,
-    "photos": [],
-    "courts": [
-      {
-        "id": "1",
-        "name": "Pista 1",
-        "availability": "full"
       }
     ]
   },
@@ -1732,6 +1651,11 @@
       {
         "url": "/courts/c42-de4277fe754d6e6d.webp",
         "alt": "Club de Tennis Port Romà · Vista general de la pista",
+        "court": "1"
+      },
+      {
+        "url": "/courts/c42-1d556f448de39156.webp",
+        "alt": "Club de Tennis Port Romà · Vista de la pista en sentit invers",
         "court": "1"
       }
     ],

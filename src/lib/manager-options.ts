@@ -8,7 +8,7 @@ export async function getManagerOptions(locale: string, noAccount: string, accou
       select: { id: true, firstName: true, lastName: true, userId: true },
       orderBy: [{ lastName: "asc" }, { firstName: "asc" }]
     }),
-    prisma.user.findMany({ include: { player: true }, orderBy: { email: "asc" } })
+    prisma.user.findMany({ where: { player: { is: null } }, select: { id: true, displayName: true } })
   ]);
 
   return [
@@ -17,7 +17,7 @@ export async function getManagerOptions(locale: string, noAccount: string, accou
       name: formatPlayerListName(player),
       note: player.userId ? "" : noAccount
     })),
-    ...users.filter((user) => !user.player).map((user) => ({
+    ...users.map((user) => ({
       value: `user:${user.id}`,
       name: formatUserManagerName(user),
       note: accountOnly

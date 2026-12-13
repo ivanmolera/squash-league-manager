@@ -93,15 +93,34 @@ body {
 .court-search input { display: block; padding: 5px 0; min-height: 32px; width: 100%; border: 0; background: transparent; color: #1a2c22; box-shadow: none; font-size: 15px; border-radius: 0; color-scheme: light; }
 .court-search input::placeholder { color: #66776c; }
 .court-search button { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 56px; padding: 14px 18px; border-radius: 6px; background: #176f56; color: white; font-size: 14px; border: 0; }
-.court-popular-cities { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; }
-.court-popular-cities a { color: #122a1e; background: #ffffffeb; padding: 4px 9px; font-weight: 650; font-size: 13px; text-decoration: none; border-radius: 4px; }
+.city-discovery { margin: 0 0 36px; }
+.discovery-totals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 28px; padding: 12px 0 20px; border-bottom: 1px solid var(--line); }
+.discovery-totals > div { display: grid; justify-content: center; grid-template-areas: "icon count" "icon label"; column-gap: 12px; }
+.discovery-totals dt { display: contents; }
+.discovery-totals dd { grid-area: count; margin: 0; font-size: 26px; line-height: 1.15; font-weight: 800; }
+.discovery-totals dt img { grid-area: icon; align-self: center; filter: drop-shadow(0 2px 2px #14282033); }
+.discovery-totals dt span { grid-area: label; font-size: 13px; color: var(--muted); }
+.city-discovery h2 { font-size: 24px; margin: 0 0 14px; }
+.city-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 12px; }
+.city-tile { position: relative; display: block; min-width: 0; aspect-ratio: 2 / 1; overflow: hidden; border-radius: 6px; background: #244337; }
+.city-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+.city-tile > span { position: absolute; bottom: 10px; left: 8px; max-width: calc(100% - 16px); display: inline-flex; gap: 4px; align-items: center; padding: 3px 8px 3px 2px; color: white; background: #10251ce6; border-radius: 4px; font-size: 17px; font-weight: 850; line-height: 1.2; text-transform: uppercase; }
+.city-tile:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 3px; }
+.city-tile:hover > span { background: #124936; }
+.city-photo-credits { color: var(--muted); font-size: 12px; margin-top: 8px; }
+.city-photo-credits summary { width: fit-content; cursor: pointer; }
+.city-photo-credits ul { padding-inline-start: 18px; }
 .home-court-section { margin: 0 0 40px; }
+.home-more-clubs { margin-top: 16px; }
+.home-more-clubs summary { width: fit-content; padding: 6px 0; cursor: pointer; font-size: 14px; font-weight: 700; }
+.home-more-clubs[open] summary { margin-bottom: 12px; }
 .home-section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 0 0 20px; }
 .home-section-heading h2 { font-size: 24px; margin: 0; }
 .home-section-heading a { font-size: 14px; font-weight: 700; }
 .home-courts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; }
 .home-court { min-width: 0; text-decoration: none; }
-.home-court img { width: 100%; aspect-ratio: 4/3; height: auto; object-fit: cover; border-radius: 6px; }
+.home-court-photo { display: block; position: relative; overflow: hidden; aspect-ratio: 4/3; border-radius: 6px; background: var(--surface-muted); }
+.home-court-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .home-court h3 { font-size: 16px; line-height: 1.4; margin: 10px 0 4px; }
 .home-court > span { font-size: 13px; color: var(--muted); }
 .catalogue-heading { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
@@ -126,16 +145,16 @@ body {
 .catalogue-results-count > span { margin: 0 8px; }
 .catalogue-layout { display: grid; gap: 24px; align-items: start; }
 .catalogue-layout.has-map { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
-.court-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.court-card-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: 1fr; gap: 20px; align-items: stretch; }
 .has-map .court-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-.court-card { min-width: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
+.court-card { display: flex; flex-direction: column; min-width: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; }
 .court-card-photo { display: block; aspect-ratio: 4/3; position: relative; overflow: hidden; background: var(--surface-muted); }
 .court-card-photo img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 160ms ease; }
 .court-card-photo:hover img { transform: scale(1.025); }
-.court-count { position: absolute; bottom: 10px; left: 10px; background: #13271eea; color: white; font-size: 12px; font-weight: 700; padding: 5px 8px; border-radius: 4px; }
+.court-count { position: absolute; bottom: 8px; left: 8px; max-width: calc(100% - 16px); background: white; color: #172b23; box-shadow: 0 1px 5px #172a2733; font-size: 12px; line-height: 1.3; font-weight: 700; padding: 5px 8px; border-radius: 4px; }
 .court-no-photo { height: 100%; display: grid; align-content: center; justify-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
-.court-card-body { padding: 16px; }
-.court-card-title { display: flex; gap: 6px; align-items: start; }
+.court-card-body { display: flex; flex: 1; flex-direction: column; padding: 16px; overflow-wrap: anywhere; }
+.court-card-title { display: flex; gap: 6px; align-items: flex-start; }
 .court-card h2 { font-size: 16px; line-height: 1.45; margin: 0 0 8px; flex: 1; }
 .court-card h2 a { text-decoration: none; }
 .court-edit { padding: 3px; color: var(--muted); }
@@ -149,7 +168,7 @@ body {
 .court-quick-slots strong { font-size: 14px; }
 .court-quick-slots a > span { color: var(--muted); font-size: 12px; }
 .court-quick-slots > .muted { grid-column: 1/-1; font-size: 13px; }
-.court-card-link { display: inline-block; font-size: 13px; font-weight: 650; margin-top: 14px; }
+.court-card-link { align-self: flex-start; font-size: 13px; font-weight: 650; margin-top: auto; padding-top: 14px; }
 .catalogue-layout .club-directory-map { position: sticky; top: 20px; height: min(75vh, 760px); min-height: 440px; border-radius: 8px; overflow: hidden; z-index: 0; }
 .catalogue-layout .club-directory-map-canvas { height: 100%; min-height: 440px; }
 .club-visual-summary:has(.court-gallery) { margin-bottom: 0; }
@@ -157,11 +176,6 @@ body {
 .court-gallery > img { display: block; width: 100%; height: 360px; object-fit: cover; border-radius: 8px; }
 .court-gallery-controls { display: flex; align-items: center; gap: 12px; position: absolute; right: 12px; bottom: 12px; padding: 4px; border-radius: 6px; background: #12251deb; color: white; font-size: 13px; }
 .court-gallery-controls button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; min-height: 0; border: 0; background: transparent; color: white; }
-.census-court-details { border-bottom: 1px solid var(--line); padding-bottom: 16px; }
-.census-court-details summary { cursor: pointer; font-weight: 700; }
-.census-court-details ul { padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
-.census-court-details li { display: flex; flex-direction: column; font-size: 14px; gap: 4px; }
-.census-court-details li span { color: var(--muted); font-size: 13px; }
 .booking-confirmation { max-width: 980px; margin: 0 auto; }
 .booking-confirmation h1 { font-size: 30px; }
 .booking-confirmation-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: start; }
@@ -172,6 +186,32 @@ body {
 .booking-confirmation-data .booking-payment-note { font-size: 13px; color: var(--muted); padding: 16px 0; border-top: 1px solid var(--line); margin-top: 20px; }
 .booking-confirmation-data button, .booking-confirmation-data .primary-link { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; }
 .court-booking-confirm-link { display: inline-block; padding: 8px 12px; font-size: 13px; font-weight: 700; }
+.match-discovery-header, .match-result-summary, .match-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+.match-discovery-header { justify-content: space-between; padding-bottom: 20px; }
+.match-discovery-header h1 { margin: 0; font-size: 32px; }
+.match-discovery-header p { color: var(--muted); margin: 4px 0 0; }
+.match-discovery-header a, .match-filters button, .match-result-summary a { display: inline-flex; gap: 6px; align-items: center; }
+.match-filters { align-items: flex-end; padding: 16px 0; border-top: 1px solid var(--line); }
+.match-filters label { display: grid; gap: 5px; flex: 1 1 160px; min-width: 0; margin: 0; color: var(--muted); font-size: 13px; font-weight: 650; }
+.match-filters select, .match-filters input { box-sizing: border-box; width: 100%; min-width: 0; min-height: 44px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 5px; background: var(--input-bg); color: var(--foreground); font: inherit; }
+.match-filters button, .match-card-action button { min-height: 44px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 5px; background: var(--surface-muted); color: var(--foreground); font: inherit; font-weight: 700; cursor: pointer; }
+.match-filters button { width: auto; justify-content: center; }
+.match-filters > a { align-self: center; font-size: 13px; }
+.match-result-summary { color: var(--muted); font-size: 14px; padding: 16px 0; border-block: 1px solid var(--line); }
+.match-result-summary a { margin-left: auto; }
+.open-matches .club-directory-map { position: relative; margin: 16px 0; height: 320px; min-height: 0; z-index: 0; }
+.open-matches .club-directory-map-canvas { height: 100%; min-height: 0; }
+.open-match-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 290px), 1fr)); gap: 16px; padding-top: 18px; }
+.open-match-card { display: flex; flex-direction: column; min-width: 0; padding: 16px; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; }
+.match-card-heading, .open-match-card p { display: flex; align-items: center; gap: 8px; }
+.match-card-heading img { flex: none; object-fit: cover; border-radius: 4px; }
+.match-card-heading h2 { margin: 0; font-size: 18px; line-height: 1.3; overflow-wrap: anywhere; }
+.match-card-heading small { font-weight: 700; color: var(--accent-strong); }
+.open-match-card p { margin: 8px 0 0; font-size: 14px; }
+.open-match-card p svg { flex: none; }
+.match-card-action { margin-top: auto; padding-top: 16px; font-size: 14px; }
+.match-empty { padding: 48px 0; text-align: center; }
+.match-empty h2 { font-size: 20px; }
 .catalogue-filters button { width: auto; }
 @media (max-width: 1000px) {
   .catalogue-layout.has-map { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
@@ -190,8 +230,12 @@ body {
   .court-search.is-compact label + label { border: 0; padding-top: 4px; }
   .court-search.is-compact button { width: 48px; height: 48px; }
   .court-search.is-compact button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); }
-  .court-popular-cities { gap: 8px; margin-top: 14px; }
-  .court-popular-cities a { font-size: 12px; }
+  .discovery-totals > div { text-align: center; grid-template-areas: "icon" "count" "label"; row-gap: 3px; justify-items: center; }
+  .discovery-totals dt img { width: 44px; height: 44px; }
+  .city-tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .city-tile:last-child:nth-child(odd) { grid-column: 1/-1; aspect-ratio: 4/1; }
+  .city-tile > span { font-size: 14px; }
+  .city-tile > span img { width: 24px; height: 24px; }
   .catalogue-heading { align-items: start; flex-direction: column; gap: 12px; }
   .catalogue-heading h1 { font-size: 28px; }
   .catalogue-layout.has-map { grid-template-columns: minmax(0, 1fr); }
@@ -206,7 +250,6 @@ body {
   .catalogue-filters .catalogue-mobile-map-toggle { display: inline-flex; }
   .catalogue-filters { gap: 8px; }
   .court-gallery > img { height: 260px; }
-  .census-court-details ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .booking-confirmation-layout { grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .booking-confirmation-photo { height: 240px; }
   .home-section-heading h2 { font-size: 21px; }
@@ -268,6 +311,14 @@ a:hover {
   max-width: 1192px;
   padding: 16px 0 24px;
   width: calc(100% - 48px);
+}
+.footer-entities { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px 48px; padding: 18px 16px; margin-bottom: 6px; background: #f5f8f6; border-radius: 6px; }
+.footer-entities img { display: block; max-width: 100%; height: auto; object-fit: contain; }
+@media (max-width: 640px) {
+  .footer-entities { gap: 16px 22px; }
+  .footer-entities img:nth-child(1) { width: 170px; }
+  .footer-entities img:nth-child(2) { width: 126px; }
+  .footer-entities img:nth-child(3) { width: 74px; }
 }
 
 .auth-panel {
@@ -4761,6 +4812,8 @@ html[data-theme="light"] .club-directory-map-canvas .leaflet-tile-pane {
   padding: 8px 12px;
 }
 
+.activity-group-heading { margin: 20px 0 8px; font-size: 17px; line-height: 1.4; }
+.activity-group-heading span { font-weight: 500; color: var(--muted); }
 .activity-list {
   display: grid;
   gap: 1px;

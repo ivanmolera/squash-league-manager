@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Navigation } from "@/app/navigation";
+import { censusCourtFields, courtLabel } from "@/src/lib/court-catalogue";
 import { getCurrentUser, isManagerFor } from "@/src/lib/auth";
 import { bookingTicketStatus } from "@/src/lib/booking-ticket-status";
 import { bookingTicketQrDataUrl } from "@/src/lib/booking-ticket";
@@ -41,7 +42,7 @@ export default async function BookingTicketPage({
       startsAt: true,
       endsAt: true,
       status: true,
-      club: { select: { name: true, managerUserId: true } },
+      club: { select: { name: true, managerUserId: true, censusCourts: { select: censusCourtFields } } },
       matchProposal: { select: { status: true, acceptorUserId: true } }
     }
   });
@@ -70,7 +71,7 @@ export default async function BookingTicketPage({
         <div className="booking-ticket-details">
           <span className={`booking-ticket-status is-${status}`}>{statusLabel}</span>
           <h2 id="booking-ticket-club">{reservation.club.name}</h2>
-          <p>{t.court} {reservation.courtNumber}</p>
+          <p>{t.court} {courtLabel(reservation.courtNumber, reservation.club.censusCourts)}</p>
           <p>{formatCourtBookingDay(reservation.startsAt, locale)}</p>
           <p>{formatCourtBookingTime(reservation.startsAt)} - {formatCourtBookingTime(reservation.endsAt)}</p>
           <small>{t.bookingReference}: {reservation.id}</small>

@@ -26,7 +26,7 @@ export default async function EditClubPage({
         closedDays: { orderBy: { closedOn: "asc" } },
         memberships: {
           where: { toDate: null },
-          include: { player: { include: { user: true } } },
+          include: { player: { select: { firstName: true, lastName: true } } },
           orderBy: [{ player: { lastName: "asc" } }, { player: { firstName: "asc" } }]
         }
       }
@@ -98,7 +98,6 @@ export default async function EditClubPage({
             <article className="row-card club-player-row" key={membership.id}>
               <div>
                 <strong>{membership.player.lastName}, {membership.player.firstName}</strong>
-                <span>{membership.player.user?.email ?? t.noUser}</span>
               </div>
               <form action={removePlayerFromClubAction}>
                 <input type="hidden" name="membershipId" value={membership.id} />

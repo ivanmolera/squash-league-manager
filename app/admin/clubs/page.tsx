@@ -6,7 +6,7 @@ import { CourtSearch } from "@/src/components/court-search";
 import { SaveConfirmation } from "@/app/leagues/[id]/edit/save-confirmation";
 import { getCurrentUser, isManagerFor } from "@/src/lib/auth";
 import { catalunyaCatalogueWhere } from "@/src/lib/entity-activity";
-import { freeCourtNumbers, courtPhotos, matchesCourtSearch } from "@/src/lib/court-catalogue";
+import { availableCourtCount, bookingCourts, censusCourtFields, freeCourtNumbers, courtPhotos, matchesCourtSearch } from "@/src/lib/court-catalogue";
 import { addDaysToCourtDateKey, courtDateKey, courtLocalDateTimeToUtc, courtWeekStart, formatCourtBookingTime } from "@/src/lib/court-booking-time";
 import { getFeatureSettings } from "@/src/lib/features";
 import { getDictionary } from "@/src/lib/i18n";
@@ -16,7 +16,7 @@ import { prisma } from "@/src/lib/prisma";
 export const dynamic = "force-dynamic";
 
 export default async function ClubsPage({ searchParams }: {
-  searchParams?: Promise<{ q?: string; date?: string; hour?: string; booking?: string; map?: string; clubError?: string; saved?: string }>;
+  searchParams?: Promise<{ q?: string; city?: string; date?: string; hour?: string; booking?: string; map?: string; clubError?: string; saved?: string }>;
 }) {
   const query = await searchParams ?? {};
   const now = new Date();
@@ -30,6 +30,7 @@ export default async function ClubsPage({ searchParams }: {
     prisma.club.findMany({
       where: catalunyaCatalogueWhere,
       include: {
+        censusCourts: { select: censusCourtFields },
         manager: { select: { displayName: true } }, managerPlayer: { select: { firstName: true, lastName: true } },
         closedDays: { where: { closedOn: new Date(`${date}T00:00:00Z`) }, select: { id: true } },
         courtReservations: { where: { status: "active", startsAt: { lt: dayEnd }, endsAt: { gt: dayStart } }, select: { courtNumber: true, startsAt: true, endsAt: true } }
@@ -39,11 +40,13 @@ export default async function ClubsPage({ searchParams }: {
     getCurrentUser(), getDictionary(), getFeatureSettings()
   ]);
   const isAdmin = currentUser?.roles.some((role) => role.role === "admin");
-  const items = clubs.filter((club) => matchesCourtSearch(club, query.q ?? "")).map((club) => {
-    const online = features.court_bookings && club.managesCourtBookings && club.availableCourts > 0;
+  const items = clubs.filter((club) => (!query.city || club.city?.localeCompare(query.city, locale, { sensitivity: "base" }) === 0)
+    && matchesCourtSearch(club, query.q ?? "")).map((club) => {
+    const numbers = bookingCourts(club).map((court) => court.number);
+    const online = features.court_bookings && club.managesCourtBookings && numbers.length > 0;
     const slots = online && !club.closedDays.length ? Array.from({ length: 13 }, (_, index) => {
       const startsAt = courtLocalDateTimeToUtc(date, index + 8);
-      const free = freeCourtNumbers(club.availableCourts, club.courtReservations, startsAt);
+      const free = freeCourtNumbers(numbers, club.courtReservations, startsAt);
       return { startsAt, hour: index + 8, courtNumber: free[0] };
     }).filter((slot) => slot.startsAt > now && slot.courtNumber && (!query.hour || query.hour === String(slot.hour))) : [];
     return { club, online, slots };
@@ -51,7 +54,7 @@ export default async function ClubsPage({ searchParams }: {
   const mapClubs = items.map(({ club }) => ({ id: club.id, name: club.name, city: club.city, latitude: club.latitude, longitude: club.longitude }));
   const showMap = features.club_maps && query.map !== "0" && mapClubs.some((club) => club.latitude !== null && club.longitude !== null);
   const url = (updates: Record<string, string>) => {
-    const params = new URLSearchParams({ q: query.q ?? "", date, hour: query.hour ?? "", booking: query.booking ?? "", map: query.map ?? "1", ...updates });
+    const params = new URLSearchParams({ q: query.q ?? "", ...(query.city ? { city: query.city } : {}), date, hour: query.hour ?? "", booking: query.booking ?? "", map: query.map ?? "1", ...updates });
     return `/admin/clubs?${params}`;
   };
 
@@ -64,9 +67,10 @@ export default async function ClubsPage({ searchParams }: {
       </header>
       {query.saved ? <SaveConfirmation message={t.savedChanges} /> : null}
       {query.clubError ? <p className="warning-box">{t.clubFormError}</p> : null}
-      <CourtSearch t={t} query={query.q} date={date} compact />
+      <CourtSearch t={t} query={query.q || query.city} date={date} compact />
       <form className="catalogue-filters" action="/admin/clubs">
         <input type="hidden" name="q" value={query.q ?? ""} /><input type="hidden" name="date" value={date} /><input type="hidden" name="map" value={query.map ?? "1"} />
+        {query.city ? <input type="hidden" name="city" value={query.city} /> : null}
         <label><Clock3 size={17} aria-hidden="true" /><select aria-label={t.time} name="hour" defaultValue={query.hour ?? ""}><option value="">{t.time}</option>{Array.from({ length: 13 }, (_, i) => <option value={i + 8} key={i}>{String(i + 8).padStart(2, "0")}:00</option>)}</select></label>
         {features.court_bookings ? <label><select aria-label={t.onlineBooking} name="booking" defaultValue={query.booking ?? ""}><option value="">{t.allClubs}</option><option value="online">{t.onlineBooking}</option></select></label> : null}
         <button type="submit" className="secondary-button"><SlidersHorizontal size={17} />{t.filter}</button>
@@ -80,12 +84,12 @@ export default async function ClubsPage({ searchParams }: {
           {!items.length ? <p className="muted">{t.noMatchingClubs}</p> : null}
           {items.map(({ club, online, slots }) => {
             const photo = courtPhotos(club.courtPhotos)[0];
-            const manager = formatClubManagerName(club.managerPlayer, club.manager ? { ...club.manager, email: "" } : null);
+            const manager = formatClubManagerName(club.managerPlayer, club.manager);
             return (
               <article className="court-card" key={club.id}>
                 <Link className="court-card-photo" href={`/clubs/${club.id}?bookingDate=${date}`}>
                   {photo ? <img src={photo.url} alt={photo.alt} width="600" height="400" loading="lazy" /> : <div className="court-no-photo"><ImageOff size={28} /><span>{t.courtPhotoUnavailable}</span></div>}
-                  <span className="court-count">{club.censusAvailableCourts ?? club.availableCourts} {t.usableCourts}</span>
+                  <span className="court-count">{availableCourtCount(club.censusAvailableCourts ?? club.availableCourts, t)}</span>
                 </Link>
                 <div className="court-card-body">
                   <div className="court-card-title"><h2><Link href={`/clubs/${club.id}?bookingDate=${date}`}>{club.name}</Link></h2>{isAdmin || isManagerFor(currentUser, club.managerUserId) ? <Link className="court-edit" title={t.edit} href={`/clubs/${club.id}/edit`}><Pencil size={16} /><span className="sr-only">{t.edit}</span></Link> : null}</div>

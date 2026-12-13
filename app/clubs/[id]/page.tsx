@@ -12,7 +12,8 @@ import { MatchProposalResultForm } from "@/app/match-proposal-result-form";
 import { ClubLeagueStandings } from "./club-league-standings";
 import { ClubCrest } from "@/src/components/club-crest";
 import { CourtGallery } from "@/src/components/court-gallery";
-import { courtPhotos } from "@/src/lib/court-catalogue";
+import { bookingCourts, courtLabel, courtPhotos } from "@/src/lib/court-catalogue";
+import { getBookingPlayer } from "@/src/lib/booking-player";
 import { RankingCodeBadge } from "@/src/components/ranking-code-picker";
 import { autonomousCommunityForClub } from "@/src/lib/autonomous-communities";
 import { getCurrentUser, isManagerFor } from "@/src/lib/auth";
@@ -29,6 +30,7 @@ import {
 import { getFeatureSettings } from "@/src/lib/features";
 import { getDictionary } from "@/src/lib/i18n";
 import { prisma } from "@/src/lib/prisma";
+import { formatClubManagerName } from "@/src/lib/names";
 
 export const dynamic = "force-dynamic";
 
@@ -40,8 +42,8 @@ async function getClub(id: string) {
     where: { id },
     include: {
       federation: { select: { active: true, code: true, ranking: { select: { code: true } } } },
-      manager: true,
-      managerPlayer: true,
+      manager: { select: { displayName: true } },
+      managerPlayer: { select: { firstName: true, lastName: true } },
       censusCourts: { orderBy: { sourceId: "asc" } },
       teams: {
         include: { rosters: { include: { player: true }, orderBy: [{ rosterOrder: "asc" }, { playerNameAtThatTime: "asc" }] } },
@@ -58,7 +60,7 @@ async function getClub(id: string) {
       joinRequests: {
         where: { status: "pending" },
         include: {
-          player: { include: { user: true } },
+          player: { select: { firstName: true, lastName: true } },
           season: true
         },
         orderBy: [{ requestedAt: "asc" }]
@@ -166,23 +168,15 @@ export default async function ClubDetailPage({
 
   const isAdmin = Boolean(currentUser?.roles.some((role) => role.role === "admin"));
   const canEdit = isAdmin || isManagerFor(currentUser, club.managerUserId);
+  if (!isClubEffectivelyActive(club) && !canEdit) notFound();
   const canSeeContact = canEdit || club.showContactPublic;
   const membershipsBySeason = groupMembershipsBySeason(club.memberships);
   const mapUrl = features.club_maps && canSeeContact ? clubMapUrl(club) : null;
   const community = autonomousCommunityForClub(club);
-  const showBookings = features.court_bookings && club.managesCourtBookings && club.availableCourts > 0;
+  const courts = bookingCourts(club);
+  const showBookings = features.court_bookings && isClubEffectivelyActive(club) && club.managesCourtBookings && courts.length > 0;
   const showMatchProposals = showBookings && features.match_proposals;
-  const currentPlayer = currentUser
-    ? await prisma.player.findFirst({
-        where: { userId: currentUser.id, isSportsProfile: true },
-        include: {
-          memberships: {
-            where: { toDate: null },
-            select: { clubId: true }
-          }
-        }
-      })
-    : null;
+  const currentPlayer = currentUser ? await getBookingPlayer(currentUser.id) : null;
   const canUseClubCourts = isClubEffectivelyActive(club) && Boolean(currentPlayer?.active) &&
     (club.publicCourtAccess || Boolean(currentPlayer?.memberships.some((membership) => membership.clubId === club.id)));
   const bookingStart = weekStart();
@@ -310,9 +304,7 @@ export default async function ClubDetailPage({
                   : t.privateFemaleValue}
               </p>
               <p><strong>{t.clubPhone}:</strong> {canSeeContact ? club.phone ?? t.notProvided : t.privateValue}</p>
-              <p><strong>{t.assignedManager}:</strong> {club.managerPlayer
-                ? `${club.managerPlayer.firstName} ${club.managerPlayer.lastName}`
-                : club.manager?.displayName ?? club.manager?.email ?? t.noManager}</p>
+              <p><strong>{t.assignedManager}:</strong> {formatClubManagerName(club.managerPlayer, club.manager) ?? (club.managerUserId ? t.notProvided : t.noManager)}</p>
               <p><strong>{t.availableCourts}:</strong> {club.censusAvailableCourts ?? club.availableCourts}</p>
               <p><strong>{t.courtAccess}:</strong> {club.publicCourtAccess ? t.publicCourtAccess : t.membersOnlyCourtAccess}</p>
             </div>
@@ -327,7 +319,6 @@ export default async function ClubDetailPage({
             ) : null}
           </div>
         </article>
-        {club.censusCourts.length ? <details className="census-court-details full-width"><summary>{t.censusCourts}</summary><ul>{club.censusCourts.map((court) => <li key={court.sourceId}><strong>{court.name}</strong><span>{court.availability === "full" || court.availability === "partial" ? t.courtInUse : t.courtOtherUse}</span></li>)}</ul></details> : null}
         {showBookings ? (
           <article className="list-panel full-width" id="reservas">
             <h2>{t.courtBookings}</h2>
@@ -353,8 +344,8 @@ export default async function ClubDetailPage({
                 <thead>
                   <tr>
                     <th>{t.time}</th>
-                    {Array.from({ length: club.availableCourts }, (_, courtIndex) => (
-                      <th key={courtIndex}>{t.court} {courtIndex + 1}</th>
+                    {courts.map((court) => (
+                      <th key={court.number}>{t.court} {court.label}</th>
                     ))}
                   </tr>
                 </thead>
@@ -362,9 +353,9 @@ export default async function ClubDetailPage({
                   {slots.map((slot) => (
                     <tr key={`${slot.hour}:${slot.minute}`}>
                       <th>{`${String(slot.hour).padStart(2, "0")}:${String(slot.minute).padStart(2, "0")}`}</th>
-                      {Array.from({ length: club.availableCourts }, (_, courtIndex) => {
+                      {courts.map((court) => {
                         const startsAt = slotDate(selectedBookingDate, slot.hour, slot.minute);
-                        const reservation = selectedDayReservations.find((item) => item.courtNumber === courtIndex + 1 && isSlotOverlapping(item, startsAt));
+                        const reservation = selectedDayReservations.find((item) => item.courtNumber === court.number && isSlotOverlapping(item, startsAt));
                         const isPast = startsAt < new Date();
                         const isClosed = closedDayKeys.has(selectedBookingDateKey);
                         const canBook = currentUser && canUseClubCourts && !reservation && !isPast && !isClosed && selectedDayUserReservationCount < 3;
@@ -377,7 +368,7 @@ export default async function ClubDetailPage({
                           : reservation.userId === currentUser?.id || canEdit);
 
                         return (
-                          <td className={reservation ? "reserved-slot" : isClosed || isPast ? "unavailable-slot" : "available-slot"} key={`${selectedBookingDateKey}-${courtIndex}-${slot.hour}-${slot.minute}`}>
+                          <td className={reservation ? "reserved-slot" : isClosed || isPast ? "unavailable-slot" : "available-slot"} key={court.number}>
                             {reservation ? (
                               <div className="slot-reservation">
                                 <strong>{proposal ? t.matchProposalReserved : t.reserved.toUpperCase()}</strong>
@@ -416,11 +407,11 @@ export default async function ClubDetailPage({
                             ) : canBook ? (
                               <details className="slot-booking-details">
                                 <summary>{formatTime(startsAt)}</summary>
-                                <Link className="court-booking-confirm-link" href={`/clubs/${club.id}/book?date=${selectedBookingDateKey}&hour=${slot.hour}&court=${courtIndex + 1}`}>{t.bookCourt}</Link>
+                                <Link className="court-booking-confirm-link" href={`/clubs/${club.id}/book?date=${selectedBookingDateKey}&hour=${slot.hour}&court=${court.number}`}>{t.bookCourt}</Link>
                                 {showMatchProposals && currentPlayer ? (
                                   <form className="slot-booking-form" action={proposeMatchAction}>
                                     <input type="hidden" name="clubId" value={club.id} />
-                                    <input type="hidden" name="courtNumber" value={courtIndex + 1} />
+                                    <input type="hidden" name="courtNumber" value={court.number} />
                                     <input type="hidden" name="startsAt" value={startsAt.toISOString()} />
                                     <select name="type" defaultValue="friendly" aria-label={t.matchType}>
                                       <option value="friendly">{t.friendlyMatch}</option>
@@ -436,7 +427,7 @@ export default async function ClubDetailPage({
                                 ) : null}
                               </details>
                             ) : !currentUser && !isPast ? (
-                              <Link href={`/clubs/${club.id}/book?date=${selectedBookingDateKey}&hour=${slot.hour}&court=${courtIndex + 1}`}>{formatTime(startsAt)}</Link>
+                              <Link href={`/clubs/${club.id}/book?date=${selectedBookingDateKey}&hour=${slot.hour}&court=${court.number}`}>{formatTime(startsAt)}</Link>
                             ) : (
                               <span>{formatTime(startsAt)}</span>
                             )}
@@ -460,7 +451,7 @@ export default async function ClubDetailPage({
                     <article className="row-card match-proposal-row" key={proposal.id}>
                       <div>
                         <strong>{formatDay(proposal.courtReservation.startsAt, locale)} · {formatTime(proposal.courtReservation.startsAt)}</strong>
-                        <span>{t.court} {proposal.courtReservation.courtNumber} · {proposal.type === "competitive" ? t.competitiveMatch : t.friendlyMatch}</span>
+                        <span>{t.court} {courtLabel(proposal.courtReservation.courtNumber, club.censusCourts)} · {proposal.type === "competitive" ? t.competitiveMatch : t.friendlyMatch}</span>
                         <span>{t.proposer}: {playerName(proposal.proposerPlayer)}</span>
                         {proposal.type === "competitive" ? <span>{skillLevelLabel(proposal.proposerPlayer, t)}</span> : null}
                         <span>{proposal.acceptorPlayer ? `${t.acceptedBy}: ${playerName(proposal.acceptorPlayer)}` : t.openMatchProposal}</span>
@@ -507,10 +498,7 @@ export default async function ClubDetailPage({
                   <strong>
                     <Link href={`/players/${request.playerId}`}>{request.player.lastName}, {request.player.firstName}</Link>
                   </strong>
-                  <p className="muted">
-                    {request.player.user?.email ?? t.noUser}
-                    {request.season ? ` · ${request.season.name}` : ""}
-                  </p>
+                  {request.season ? <p className="muted">{request.season.name}</p> : null}
                 </div>
                 <div className="row-actions">
                   <form action={reviewClubJoinRequestAction}>

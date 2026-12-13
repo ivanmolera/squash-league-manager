@@ -103,24 +103,24 @@ export async function GET(request: NextRequest) {
         if (!(await isFeatureEnabled("public_registration"))) return loginRedirect("registration_disabled");
 
         const { locale } = await getDictionary();
-        const name = splitGoogleName(identity.given_name, identity.family_name, identity.name, email);
-        const candidates = await findPlayerLinkCandidates({
+        const name = splitGoogleName(identity.given_name, identity.family_name, identity.name);
+        const candidates = name ? await findPlayerLinkCandidates({
           ...name,
           email,
           onlyUnlinked: true,
           minimumScore: 82,
           take: 5
-        });
+        }) : [];
         const user = await prisma.user.create({
           data: {
             firebaseUid: `google:${identity.sub}`,
             email,
             emailVerified: true,
-            displayName: identity.name || `${name.firstName} ${name.lastName}`,
+            displayName: name ? `${name.firstName} ${name.lastName}`.trim() : null,
             preferredLocale: locale,
             roles: { create: { role: "player" } },
             externalIdentities: { create: { provider: "google", subject: identity.sub } },
-            ...(candidates.length > 0
+            ...(!name ? {} : candidates.length > 0
               ? {
                   playerLinkRequests: {
                     create: candidates.map((candidate) => ({

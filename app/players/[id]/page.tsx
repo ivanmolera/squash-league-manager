@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Navigation } from "@/app/navigation";
+import { censusCourtFields, courtLabel } from "@/src/lib/court-catalogue";
 import { ClubCrest } from "@/src/components/club-crest";
 import { RankingCodeBadge } from "@/src/components/ranking-code-picker";
 import { getCurrentUser, isManagerFor } from "@/src/lib/auth";
@@ -8,6 +9,8 @@ import { getFeatureSettings } from "@/src/lib/features";
 import { getDictionary } from "@/src/lib/i18n";
 import { googleOAuthConfigured, googleStartUrl } from "@/src/lib/google-oauth";
 import { prisma } from "@/src/lib/prisma";
+import { ownsPlayerContact, playerProfileFields } from "@/src/lib/contact-privacy";
+import { getOwnPlayerContact } from "@/src/lib/own-player-contact";
 import { getTournamentRankingRows, type RankingScope } from "@/src/lib/tournament-rankings";
 import { SaveConfirmation } from "./edit/save-confirmation";
 
@@ -415,8 +418,8 @@ export default async function PlayerDetailPage({
   const [player, currentUser, openSeasons, features] = await Promise.all([
     prisma.player.findUnique({
       where: { id },
-      include: {
-        user: true,
+      select: {
+        ...playerProfileFields,
         managedClub: true,
         managedFederation: true,
         memberships: { include: { club: true, season: true } },
@@ -437,9 +440,11 @@ export default async function PlayerDetailPage({
 
   if (!player) notFound();
   if (player.mergedIntoPlayerId) redirect(`/players/${player.mergedIntoPlayerId}`);
+  const isOwnProfile = ownsPlayerContact(currentUser?.id, player.userId);
+  const contact = isOwnProfile ? await getOwnPlayerContact(id) : null;
 
   if (!player.isSportsProfile) {
-    const canEditResponsible = Boolean(currentUser?.roles.some((role) => role.role === "admin") || player.userId === currentUser?.id);
+    const canEditResponsible = Boolean(currentUser?.roles.some((role) => role.role === "admin") || isOwnProfile);
     return (
       <main className="app-shell">
         <Navigation />
@@ -453,7 +458,8 @@ export default async function PlayerDetailPage({
         <section className="centered-list">
           {player.managedClub ? <p>{t.club}: <Link href={`/clubs/${player.managedClub.id}`}>{player.managedClub.name}</Link></p> : null}
           {player.managedFederation ? <p>{t.federation}: {player.managedFederation.name}</p> : null}
-          {canEditResponsible && player.contactEmail ? <p>{t.email}: {player.contactEmail}</p> : null}
+          {contact?.email ? <p>{t.email}: {contact.email}</p> : null}
+          {contact?.phone ? <p>{t.phone}: {contact.phone}</p> : null}
         </section>
       </main>
     );
@@ -462,13 +468,11 @@ export default async function PlayerDetailPage({
   const openSeasonIds = new Set(openSeasons.map((season) => season.id));
   const isAdmin = Boolean(currentUser?.roles.some((role) => role.role === "admin"));
   const isFederationManager = Boolean(currentUser?.roles.some((role) => role.role === "manager_fed"));
-  const isOwnProfile = player.userId === currentUser?.id;
   const hasGoogleLogin = isOwnProfile && currentUser ? Boolean(await prisma.externalIdentity.findUnique({
     where: { userId_provider: { userId: currentUser.id, provider: "google" } },
     select: { id: true }
   })) : false;
-  const canEdit = isAdmin || player.userId === currentUser?.id;
-  const canSeeContact = canEdit || player.showContactPublic;
+  const canEdit = isAdmin || isOwnProfile;
   const canSeePhysical = canEdit || player.showPhysicalPublic;
   const managedFederationIds = currentUser && isFederationManager && !isAdmin
     ? new Set((await prisma.federation.findMany({
@@ -499,7 +503,7 @@ export default async function PlayerDetailPage({
           }
         },
         include: {
-          club: true,
+          club: { select: { name: true, censusCourts: { select: censusCourtFields }, id: true } },
           courtReservation: true,
           proposerPlayer: true,
           acceptorPlayer: true
@@ -540,8 +544,10 @@ export default async function PlayerDetailPage({
         </article>
         <article className="list-panel">
           <h2>{t.personalData}</h2>
-          <p><strong>{t.email}:</strong> {canSeeContact ? player.user?.email ?? player.contactEmail ?? t.unavailable : t.privateValue}</p>
-          <p><strong>{t.phone}:</strong> {canSeeContact ? player.user?.phone ?? player.contactPhone ?? t.notProvided : t.privateValue}</p>
+          {contact ? <>
+            <p><strong>{t.email}:</strong> {contact.email ?? t.notProvided}</p>
+            <p><strong>{t.phone}:</strong> {contact.phone ?? t.notProvided}</p>
+          </> : null}
           <p><strong>{t.age}:</strong> {canSeePhysical ? playerAge ?? t.notProvidedFemale : t.privateFemaleValue}</p>
           <p><strong>{t.dominantHand}:</strong> {t[player.dominantHand as keyof typeof t]}</p>
           <p><strong>{t.height}:</strong> {canSeePhysical ? player.heightCm ?? t.notProvidedFemale : t.privateFemaleValue}</p>
@@ -618,7 +624,7 @@ export default async function PlayerDetailPage({
                     <div className="latest-match-row" key={proposal.id}>
                       <span>{formatMatchDateTime(proposal.courtReservation.startsAt, locale)} · <Link href={`/clubs/${proposal.clubId}`}>{proposal.club.name}</Link></span>
                       <strong>{t.pendingMatchToPlay}</strong>
-                      <p>{t.court} {proposal.courtReservation.courtNumber} · {proposal.type === "competitive" ? t.competitiveMatch : t.friendlyMatch}</p>
+                      <p>{t.court} {courtLabel(proposal.courtReservation.courtNumber, proposal.club.censusCourts)} · {proposal.type === "competitive" ? t.competitiveMatch : t.friendlyMatch}</p>
                       <p>{t.proposer}: {displayPlayerName(proposal.proposerPlayer)}{opponent ? ` · ${t.opponent}: ${displayPlayerName(opponent)}` : ""}</p>
                       <Link href={`/bookings/${proposal.courtReservation.id}`}>{t.openBookingTicket}</Link>
                     </div>

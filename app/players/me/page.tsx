@@ -56,15 +56,15 @@ export default async function MyPlayerProfilePage() {
     );
   }
 
-  const name = splitDisplayName(currentUser.displayName);
+  const name = splitDisplayName(currentUser.displayName?.includes("@") ? null : currentUser.displayName);
   const isAdmin = currentUser.roles.some((role) => role.role === "admin");
 
-  if (isAdmin) {
+  if (isAdmin && name.firstName && name.lastName) {
     const player = await prisma.player.create({
       data: {
         userId: currentUser.id,
-        firstName: name.firstName || currentUser.email.split("@")[0],
-        lastName: name.lastName || currentUser.email
+        firstName: name.firstName,
+        lastName: name.lastName
       },
       select: { id: true }
     });
@@ -77,6 +77,7 @@ export default async function MyPlayerProfilePage() {
       <section className="edit-stack">
         <form className="admin-form" action={savePlayerAction}>
           <h1>{t.createMyProfile}</h1>
+          <input type="hidden" name="ownProfile" value="1" />
           <input type="hidden" name="profilePhotoUrl" value="" />
           <label>{t.firstName}<input name="firstName" defaultValue={name.firstName} required /></label>
           <label>{t.lastName}<input name="lastName" defaultValue={name.lastName} required /></label>
@@ -110,7 +111,6 @@ export default async function MyPlayerProfilePage() {
           <label>{t.height}<input name="heightCm" type="number" /></label>
           <label>{t.weight}<input name="weightKg" type="number" step="0.1" /></label>
           <label>{t.racket}<input name="racketBrand" /></label>
-          <label className="check-line"><input name="showContactPublic" type="checkbox" defaultChecked /> {t.showContactPublic}</label>
           <label className="check-line"><input name="showPhysicalPublic" type="checkbox" defaultChecked /> {t.showPhysicalPublic}</label>
           {features.player_communications && currentUser.emailVerified ? (
             <label className="check-line"><input name="receivesCompetitionAlerts" type="checkbox" defaultChecked={currentUser.receivesCompetitionAlerts} /> {t.receiveCompetitionAlerts}</label>

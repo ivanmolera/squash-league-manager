@@ -28,7 +28,7 @@ function escapeHtml(value: string) {
 export async function sendBookingTicketEmail({
   reservationId,
   clubName,
-  courtNumber,
+  courtLabel,
   startsAt,
   endsAt,
   email,
@@ -37,7 +37,7 @@ export async function sendBookingTicketEmail({
 }: {
   reservationId: string;
   clubName: string;
-  courtNumber: number;
+  courtLabel: string;
   startsAt: Date;
   endsAt: Date;
   email: string;
@@ -47,7 +47,7 @@ export async function sendBookingTicketEmail({
   const url = bookingTicketUrl(reservationId);
   const day = formatCourtBookingDay(startsAt, locale);
   const time = `${formatCourtBookingTime(startsAt)}-${formatCourtBookingTime(endsAt)}`;
-  const details = `${clubName} · ${t.court} ${courtNumber} · ${day} · ${time}`;
+  const details = `${clubName} · ${t.court} ${courtLabel} · ${day} · ${time}`;
   const qr = await QRCode.toBuffer(url, qrOptions);
 
   return sendTransactionalEmail({

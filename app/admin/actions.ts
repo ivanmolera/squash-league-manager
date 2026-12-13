@@ -17,13 +17,16 @@ import {
 import { featureKeys, isFeatureAvailable, isFeatureEnabled } from "@/src/lib/features";
 import { syncClubManagerAccount, syncFederationManagerAccount } from "@/src/lib/manager-access";
 import { parseManagerSelection } from "@/src/lib/manager-selection";
-import { activeClubWhere, activePlayerWhere } from "@/src/lib/entity-activity";
+import { activeClubWhere, activePlayerWhere, catalunyaCatalogueWhere } from "@/src/lib/entity-activity";
+import { bookingCourts, censusCourtFields, courtLabel } from "@/src/lib/court-catalogue";
+import { getBookingPlayer } from "@/src/lib/booking-player";
 import { clubGeocodingQuery, geocodeClubAddress } from "@/src/lib/geocoding";
 import { getDictionary } from "@/src/lib/i18n";
 import { appBaseUrl, sendTransactionalEmail } from "@/src/lib/email";
 import { sendBookingTicketEmail } from "@/src/lib/booking-ticket";
 import { assertPlayerEligibleForCompetitionCategory } from "@/src/lib/player-eligibility";
 import { prisma } from "@/src/lib/prisma";
+import { ownsPlayerContact, privateContactUpdate } from "@/src/lib/contact-privacy";
 import { rankingCodeValues, rankingScopeForCode } from "@/src/lib/ranking-codes";
 import { federationCodeForTournamentRanking, leagueRankingCode } from "@/src/lib/competition-ranking-policy";
 import { assertSelectableRankingCode } from "@/src/lib/active-ranking-codes";
@@ -44,7 +47,6 @@ const playerSchema = z.object({
   heightCm: z.coerce.number().int().min(90).max(240).optional().or(z.literal("")),
   weightKg: z.coerce.number().min(20).max(250).optional().or(z.literal("")),
   racketBrand: z.string().optional(),
-  showContactPublic: z.coerce.boolean().default(false),
   showPhysicalPublic: z.coerce.boolean().default(false),
   clubId: z.string().uuid().optional().or(z.literal("")),
   profilePhotoUrl: z.string().optional(),
@@ -338,23 +340,6 @@ function assertCompetitiveLevelsAreBalanced(leftLevel: number, rightLevel: numbe
   }
 }
 
-async function getCourtBookingPlayer(userId: string) {
-  const season = await getDefaultSeason();
-  const player = await prisma.player.findFirst({
-    where: { userId, isSportsProfile: true },
-    include: {
-      memberships: {
-        where: {
-          seasonId: season.id,
-          toDate: null
-        },
-        select: { clubId: true }
-      }
-    }
-  });
-  return { player, season };
-}
-
 function canPlayerUseClubCourts({
   publicCourtAccess,
   player,
@@ -378,8 +363,8 @@ async function assertCourtBookingAllowed({
   startsAt: Date;
   allowOverlap?: boolean;
 }) {
-  const { player } = await getCourtBookingPlayer(currentUserId);
-  if (player && !player.active) {
+  const player = await getBookingPlayer(currentUserId);
+  if (!player?.active) {
     throw new Error("La ficha de jugador no está activa para nuevas reservas.");
   }
   if (!canPlayerUseClubCourts({ publicCourtAccess: club.publicCourtAccess, player, clubId: club.id })) {
@@ -1308,14 +1293,14 @@ export async function savePlayerAction(formData: FormData) {
     heightCm: textValue(formData.get("heightCm")) ?? "",
     weightKg: textValue(formData.get("weightKg")) ?? "",
     racketBrand: textValue(formData.get("racketBrand")),
-    showContactPublic: formData.get("showContactPublic") === "on",
     showPhysicalPublic: formData.get("showPhysicalPublic") === "on",
     receivesMatchCommunications: communicationsEnabled && formData.get("receivesMatchCommunications") === "on",
     clubId: textValue(formData.get("clubId")) ?? "",
     profilePhotoUrl: uploadedProfilePhotoUrl ?? textValue(formData.get("profilePhotoUrl"))
   });
 
-  if (!isAdmin) {
+  const creatingOwn = !parsed.playerId && (!isAdmin || formData.get("ownProfile") === "1");
+  if (!isAdmin || creatingOwn) {
     if (!parsed.email) {
       throw new Error("La dirección de email es obligatoria para modificar tu perfil.");
     }
@@ -1337,21 +1322,15 @@ export async function savePlayerAction(formData: FormData) {
   const parsedEmail = parsed.email || null;
   const parsedBirthDate = parseOptionalBirthDate(parsed.birthDate);
   const existingPlayer = parsed.playerId
-    ? await prisma.player.findUniqueOrThrow({ where: { id: parsed.playerId }, select: { userId: true, user: { select: { email: true } } } })
+    ? await prisma.player.findUniqueOrThrow({ where: { id: parsed.playerId }, select: { userId: true } })
     : null;
-  if (isAdmin && existingPlayer?.user?.email && parsedEmail && parsedEmail !== existingPlayer.user.email) {
-    throw new Error("El email de acceso no se puede cambiar desde la ficha deportiva.");
-  }
-  if (isAdmin && parsedEmail) {
+  const own = creatingOwn || ownsPlayerContact(currentUser.id, existingPlayer?.userId);
+  if (isAdmin && !existingPlayer && !creatingOwn && parsedEmail) {
     const accountWithEmail = await prisma.user.findUnique({ where: { email: parsedEmail }, select: { id: true } });
-    if (accountWithEmail && accountWithEmail.id !== existingPlayer?.userId) {
-      redirect(parsed.playerId
-        ? `/players/${parsed.playerId}/edit?error=duplicate_email`
-        : "/admin/players/new?error=duplicate_email");
-    }
+    if (accountWithEmail) redirect("/admin/players/new?error=duplicate_email");
   }
-  const contactEmail = existingPlayer?.user?.email ?? parsedEmail;
-  const user = isAdmin
+  const contactEmail = own ? currentUser.email : parsedEmail;
+  const user = isAdmin && !creatingOwn
     ? null
     : await prisma.user.update({
         where: { id: currentUser.id },
@@ -1371,8 +1350,7 @@ export async function savePlayerAction(formData: FormData) {
           userId: linkedUserId,
           firstName: parsed.firstName,
           lastName: parsed.lastName,
-          contactEmail,
-          contactPhone: parsed.phone || null,
+          ...privateContactUpdate(currentUser.id, existingPlayer!.userId, contactEmail, parsed.phone || null),
           gender: parsed.gender,
           birthDate: parsedBirthDate,
           dominantHand: parsed.dominantHand,
@@ -1381,7 +1359,7 @@ export async function savePlayerAction(formData: FormData) {
           racketBrand: parsed.racketBrand,
           profilePhotoUrl: parsed.profilePhotoUrl || null,
           genericProfileVariant: genericProfileVariant(parsed.gender),
-          showContactPublic: parsed.showContactPublic,
+          showContactPublic: false,
           showPhysicalPublic: parsed.showPhysicalPublic,
           ...(communicationsEnabled ? { receivesMatchCommunications: parsed.receivesMatchCommunications } : {})
         }
@@ -1401,7 +1379,7 @@ export async function savePlayerAction(formData: FormData) {
           racketBrand: parsed.racketBrand,
           profilePhotoUrl: parsed.profilePhotoUrl || null,
           genericProfileVariant: genericProfileVariant(parsed.gender),
-          showContactPublic: parsed.showContactPublic,
+          showContactPublic: false,
           showPhysicalPublic: parsed.showPhysicalPublic,
           receivesMatchCommunications: parsed.receivesMatchCommunications
         }
@@ -1412,7 +1390,7 @@ export async function savePlayerAction(formData: FormData) {
       where: { id: player.userId },
       data: {
         displayName,
-        phone: parsed.phone || null,
+        ...(own ? { phone: parsed.phone || null } : {}),
         preferredLocale: parsed.preferredLocale,
         ...(communicationsEnabled && player.userId === currentUser.id && currentUser.emailVerified ? { receivesCompetitionAlerts } : {})
       }
@@ -3548,11 +3526,11 @@ export async function reserveCourtAction(formData: FormData) {
   }
 
   const club = await prisma.club.findFirstOrThrow({
-    where: { ...activeClubWhere, id: parsed.clubId },
-    select: { id: true, name: true, availableCourts: true, managesCourtBookings: true, publicCourtAccess: true }
+    where: { ...catalunyaCatalogueWhere, id: parsed.clubId },
+    select: { id: true, name: true, availableCourts: true, censusAvailableCourts: true, censusCourts: { select: censusCourtFields }, managesCourtBookings: true, publicCourtAccess: true }
   });
 
-  if (!club.managesCourtBookings || club.availableCourts < parsed.courtNumber) {
+  if (!club.managesCourtBookings || !bookingCourts(club).some((court) => court.number === parsed.courtNumber)) {
     throw new Error("Este club no permite reservar esta pista desde la app.");
   }
 
@@ -3588,7 +3566,7 @@ export async function reserveCourtAction(formData: FormData) {
     const result = await sendBookingTicketEmail({
       reservationId: reservation.id,
       clubName: club.name,
-      courtNumber: reservation.courtNumber,
+      courtLabel: courtLabel(reservation.courtNumber, club.censusCourts),
       startsAt: reservation.startsAt,
       endsAt: reservation.endsAt,
       email: currentUser.email,
@@ -3627,11 +3605,11 @@ export async function proposeMatchAction(formData: FormData) {
   }
 
   const club = await prisma.club.findFirstOrThrow({
-    where: { ...activeClubWhere, id: parsed.clubId },
-    select: { id: true, availableCourts: true, managesCourtBookings: true, publicCourtAccess: true }
+    where: { ...catalunyaCatalogueWhere, id: parsed.clubId },
+    select: { id: true, availableCourts: true, censusAvailableCourts: true, censusCourts: { select: censusCourtFields }, managesCourtBookings: true, publicCourtAccess: true }
   });
 
-  if (!club.managesCourtBookings || club.availableCourts < parsed.courtNumber) {
+  if (!club.managesCourtBookings || !bookingCourts(club).some((court) => court.number === parsed.courtNumber)) {
     throw new Error("Este club no permite reservar esta pista desde la app.");
   }
 
@@ -3700,23 +3678,24 @@ export async function acceptMatchProposalAction(formData: FormData) {
     proposalId: textValue(formData.get("proposalId")),
     clubId: textValue(formData.get("clubId"))
   });
-  const proposal = await prisma.matchProposal.findUniqueOrThrow({
-    where: { id: parsed.proposalId },
+  const proposal = await prisma.matchProposal.findFirstOrThrow({
+    where: { id: parsed.proposalId, club: { is: catalunyaCatalogueWhere }, proposerPlayer: { is: { active: true, isSportsProfile: true, mergedIntoPlayerId: null } } },
     include: {
-      club: { select: { id: true, name: true, active: true, federation: { select: { active: true } }, managerUserId: true, publicCourtAccess: true } },
+      club: { select: { id: true, name: true, active: true, managesCourtBookings: true, availableCourts: true, censusAvailableCourts: true, censusCourts: { select: censusCourtFields }, federation: { select: { active: true } }, managerUserId: true, publicCourtAccess: true } },
       courtReservation: true
     }
   });
 
-  if (proposal.status !== "open" || proposal.courtReservation.status !== "active") {
+  if (parsed.clubId !== proposal.clubId || proposal.status !== "open" || proposal.courtReservation.status !== "active" || proposal.courtReservation.startsAt <= new Date()) {
     throw new Error("La propuesta ya no está disponible.");
   }
 
-  if (!proposal.club.active || proposal.club.federation?.active === false) {
+  if (!proposal.club.active || proposal.club.federation?.active === false || !proposal.club.managesCourtBookings ||
+      !bookingCourts(proposal.club).some((court) => court.number === proposal.courtReservation.courtNumber)) {
     throw new Error("El club ya no está activo para aceptar partidos.");
   }
 
-  const { player } = await getCourtBookingPlayer(currentUser.id);
+  const player = await getBookingPlayer(currentUser.id);
   if (!player) {
     throw new Error("Necesitas tener una ficha de jugador para aceptar partidos.");
   }
@@ -3743,8 +3722,11 @@ export async function acceptMatchProposalAction(formData: FormData) {
     assertCompetitiveLevelsAreBalanced(Number(proposer.skillLevel), Number(player.skillLevel));
   }
 
-  await prisma.matchProposal.update({
-    where: { id: proposal.id },
+  const claimed = await prisma.matchProposal.updateMany({
+    where: { id: proposal.id, status: "open", acceptorPlayerId: null,
+      proposerPlayer: { is: { active: true, mergedIntoPlayerId: null } },
+      club: { is: { ...catalunyaCatalogueWhere, managesCourtBookings: true, closedDays: { none: { closedOn: new Date(courtDateKey(proposal.courtReservation.startsAt)) } } } },
+      courtReservation: { is: { status: "active", startsAt: { gt: new Date() } } } },
     data: {
       status: "accepted",
       acceptorUserId: currentUser.id,
@@ -3753,6 +3735,8 @@ export async function acceptMatchProposalAction(formData: FormData) {
     }
   });
 
+  if (!claimed.count) throw new Error("La plaza ya no está disponible.");
+  revalidatePath("/open-matches");
   revalidatePath(`/clubs/${parsed.clubId}`);
   let emailUnavailable = false;
   try {
@@ -3765,7 +3749,7 @@ export async function acceptMatchProposalAction(formData: FormData) {
     const results = await Promise.allSettled(recipients.map((email) => sendBookingTicketEmail({
       reservationId: proposal.courtReservation.id,
       clubName: proposal.club.name,
-      courtNumber: proposal.courtReservation.courtNumber,
+      courtLabel: courtLabel(proposal.courtReservation.courtNumber, proposal.club.censusCourts),
       startsAt: proposal.courtReservation.startsAt,
       endsAt: proposal.courtReservation.endsAt,
       email,

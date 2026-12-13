@@ -14,13 +14,14 @@ import {
   Trophy,
   UserRound,
   UsersRound,
+  Handshake,
   type LucideIcon
 } from "lucide-react";
 
 type NavigationItem = {
   href: string;
   label: string;
-  section: "home" | "players" | "clubs" | "bookings" | "leagues" | "tournaments" | "results" | "rankings" | "federations" | "profile";
+  section: "home" | "players" | "clubs" | "bookings" | "openMatches" | "leagues" | "tournaments" | "results" | "rankings" | "federations" | "profile";
 };
 
 const navigationIcons: Record<NavigationItem["section"], LucideIcon> = {
@@ -29,6 +30,7 @@ const navigationIcons: Record<NavigationItem["section"], LucideIcon> = {
   players: UsersRound,
   clubs: Building2,
   bookings: CalendarClock,
+  openMatches: Handshake,
   leagues: ListOrdered,
   tournaments: Trophy,
   results: ClipboardCheck,
@@ -43,6 +45,7 @@ function isCurrentSection(pathname: string, item: NavigationItem, profileHref?: 
   if (section === "players") return pathname.startsWith("/admin/players") || (pathname.startsWith("/players/") && !(profileHref && (pathname === profileHref || pathname.startsWith(`${profileHref}/`))));
   if (section === "clubs") return pathname.startsWith("/admin/clubs") || pathname.startsWith("/clubs/") || pathname.startsWith("/teams/");
   if (section === "bookings") return pathname.startsWith("/bookings");
+  if (section === "openMatches") return pathname === "/open-matches";
   if (section === "leagues") return pathname.startsWith("/admin/leagues") || pathname.startsWith("/leagues/");
   if (section === "tournaments") return pathname.startsWith("/manager/tournaments") || pathname.startsWith("/tournaments/");
   if (section === "results") return pathname === "/results" || pathname.startsWith("/agenda");

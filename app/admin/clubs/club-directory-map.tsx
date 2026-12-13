@@ -70,7 +70,7 @@ function loadLeaflet() {
   return window.__squashLeafletLoading;
 }
 
-export function ClubDirectoryMap({ clubs }: { clubs: ClubMapItem[] }) {
+export function ClubDirectoryMap({ clubs, matchAnchors = false }: { clubs: ClubMapItem[]; matchAnchors?: boolean }) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const geocodedClubs = useMemo(() => clubs.filter((club) =>
     typeof club.latitude === "number" &&
@@ -96,7 +96,8 @@ export function ClubDirectoryMap({ clubs }: { clubs: ClubMapItem[] }) {
       }).addTo(map);
 
       for (const club of geocodedClubs) {
-        const label = `<a href="/clubs/${encodeURIComponent(club.id)}"><strong>${escapeHtml(club.name)}</strong></a>${club.city ? `<br>${escapeHtml(club.city)}` : ""}`;
+        const href = `${matchAnchors ? "#match-club-" : "/clubs/"}${encodeURIComponent(club.id)}`;
+        const label = `<a href="${href}"><strong>${escapeHtml(club.name)}</strong></a>${club.city ? `<br>${escapeHtml(club.city)}` : ""}`;
         const icon = leaflet.divIcon({ className: "court-map-marker", html: "<span></span>", iconSize: [20, 20], iconAnchor: [10, 10] });
         leaflet.marker([club.latitude!, club.longitude!], { icon, title: club.name }).addTo(map).bindPopup(label);
       }
@@ -114,7 +115,7 @@ export function ClubDirectoryMap({ clubs }: { clubs: ClubMapItem[] }) {
       isMounted = false;
       map?.remove();
     };
-  }, [geocodedClubs]);
+  }, [geocodedClubs, matchAnchors]);
 
   if (!geocodedClubs.length) return null;
 

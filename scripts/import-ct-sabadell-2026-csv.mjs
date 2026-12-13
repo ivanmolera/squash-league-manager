@@ -207,7 +207,7 @@ async function playersByName(rows) {
         gender: "male",
         dominantHand: "not_specified",
         genericProfileVariant: "male",
-        showContactPublic: true,
+        showContactPublic: false,
         showPhysicalPublic: false
       }
     });

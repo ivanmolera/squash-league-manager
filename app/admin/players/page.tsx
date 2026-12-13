@@ -4,6 +4,7 @@ import { Navigation } from "@/app/navigation";
 import { getCurrentUser } from "@/src/lib/auth";
 import { activePlayerWhere } from "@/src/lib/entity-activity";
 import { getDictionary } from "@/src/lib/i18n";
+import { publicAccountName } from "@/src/lib/names";
 import { prisma } from "@/src/lib/prisma";
 
 export const dynamic = "force-dynamic";
@@ -41,11 +42,12 @@ export default async function PlayersPage({ searchParams }: { searchParams?: Pro
   const [players, currentUser, dictionary] = await Promise.all([
     prisma.player.findMany({
       where: activePlayerWhere,
-      include: {
-        user: { include: { roles: true } },
+      select: {
+        id: true, firstName: true, lastName: true, gender: true, genericProfileVariant: true, profilePhotoUrl: true,
+        user: { select: { id: true, roles: true, suspendedAt: true } },
         memberships: {
           where: { toDate: null },
-          include: { club: true },
+          select: { clubNameAtThatTime: true },
           orderBy: { fromDate: "desc" },
           take: 1
         }
@@ -60,14 +62,14 @@ export default async function PlayersPage({ searchParams }: { searchParams?: Pro
   const accountOnlyUsers = isAdmin
     ? await prisma.user.findMany({
         where: { player: { is: null } },
-        include: { roles: true },
-        orderBy: [{ displayName: "asc" }, { email: "asc" }]
+        select: { id: true, displayName: true, emailVerified: true, roles: true, suspendedAt: true },
+        orderBy: [{ displayName: "asc" }, { id: "asc" }]
       })
     : [];
   const responsibles = isAdmin
     ? await prisma.player.findMany({
         where: { isSportsProfile: false, mergedIntoPlayerId: null },
-        include: { managedClub: true, managedFederation: true },
+        select: { id: true, firstName: true, lastName: true, managedClub: { select: { name: true } }, managedFederation: { select: { name: true } } },
         orderBy: [{ lastName: "asc" }, { firstName: "asc" }]
       })
     : [];
@@ -187,7 +189,7 @@ export default async function PlayersPage({ searchParams }: { searchParams?: Pro
             <article className="row-card player-list-row" key={person.id}>
               <div className="player-list-text">
                 <strong>{person.lastName}, {person.firstName}</strong>
-                <span>{[person.managedClub?.name, person.managedFederation?.name, person.contactEmail].filter(Boolean).join(" · ") || t.noUser}</span>
+                <span>{[person.managedClub?.name, person.managedFederation?.name].filter(Boolean).join(" · ")}</span>
               </div>
               <div className="row-actions"><Link className="secondary-link" href={`/players/${person.id}/edit`}>{t.edit}</Link></div>
             </article>
@@ -207,8 +209,8 @@ export default async function PlayersPage({ searchParams }: { searchParams?: Pro
             return (
               <article className={`row-card player-list-row${isSuspended ? " is-suspended" : ""}`} key={user.id}>
                 <div className="player-list-text">
-                  <strong>{user.displayName ?? user.email}</strong>
-                  <span>{user.email} · {user.emailVerified ? t.emailVerified : t.accountPendingActivation}{isSuspended ? ` · ${t.suspendedAccount}` : ""}</span>
+                  <strong>{publicAccountName(user)}</strong>
+                  <span>{user.emailVerified ? t.emailVerified : t.accountPendingActivation}{isSuspended ? ` · ${t.suspendedAccount}` : ""}</span>
                 </div>
                 <div className="row-actions">
                   <form action={updateUserOperationalRoleAction} className="role-switch-form">

@@ -36,6 +36,11 @@ export default async function RootLayout({
         <div id="page-top" />
         {children}
         <footer className="app-footer">
+          <div className="footer-entities">
+            <img src="/entities/fceir.webp" width="230" height="46" alt="Federació Catalana d’Esquaix i Raquetbol" loading="lazy" />
+            <img src="/entities/impacktum.webp" width="170" height="58" alt="Impacktum" loading="lazy" />
+            <img src="/entities/talent-latent.webp" width="100" height="62" alt="Talent Latent" loading="lazy" />
+          </div>
           <span>SquashFlow</span>
           <span>{t.version} {packageInfo.version}</span>
         </footer>

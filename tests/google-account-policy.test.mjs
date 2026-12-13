@@ -20,3 +20,9 @@ test("Google names work with and without structured name claims", () => {
     firstName: "Ada", lastName: "Lovelace"
   });
 });
+
+test("missing or private Google names are not substituted by the email or phone", () => {
+  assert.equal(splitGoogleName(undefined, undefined, "private@example.test"), null);
+  assert.equal(splitGoogleName("+34 655 000 000", undefined, undefined), null);
+  assert.equal(splitGoogleName(undefined, undefined, undefined), null);
+});

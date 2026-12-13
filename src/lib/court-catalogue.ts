@@ -12,12 +12,31 @@ export function matchesCourtSearch(club: { name: string; city: string | null; pr
   return normalize(query).split(/\s+/).every((word) => text.includes(word));
 }
 
-export function freeCourtNumbers(count: number, reservations: { courtNumber: number; startsAt: Date; endsAt: Date }[], startsAt: Date) {
+export function availableCourtCount(count: number, t: { oneAvailableCourt: string; manyAvailableCourts: string }) {
+  return `${count} ${count === 1 ? t.oneAvailableCourt : t.manyAvailableCourts}`;
+}
+
+export const censusCourtFields = { sourceId: true, name: true, availability: true } as const;
+type Inventory = { sourceId: string; name: string; availability: string }[];
+
+export function bookingCourts(club: { censusCourts: Inventory; availableCourts: number; censusAvailableCourts: number | null }) {
+  const capacity = Math.max(0, Math.min(club.availableCourts, club.censusAvailableCourts ?? 0));
+  return club.censusCourts.filter((court) => ["full", "partial"].includes(court.availability) && /^[1-9]\d?$/.test(court.sourceId))
+    .map((court) => ({ number: Number(court.sourceId), label: court.name.replace(/^Pista\s+/i, "") }))
+    .sort((a, b) => a.number - b.number).slice(0, capacity);
+}
+
+export function courtLabel(number: number, inventory: Inventory) {
+  return inventory.find((court) => court.sourceId === String(number))?.name.replace(/^Pista\s+/i, "") ?? String(number);
+}
+
+export function freeCourtNumbers(numbers: number[], reservations: { courtNumber: number; startsAt: Date; endsAt: Date }[], startsAt: Date) {
   const end = new Date(startsAt.getTime() + 60 * 60 * 1000);
-  return Array.from({ length: Math.max(0, count) }, (_, index) => index + 1).filter((number) =>
+  return numbers.filter((number) =>
     !reservations.some((reservation) => reservation.courtNumber === number && reservation.startsAt < end && reservation.endsAt > startsAt));
 }
 
 export function safeBookingReturn(value: unknown) {
+  if (value === "/open-matches" || value === "/open-matches?create=1#pick-club") return value;
   return typeof value === "string" && /^\/clubs\/[a-f0-9-]{36}\/book\?(?:[^\\\r\n])*$/i.test(value) ? value : "/dashboard";
 }

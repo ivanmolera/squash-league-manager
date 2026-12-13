@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getCurrentUser } from "@/src/lib/auth";
+import { ownsPlayerContact, privateContactUpdate } from "@/src/lib/contact-privacy";
 import { getDictionary } from "@/src/lib/i18n";
 import { prisma } from "@/src/lib/prisma";
 
@@ -61,7 +62,7 @@ export async function createResponsibleAction(_state: CreateResponsibleState, fo
 export async function updateResponsibleAction(formData: FormData) {
   const actor = await getCurrentUser();
   const id = z.string().uuid().parse(formData.get("playerId"));
-  const existing = await prisma.player.findUniqueOrThrow({ where: { id } });
+  const existing = await prisma.player.findUniqueOrThrow({ where: { id }, select: { userId: true, isSportsProfile: true } });
   if (!actor || !(actor.roles.some((role) => role.role === "admin") || existing.userId === actor.id)) {
     throw new Error("You cannot edit this profile.");
   }
@@ -69,28 +70,22 @@ export async function updateResponsibleAction(formData: FormData) {
     firstName: formData.get("firstName"),
     lastName: formData.get("lastName"),
     email: String(formData.get("email") ?? "").trim().toLowerCase(),
-    phone: formData.get("phone")
+    phone: String(formData.get("phone") ?? "")
   });
   if (existing.isSportsProfile) throw new Error("This is a sports profile.");
-  if (values.email) {
-    const account = await prisma.user.findUnique({ where: { email: values.email }, select: { id: true } });
-    if (account && account.id !== existing.userId) redirect(`/players/${id}/edit?error=duplicate_email`);
-  }
-
   await prisma.$transaction(async (tx) => {
     await tx.player.update({
       where: { id },
       data: {
         firstName: values.firstName,
         lastName: values.lastName,
-        contactEmail: values.email || null,
-        contactPhone: values.phone || null
+        ...privateContactUpdate(actor.id, existing.userId, actor.email, values.phone || null)
       }
     });
     if (existing.userId) {
       await tx.user.update({
         where: { id: existing.userId },
-        data: { displayName: `${values.firstName} ${values.lastName}`, phone: values.phone || null }
+        data: { displayName: `${values.firstName} ${values.lastName}`, ...(ownsPlayerContact(actor.id, existing.userId) ? { phone: values.phone || null } : {}) }
       });
     }
   });

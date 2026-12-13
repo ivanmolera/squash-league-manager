@@ -1,12 +1,12 @@
 import Link from "next/link";
-import { ArrowUpRight, Building2, ListOrdered, Trophy, UsersRound } from "lucide-react";
+import { ArrowUpRight, Building2, ImageOff, ListOrdered, Trophy, UsersRound } from "lucide-react";
 import { HomeTournamentCarousel, type HomeTournamentSlide } from "@/app/home-tournament-carousel";
 import { Navigation } from "@/app/navigation";
 import { ClubCrest } from "@/src/components/club-crest";
 import { CourtSearch } from "@/src/components/court-search";
-import { courtPhotos } from "@/src/lib/court-catalogue";
-import { getCurrentUser } from "@/src/lib/auth";
-import { activeClubWhere, activePlayerWhere, catalunyaCatalogueWhere } from "@/src/lib/entity-activity";
+import { CityDiscovery } from "@/src/components/city-discovery";
+import { availableCourtCount, courtPhotos } from "@/src/lib/court-catalogue";
+import { activePlayerWhere, catalunyaCatalogueWhere } from "@/src/lib/entity-activity";
 import { getFeatureSettings } from "@/src/lib/features";
 import { getDictionary } from "@/src/lib/i18n";
 import { prisma } from "@/src/lib/prisma";
@@ -71,29 +71,37 @@ function getHomeTournaments(now: Date) {
 
 export default async function Home() {
   const now = new Date();
-  const [user, { locale, t }, clubs, features, playerCount, clubCount, leagueCount, tournamentCount] = await Promise.all([
-    getCurrentUser(),
+  const [{ locale, t }, clubs, features, playerCount, leagueCount, tournamentCount] = await Promise.all([
     getDictionary(),
     prisma.club.findMany({
-      where: { AND: [activeClubWhere, { censusAvailableCourts: { gt: 0 } }] },
+      where: catalunyaCatalogueWhere,
       orderBy: [{ province: "asc" }, { name: "asc" }],
-      select: { id: true, name: true, logoUrl: true, city: true, courtPhotos: true, censusAvailableCourts: true },
-      take: 8
+      select: { id: true, name: true, logoUrl: true, city: true, courtPhotos: true, censusAvailableCourts: true }
     }),
     getFeatureSettings(),
     prisma.player.count({ where: activePlayerWhere }),
-    prisma.club.count({ where: catalunyaCatalogueWhere }),
     prisma.competition.count({ where: { type: { in: ["individual_league", "team_league"] } } }),
     prisma.competition.count({ where: { type: "tournament" } })
   ]);
   const homeTournaments = features.tournaments ? await getHomeTournaments(now) : [];
   const modules = [
     { title: t.players, count: playerCount, icon: UsersRound, href: "/admin/players" },
-    { title: t.clubs, count: clubCount, icon: Building2, href: "/admin/clubs" },
+    { title: t.clubs, count: clubs.length, icon: Building2, href: "/admin/clubs" },
     ...(features.leagues ? [{ title: t.leagues, count: leagueCount, icon: ListOrdered, href: "/admin/leagues" }] : []),
     ...(features.tournaments ? [{ title: t.tournaments, count: tournamentCount, icon: Trophy, href: "/manager/tournaments" }] : [])
   ];
   const slides = tournamentSlides({ tournaments: homeTournaments, locale, labels: t });
+  const courtCard = (club: typeof clubs[number]) => {
+    const photo = courtPhotos(club.courtPhotos)[0];
+    return <Link href={`/clubs/${club.id}`} className="home-court" key={club.id}>
+      <span className="home-court-photo">
+        {photo ? <img src={photo.url} alt={photo.alt} width="600" height="450" loading="lazy" />
+          : <span className="court-no-photo"><ImageOff aria-hidden="true" size={24} />{t.courtPhotoUnavailable}</span>}
+        <span className="court-count">{availableCourtCount(club.censusAvailableCourts!, t)}</span>
+      </span>
+      <h3>{club.name}</h3><span>{club.city}</span>
+    </Link>;
+  };
 
   return (
     <main className="app-shell squash-home">
@@ -102,18 +110,18 @@ export default async function Home() {
         <img className="court-hero-image" src="/courts/hero.webp" alt={t.squashCourts} width="1600" height="1200" fetchPriority="high" />
         <div className="court-hero-content">
           <p className="court-hero-brand">SQUASHFLOW<span>.</span></p>
-          <h1><span>{t.squashCourts}</span><br /><span>{t.playInCatalunya}<i>.</i></span></h1>
+          <h1><span>{t.findYourCourt}<i>.</i></span></h1>
           <CourtSearch t={t} />
-          <div className="court-popular-cities">{["Barcelona", "Badalona", "Terrassa", "Girona"].map((city) => <Link href={`/admin/clubs?q=${encodeURIComponent(city)}`} key={city}>{city}</Link>)}</div>
         </div>
       </section>
 
+      <CityDiscovery clubs={clubs} t={t} />
       <section className="home-court-section">
         <div className="home-section-heading"><h2>{t.courtsInCatalunya}</h2><Link href="/admin/clubs">{t.viewAllCourts}</Link></div>
-        <div className="home-courts">{clubs.filter((club) => courtPhotos(club.courtPhotos).length).slice(0, 4).map((club) => {
-          const photo = courtPhotos(club.courtPhotos)[0];
-          return <Link href={`/clubs/${club.id}`} className="home-court" key={club.id}><img src={photo.url} alt={photo.alt} width="600" height="400" loading="lazy" /><h3>{club.name}</h3><span>{club.city} · {club.censusAvailableCourts} {t.usableCourts}</span></Link>;
-        })}</div>
+        <div className="home-courts">{clubs.slice(0, 4).map(courtCard)}</div>
+        {clubs.length > 4 ? <details className="home-more-clubs"><summary>{t.allClubs} ({clubs.length})</summary>
+          <div className="home-courts">{clubs.slice(4).map(courtCard)}</div>
+        </details> : null}
       </section>
 
       <section className="module-grid" aria-label={t.publicAccess}>

@@ -6,6 +6,8 @@ import { SaveConfirmation } from "@/app/leagues/[id]/edit/save-confirmation";
 import { Navigation } from "@/app/navigation";
 import { getCurrentUser } from "@/src/lib/auth";
 import { activeClubWhere, isClubEffectivelyActive } from "@/src/lib/entity-activity";
+import { groupByFederation } from "@/src/lib/federation-groups";
+import { publicAccountName } from "@/src/lib/names";
 import { getDictionary } from "@/src/lib/i18n";
 import { prisma } from "@/src/lib/prisma";
 import { notFound } from "next/navigation";
@@ -24,6 +26,7 @@ type ActivityRow = {
   inheritedInactive: boolean;
   href: string | null;
   entityType: "player" | "club" | "federation" | null;
+  federation?: { id: string; name: string } | null;
 };
 
 export default async function EntityActivityPage({
@@ -32,7 +35,7 @@ export default async function EntityActivityPage({
   searchParams?: Promise<{ kind?: string; status?: string; q?: string; saved?: string }>;
 }) {
   const query = await searchParams;
-  const [currentUser, { t }] = await Promise.all([getCurrentUser(), getDictionary()]);
+  const [currentUser, { t, locale }] = await Promise.all([getCurrentUser(), getDictionary()]);
   const isAdmin = Boolean(currentUser?.roles.some((role) => role.role === "admin"));
   const isFederationManager = Boolean(currentUser?.roles.some((role) => role.role === "manager_fed"));
   if (!currentUser || (!isAdmin && !isFederationManager)) notFound();
@@ -51,30 +54,26 @@ export default async function EntityActivityPage({
         ...(status === "active" ? { active: true } : status === "inactive" ? { active: false } : {}),
         ...(search ? { OR: [
           { firstName: { contains: search, mode: "insensitive" } },
-          { lastName: { contains: search, mode: "insensitive" } },
-          { contactEmail: { contains: search, mode: "insensitive" } },
-          { user: { is: { email: { contains: search, mode: "insensitive" } } } }
+          { lastName: { contains: search, mode: "insensitive" } }
         ] } : {})
       },
-      include: { user: { select: { email: true, emailVerified: true } } },
+      select: { id: true, firstName: true, lastName: true, isSportsProfile: true, active: true },
       orderBy: [{ lastName: "asc" }, { firstName: "asc" }]
     }), prisma.user.findMany({
       where: {
         AND: [
           { OR: [{ player: { is: null } }, { player: { is: { mergedIntoPlayerId: { not: null } } } }] },
-          ...(search ? [{ OR: [
-            { displayName: { contains: search, mode: "insensitive" as const } },
-            { email: { contains: search, mode: "insensitive" as const } }
-          ] }] : [])
+          ...(search ? [{ displayName: { contains: search, mode: "insensitive" as const }, NOT: { displayName: { contains: "@" } } }] : [])
         ],
         ...(status === "active" ? { suspendedAt: null } : status === "inactive" ? { suspendedAt: { not: null } } : {}),
       },
-      orderBy: [{ displayName: "asc" }, { email: "asc" }]
+      select: { id: true, displayName: true, suspendedAt: true },
+      orderBy: [{ displayName: "asc" }, { id: "asc" }]
     })]);
     rows = [...players.map((player) => ({
       id: player.id,
       name: `${player.lastName}, ${player.firstName}`,
-      detail: [player.isSportsProfile ? t.player : t.responsibleOnlyType, player.user?.email ?? player.contactEmail].filter(Boolean).join(" · "),
+      detail: player.isSportsProfile ? t.player : t.responsibleOnlyType,
       active: player.active,
       effectiveActive: player.active,
       inheritedInactive: false,
@@ -82,8 +81,8 @@ export default async function EntityActivityPage({
       entityType: "player" as const
     })), ...accountOnlyUsers.map((account) => ({
       id: account.id,
-      name: account.displayName ?? account.email,
-      detail: `${t.accountWithoutProfile} · ${account.email}`,
+      name: publicAccountName(account),
+      detail: t.accountWithoutProfile,
       active: !account.suspendedAt,
       effectiveActive: !account.suspendedAt,
       inheritedInactive: false,
@@ -103,13 +102,14 @@ export default async function EntityActivityPage({
           ] }] : [])
         ]
       },
-      include: { federation: { select: { name: true, active: true } } },
+      include: { federation: { select: { id: true, name: true, active: true } } },
       orderBy: [{ name: "asc" }]
     });
     rows = clubs.map((club) => ({
       id: club.id,
       name: club.name,
-      detail: [club.city, club.federation?.name].filter(Boolean).join(" · ") || null,
+      federation: club.federation,
+      detail: club.city,
       active: club.active,
       effectiveActive: isClubEffectivelyActive(club),
       inheritedInactive: club.active && club.federation?.active === false,
@@ -144,6 +144,7 @@ export default async function EntityActivityPage({
     const params = new URLSearchParams({ kind: nextKind, status });
     return `/admin/visibility?${params}`;
   };
+  const groups = kind === "clubs" ? groupByFederation(rows, locale, t.noFederation) : [{ id: null, name: "", rows }];
 
   return (
     <main className="app-shell">
@@ -186,7 +187,9 @@ export default async function EntityActivityPage({
 
       <section aria-label={kind === "users" ? t.users : t[kind]} className="activity-list">
         {rows.length === 0 ? <p className="muted">{t.noEntities}</p> : null}
-        {rows.map((row) => (
+        {groups.map((group) => <div key={group.id ?? "ungrouped"} className="activity-group">
+          {kind === "clubs" ? <h2 className="activity-group-heading">{group.name} <span>({group.rows.length})</span></h2> : null}
+          {group.rows.map((row) => (
           <article className="activity-row" key={row.id}>
             <div className="activity-row-main">
               <strong>{row.href ? <Link href={row.href}>{row.name}</Link> : row.name}</strong>
@@ -209,7 +212,8 @@ export default async function EntityActivityPage({
               </button>
             </form> : null}
           </article>
-        ))}
+          ))}
+        </div>)}
       </section>
     </main>
   );

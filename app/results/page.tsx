@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { MatchResultForm } from "@/app/match-result-form";
 import { MatchProposalResultForm } from "@/app/match-proposal-result-form";
 import { Navigation } from "@/app/navigation";
+import { censusCourtFields, courtLabel } from "@/src/lib/court-catalogue";
 import { getCurrentUser } from "@/src/lib/auth";
 import { courtDateKey } from "@/src/lib/court-booking-time";
 import { getFeatureSettings } from "@/src/lib/features";
@@ -89,7 +90,7 @@ export default async function ResultsPage() {
         courtReservation: { status: "active", endsAt: { gt: now } }
       },
       include: {
-        club: { select: { name: true } },
+        club: { select: { name: true, censusCourts: { select: censusCourtFields } } },
         courtReservation: { select: { id: true, courtNumber: true, startsAt: true } },
         proposerPlayer: { select: { firstName: true, lastName: true } },
         acceptorPlayer: { select: { firstName: true, lastName: true } }
@@ -104,7 +105,7 @@ export default async function ResultsPage() {
         courtReservation: { status: "active", endsAt: { lte: now } }
       },
       include: {
-        club: { select: { name: true } },
+        club: { select: { name: true, censusCourts: { select: censusCourtFields } } },
         courtReservation: { select: { startsAt: true, courtNumber: true } },
         proposerPlayer: { select: { firstName: true, lastName: true } },
         acceptorPlayer: { select: { firstName: true, lastName: true } }
@@ -190,7 +191,7 @@ export default async function ResultsPage() {
                     <div>
                       <strong>{playerName(item.proposal.proposerPlayer)} · {playerName(item.proposal.acceptorPlayer)}</strong>
                       <p>{item.proposal.type === "competitive" ? t.competitiveMatch : t.friendlyMatch}</p>
-                      <p className="personal-results-venue">{t.venue}: <Link href={`/clubs/${item.proposal.clubId}#reservas`}>{item.proposal.club.name}</Link> · {t.court} {item.proposal.courtReservation.courtNumber}</p>
+                      <p className="personal-results-venue">{t.venue}: <Link href={`/clubs/${item.proposal.clubId}#reservas`}>{item.proposal.club.name}</Link> · {t.court} {courtLabel(item.proposal.courtReservation.courtNumber, item.proposal.club.censusCourts)}</p>
                       <Link href={`/bookings/${item.proposal.courtReservation.id}`}>{t.openBookingTicket}</Link>
                     </div>
                   </div>
@@ -227,7 +228,7 @@ export default async function ResultsPage() {
                       <div>
                         <strong>{playerName(proposal.proposerPlayer)} · {playerName(proposal.acceptorPlayer)}</strong>
                         <p>{proposal.type === "competitive" ? t.competitiveMatch : t.friendlyMatch}</p>
-                        <p className="personal-results-venue">{t.venue}: <Link href={`/clubs/${proposal.clubId}`}>{proposal.club.name}</Link> · {t.court} {proposal.courtReservation.courtNumber}</p>
+                        <p className="personal-results-venue">{t.venue}: <Link href={`/clubs/${proposal.clubId}`}>{proposal.club.name}</Link> · {t.court} {courtLabel(proposal.courtReservation.courtNumber, proposal.club.censusCourts)}</p>
                       </div>
                       <details className="agenda-result-entry">
                         <summary>{t.saveResult}</summary>

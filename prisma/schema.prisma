@@ -276,7 +276,7 @@ model Player {
   racketBrand           String?                   @map("racket_brand")
   profilePhotoUrl       String?                   @map("profile_photo_url")
   genericProfileVariant String                    @default("neutral") @map("generic_profile_variant")
-  showContactPublic     Boolean                   @default(true) @map("show_contact_public")
+  showContactPublic     Boolean                   @default(false) @map("show_contact_public")
   showPhysicalPublic    Boolean                   @default(true) @map("show_physical_public")
   receivesMatchCommunications Boolean             @default(false) @map("receives_match_communications")
   skillLevel            Decimal                   @default(2.50) @map("skill_level") @db.Decimal(3, 2)

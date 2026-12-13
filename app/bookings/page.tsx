@@ -4,7 +4,8 @@ import { ClubCrest } from "@/src/components/club-crest";
 import { getCurrentUser } from "@/src/lib/auth";
 import { bookingTicketStatus } from "@/src/lib/booking-ticket-status";
 import { COURT_BOOKING_TIME_ZONE, formatCourtBookingTime } from "@/src/lib/court-booking-time";
-import { activeClubWhere } from "@/src/lib/entity-activity";
+import { catalunyaCatalogueWhere } from "@/src/lib/entity-activity";
+import { availableCourtCount, censusCourtFields, courtLabel } from "@/src/lib/court-catalogue";
 import { requireFeature } from "@/src/lib/features";
 import { getDictionary } from "@/src/lib/i18n";
 import { prisma } from "@/src/lib/prisma";
@@ -16,7 +17,7 @@ export default async function BookingsPage() {
   const [user, clubs, { locale, t }] = await Promise.all([
     getCurrentUser(),
     prisma.club.findMany({
-      where: { ...activeClubWhere, managesCourtBookings: true, availableCourts: { gt: 0 } },
+      where: { ...catalunyaCatalogueWhere, managesCourtBookings: true, availableCourts: { gt: 0 } },
       select: { id: true, name: true, city: true, logoUrl: true, availableCourts: true },
       orderBy: [{ city: "asc" }, { name: "asc" }]
     }),
@@ -35,7 +36,7 @@ export default async function BookingsPage() {
       startsAt: true,
       endsAt: true,
       status: true,
-      club: { select: { name: true } },
+      club: { select: { name: true, censusCourts: { select: censusCourtFields } } },
       matchProposal: { select: { status: true } }
     },
     orderBy: { startsAt: "desc" }
@@ -66,7 +67,7 @@ export default async function BookingsPage() {
         const status = bookingTicketStatus(reservation, now);
         return (
           <article className="booking-reservation-row" key={reservation.id}>
-            <div className="booking-reservation-club"><strong>{reservation.club.name}</strong><span>{t.court} {reservation.courtNumber}</span></div>
+            <div className="booking-reservation-club"><strong>{reservation.club.name}</strong><span>{t.court} {courtLabel(reservation.courtNumber, reservation.club.censusCourts)}</span></div>
             <time dateTime={reservation.startsAt.toISOString()}>{dateFormatter.format(reservation.startsAt)}</time>
             <span className="booking-reservation-time">{formatCourtBookingTime(reservation.startsAt)} - {formatCourtBookingTime(reservation.endsAt)}</span>
             <span className={`booking-ticket-status is-${status}`}>{statusLabels[status]}</span>
@@ -99,7 +100,7 @@ export default async function BookingsPage() {
           {clubs.map((club) => (
             <Link className="booking-club-row" href={`/clubs/${club.id}#reservas`} key={club.id}>
               <ClubCrest clubName={club.name} logoUrl={club.logoUrl} size="small" />
-              <span><strong>{club.name}</strong><small>{club.city} · {club.availableCourts} {t.availableCourts.toLowerCase()}</small></span>
+              <span><strong>{club.name}</strong><small>{club.city} · {availableCourtCount(club.availableCourts, t)}</small></span>
               <span aria-hidden="true">›</span>
             </Link>
           ))}
