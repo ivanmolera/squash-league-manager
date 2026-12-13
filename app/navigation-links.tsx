@@ -38,7 +38,7 @@ const navigationIcons: Record<NavigationItem["section"], LucideIcon> = {
 
 function isCurrentSection(pathname: string, item: NavigationItem, profileHref?: string) {
   const { section } = item;
-  if (section === "profile") return pathname === item.href || pathname.startsWith(`${item.href}/`);
+  if (section === "profile") return pathname === item.href || pathname.startsWith(`${item.href}/`) || pathname === "/bookings" || pathname.startsWith("/bookings/") || pathname === "/results" || pathname.startsWith("/agenda");
   if (section === "players") return pathname.startsWith("/admin/players") || (pathname.startsWith("/players/") && !(profileHref && (pathname === profileHref || pathname.startsWith(`${profileHref}/`))));
   if (section === "clubs") return pathname.startsWith("/admin/clubs") || pathname.startsWith("/clubs/") || pathname.startsWith("/teams/");
   if (section === "bookings") return pathname.startsWith("/bookings");
