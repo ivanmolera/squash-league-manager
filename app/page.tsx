@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Building2, ImageOff, ListOrdered, Trophy, UsersRound } from "lucide-react";
+import { ImageOff } from "lucide-react";
 import { HomeTournamentCarousel, type HomeTournamentSlide } from "@/app/home-tournament-carousel";
 import { Navigation } from "@/app/navigation";
 import { ClubCrest } from "@/src/components/club-crest";
@@ -87,10 +87,9 @@ export default async function Home() {
   ]);
   const homeTournaments = features.tournaments ? await getHomeTournaments(now) : [];
   const modules = [
-    { title: t.players, count: playerCount, icon: UsersRound, href: "/admin/players" },
-    { title: t.clubs, count: clubs.length, icon: Building2, href: "/admin/clubs" },
-    ...(features.leagues ? [{ title: t.leagues, count: leagueCount, icon: ListOrdered, href: "/admin/leagues" }] : []),
-    ...(features.tournaments ? [{ title: t.tournaments, count: tournamentCount, icon: Trophy, href: "/manager/tournaments" }] : [])
+    { title: t.players, count: playerCount, icon: "players", href: "/admin/players" },
+    ...(features.leagues ? [{ title: t.leagues, count: leagueCount, icon: "leagues", href: "/admin/leagues" }] : []),
+    ...(features.tournaments ? [{ title: t.tournaments, count: tournamentCount, icon: "tournaments", href: "/manager/tournaments" }] : [])
   ];
   const slides = tournamentSlides({ tournaments: homeTournaments, locale, labels: t });
   const featuredClubs = features.court_bookings
@@ -136,12 +135,11 @@ export default async function Home() {
         </section>
       ) : null}
 
-      <section className="module-grid" aria-label={t.publicAccess}>
+      <section className="home-discovery-links" aria-label={t.publicAccess}>
         {modules.map((module) => {
-          const Icon = module.icon;
           return (
-            <Link className="module" href={module.href} key={module.href}>
-              <div className="module-top"><Icon aria-hidden="true" size={22} /><ArrowUpRight aria-hidden="true" size={18} /></div>
+            <Link className="home-discovery-link" href={module.href} key={module.href}>
+              <img src={`/discover/${module.icon}.svg`} alt="" width="80" height="80" />
               <strong>{module.count.toLocaleString(locale)}</strong>
               <span>{module.title}</span>
             </Link>

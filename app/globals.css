@@ -779,6 +779,20 @@ h1 {
   margin: 6px 0 0;
 }
 
+.home-discovery-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 16px;
+  margin: 24px 0;
+}
+.home-discovery-link { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; text-align: center; text-decoration: none; }
+.home-discovery-link img { width: 80px; height: 80px; filter: drop-shadow(0 2px 2px #14282033); transition: transform 160ms ease; }
+.home-discovery-link strong { font-size: 26px; line-height: 1.15; }
+.home-discovery-link span { font-size: 14px; color: var(--muted); }
+.home-discovery-link:hover img { transform: rotate(-5deg) translateY(-3px); }
+.home-discovery-link:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 4px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { .home-discovery-link img { transition: none; } }
+
 .module-grid {
   display: grid;
   gap: 12px;
