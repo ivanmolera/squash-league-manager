@@ -2,8 +2,11 @@ export type CourtPhoto = { url: string; alt: string; court?: string | null };
 
 export function courtPhotos(value: unknown): CourtPhoto[] {
   if (!Array.isArray(value)) return [];
-  return value.filter((photo): photo is CourtPhoto => Boolean(photo && typeof photo === "object" &&
+  const photos = value.filter((photo): photo is CourtPhoto => Boolean(photo && typeof photo === "object" &&
     typeof photo.url === "string" && /^\/courts\/[a-z0-9-]+\.webp$/.test(photo.url) && typeof photo.alt === "string"));
+  const preferred = photos.findIndex(photo => photo.url === "/courts/c06-f6b36baefbca56e9.webp");
+  if (preferred > 0) photos.unshift(...photos.splice(preferred, 1));
+  return photos;
 }
 
 export function matchesCourtSearch(club: { name: string; city: string | null; province: string | null }, query: string) {

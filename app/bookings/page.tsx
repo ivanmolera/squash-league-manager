@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Navigation } from "@/app/navigation";
+import { ProfileTabs } from "@/src/components/profile-tabs";
 import { ClubCrest } from "@/src/components/club-crest";
 import { getCurrentUser } from "@/src/lib/auth";
 import { bookingTicketStatus } from "@/src/lib/booking-ticket-status";
@@ -81,6 +82,7 @@ export default async function BookingsPage() {
   return (
     <main className="app-shell">
       <Navigation />
+      <ProfileTabs active="bookings" />
       <section className="page-heading"><h1>{t.courtBookings}</h1></section>
       <section className="booking-reservations" aria-labelledby="my-bookings-heading">
         <h2 id="my-bookings-heading">{t.myReservations}</h2>

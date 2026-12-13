@@ -319,6 +319,7 @@ export default async function ClubDetailPage({
             {selectedDayUserReservationCount >= 3 || query?.bookingNotice === "limit" ? <p className="warning-box">{t.activeCourtReservationWarning}</p> : null}
             {query?.bookingNotice === "overlap" ? <p className="warning-box">{t.courtBookingOverlapWarning}</p> : null}
             {query?.bookingNotice === "unavailable" ? <p className="warning-box" role="alert">{t.bookingSlotUnavailable}</p> : null}
+            {query?.bookingNotice === "bookingFailed" ? <p className="warning-box" role="alert">{t.bookingFailed}</p> : null}
             {query?.bookingNotice === "consecutive" ? <p className="warning-box" role="alert">{t.maxConsecutiveSlots}</p> : null}
             {query?.bookingNotice === "proposed" ? <p className="success-message" role="status">{t.proposalCreated}</p> : null}
             {query?.bookingNotice === "proposalFailed" ? <p className="warning-box" role="alert">{t.proposalFailed}</p> : null}

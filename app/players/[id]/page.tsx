@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { Navigation } from "@/app/navigation";
+import { ProfileTabs } from "@/src/components/profile-tabs";
 import { censusCourtFields, courtLabel } from "@/src/lib/court-catalogue";
 import { ClubCrest } from "@/src/components/club-crest";
 import { RankingCodeBadge } from "@/src/components/ranking-code-picker";
@@ -522,6 +523,7 @@ export default async function PlayerDetailPage({
     <main className="app-shell">
       <Navigation />
       {query?.saved === "1" ? <SaveConfirmation message={t.savedChanges} /> : null}
+      {isOwnProfile ? <ProfileTabs active="profile" /> : null}
       {query?.google_linked === "1" && isOwnProfile ? <SaveConfirmation message={t.googleLinked} /> : null}
       <section className="detail-header">
         <div>

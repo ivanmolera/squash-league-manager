@@ -63,7 +63,7 @@ export default async function ConfirmBooking({ params, searchParams }: {
         {!available ? <p className="warning-box" role="alert">{t.bookingSlotUnavailable}</p>
           : !user ? <Link className="primary-link" href={`/login?next=${encodeURIComponent(returnTo)}`}><LockKeyhole size={18} />{t.signIn}</Link>
           : !allowed ? <p className="warning-box">{!player ? t.createMyProfile : t.membersOnlyBookingWarning}</p>
-          : <form action={confirmCourtBookingAction}><input type="hidden" name="slots" value={slots} /><input type="hidden" name="clubId" value={id} /><input type="hidden" name="courtNumber" value={court} /><input type="hidden" name="startsAt" value={startsAt.toISOString()} /><button type="submit"><Check size={18} />{t.confirmBooking}</button></form>}
+          : <form action={confirmCourtBookingAction}><input type="hidden" name="slots" value={slots} /><input type="hidden" name="clubId" value={id} /><input type="hidden" name="courtNumber" value={court} /><input type="hidden" name="startsAt" value={startsAt.toISOString()} /><button className="primary-link" type="submit"><Check size={18} />{t.confirmBooking}</button></form>}
       </div>
     </div>
   </section></main>;

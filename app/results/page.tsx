@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { MatchResultForm } from "@/app/match-result-form";
 import { MatchProposalResultForm } from "@/app/match-proposal-result-form";
 import { Navigation } from "@/app/navigation";
+import { ProfileTabs } from "@/src/components/profile-tabs";
 import { censusCourtFields, courtLabel } from "@/src/lib/court-catalogue";
 import { getCurrentUser } from "@/src/lib/auth";
 import { courtDateKey } from "@/src/lib/court-booking-time";
@@ -159,6 +160,7 @@ export default async function ResultsPage() {
   return (
     <main className="app-shell">
       <Navigation />
+      <ProfileTabs active="results" />
       <section className="page-heading"><h1>{t.results}</h1></section>
       {!user ? <div className="agenda-sign-in"><p>{t.signInToSeeAgenda}</p><Link className="primary-link" href="/login">{t.signIn}</Link></div> : null}
       {user && !playerId ? <p className="muted">{t.noUpcomingMatches}</p> : null}
