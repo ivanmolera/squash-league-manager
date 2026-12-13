@@ -107,13 +107,7 @@ body {
 .city-tile > span { position: absolute; bottom: 10px; left: 8px; max-width: calc(100% - 16px); display: inline-flex; gap: 4px; align-items: center; padding: 3px 8px 3px 2px; color: white; background: #10251ce6; border-radius: 4px; font-size: 17px; font-weight: 850; line-height: 1.2; text-transform: uppercase; }
 .city-tile:focus-visible { outline: 3px solid var(--accent-strong); outline-offset: 3px; }
 .city-tile:hover > span { background: #124936; }
-.city-photo-credits { color: var(--muted); font-size: 12px; margin-top: 8px; }
-.city-photo-credits summary { width: fit-content; cursor: pointer; }
-.city-photo-credits ul { padding-inline-start: 18px; }
 .home-court-section { margin: 0 0 40px; }
-.home-more-clubs { margin-top: 16px; }
-.home-more-clubs summary { width: fit-content; padding: 6px 0; cursor: pointer; font-size: 14px; font-weight: 700; }
-.home-more-clubs[open] summary { margin-bottom: 12px; }
 .home-section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin: 0 0 20px; }
 .home-section-heading h2 { font-size: 24px; margin: 0; }
 .home-section-heading a { font-size: 14px; font-weight: 700; }
@@ -154,9 +148,9 @@ body {
 .court-count { position: absolute; bottom: 8px; left: 8px; max-width: calc(100% - 16px); background: white; color: #172b23; box-shadow: 0 1px 5px #172a2733; font-size: 12px; line-height: 1.3; font-weight: 700; padding: 5px 8px; border-radius: 4px; }
 .court-no-photo { height: 100%; display: grid; align-content: center; justify-items: center; gap: 8px; color: var(--muted); font-size: 12px; }
 .court-card-body { display: flex; flex: 1; flex-direction: column; padding: 16px; overflow-wrap: anywhere; }
-.court-card-title { display: flex; gap: 6px; align-items: flex-start; }
-.court-card h2 { font-size: 16px; line-height: 1.45; margin: 0 0 8px; flex: 1; }
-.court-card h2 a { text-decoration: none; }
+.court-card-title { display: flex; gap: 6px; align-items: center; margin-bottom: 8px; }
+.court-card h2 { font-size: 16px; line-height: 1.45; margin: 0; min-width: 0; flex: 1; }
+.court-card h2 a { display: inline-flex; align-items: center; gap: 8px; min-height: 30px; max-width: 100%; text-decoration: none; }
 .court-edit { padding: 3px; color: var(--muted); }
 .court-card-location, .court-card-status { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; margin: 5px 0; }
 .court-card-location svg, .court-card-status svg { flex: 0 0 auto; }
@@ -315,6 +309,15 @@ a:hover {
 }
 .footer-entities { width: 100%; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 20px 48px; padding: 18px 16px; margin-bottom: 6px; background: #f5f8f6; border-radius: 6px; }
 .footer-entities img { display: block; max-width: 100%; height: auto; object-fit: contain; }
+.footer-brand { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+.footer-brand a { text-underline-offset: 3px; }
+.photo-credits { max-width: 44rem; margin: 28px auto; }
+.photo-credits h1 { font-size: 2rem; }
+.photo-credits p, .photo-credits li span { color: var(--muted); }
+.photo-credits ul { list-style: none; padding: 0; }
+.photo-credits li { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
+.photo-credits li img { flex: none; object-fit: cover; border-radius: 4px; }
+.photo-credits li span { display: block; font-size: 0.875rem; }
 @media (max-width: 640px) {
   .footer-entities { gap: 16px 22px; }
   .footer-entities img:nth-child(1) { width: 170px; }

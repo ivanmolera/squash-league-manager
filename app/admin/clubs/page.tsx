@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Clock3, ImageOff, MapPin, Map, SlidersHorizontal, Pencil, Plus } from "lucide-react";
 import { ClubDirectoryMap } from "@/app/admin/clubs/club-directory-map";
 import { Navigation } from "@/app/navigation";
+import { ClubCrest } from "@/src/components/club-crest";
 import { CourtSearch } from "@/src/components/court-search";
 import { SaveConfirmation } from "@/app/leagues/[id]/edit/save-confirmation";
 import { getCurrentUser, isManagerFor } from "@/src/lib/auth";
@@ -95,7 +96,13 @@ export default async function ClubsPage({ searchParams }: {
                   <span className="court-count">{availableCourtCount(club.censusAvailableCourts ?? club.availableCourts, t)}</span>
                 </Link>
                 <div className="court-card-body">
-                  <div className="court-card-title"><h2><Link href={`/clubs/${club.id}?bookingDate=${date}`}>{club.name}</Link></h2>{isAdmin || isManagerFor(currentUser, club.managerUserId) ? <Link className="court-edit" title={t.edit} href={`/clubs/${club.id}/edit`}><Pencil size={16} /><span className="sr-only">{t.edit}</span></Link> : null}</div>
+                  <div className="court-card-title">
+                    <h2><Link href={`/clubs/${club.id}?bookingDate=${date}`}>
+                      {club.logoUrl ? <ClubCrest clubName={club.name} logoUrl={club.logoUrl} size="tiny" decorative /> : null}
+                      <span>{club.name}</span>
+                    </Link></h2>
+                    {isAdmin || isManagerFor(currentUser, club.managerUserId) ? <Link className="court-edit" title={t.edit} href={`/clubs/${club.id}/edit`}><Pencil size={16} /><span className="sr-only">{t.edit}</span></Link> : null}
+                  </div>
                   <p className="court-card-location"><MapPin size={15} />{club.city}</p>
                   {manager ? <p className="court-card-manager">{t.assignedManager}: {manager}</p> : null}
                   <div className="court-card-booking">

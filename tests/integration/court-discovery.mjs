@@ -13,7 +13,7 @@ const browser = await chromium.launch({ executablePath: process.env.CHROME_BINAR
 const nextDay = addDaysToCourtDateKey(courtDateKey(new Date()), 1);
 const reservationIds = [];
 const actors = [];
-let restoreManager;
+let restoreClub;
 async function actor() {
   const token = randomBytes(32).toString("base64url");
   const user = await prisma.user.create({ data: {
@@ -24,10 +24,10 @@ async function actor() {
   actors.push(user);
   return { user, token };
 }
-async function context(width, token) {
+async function context(width, token, language = "es") {
   const ctx = await browser.newContext({ viewport: { width, height: 900 }, locale: "es-ES" });
   const cookie = (name, value) => ({ name, value, url: app.href });
-  await ctx.addCookies([cookie("slm_cookies_accepted", "true"), cookie("slm_locale", "es"), ...(token ? [cookie("slm_session", token)] : [])]);
+  await ctx.addCookies([cookie("slm_cookies_accepted", "true"), cookie("slm_locale", language), ...(token ? [cookie("slm_session", token)] : [])]);
   return ctx;
 }
 try {
@@ -36,8 +36,8 @@ try {
   const publicClub = clubs.find(c => c.publicCourtAccess && c.city === "Terrassa");
   const restricted = clubs.find(c => !c.publicCourtAccess);
   assert.ok(publicClub && restricted);
-  restoreManager = { id: publicClub.id, managerPlayerId: publicClub.managerPlayerId };
-  await prisma.club.update({ where: { id: publicClub.id }, data: { managerPlayerId: proposer.user.player.id } });
+  restoreClub = { id: publicClub.id, data: { managerPlayerId: publicClub.managerPlayerId, logoUrl: publicClub.logoUrl } };
+  await prisma.club.update({ where: { id: publicClub.id }, data: { managerPlayerId: proposer.user.player.id, logoUrl: "/icon.svg" } });
   let publicProposal;
   for (const club of [publicClub, restricted]) {
     const number = Number(club.censusCourts.find(c => ["partial", "full"].includes(c.availability)).sourceId);
@@ -53,18 +53,39 @@ try {
     if (club === publicClub) publicProposal = reservation.matchProposal.id;
     reservationIds.push(reservation.id);
   }
-  for (const width of [1440, 620, 390]) {
-    const ctx = await context(width);
+  const selections = new Set();
+  for (const [width, language, creditsLabel] of [[1440, "es", "Créditos de las fotografías"], [620, "ca", "Crèdits de les fotografies"], [390, "en", "Photo credits"]]) {
+    const ctx = await context(width, undefined, language);
     const page = await ctx.newPage();
     await page.goto(app.href);
     assert.equal(await page.locator(".city-tile").count(), 5);
-    assert.equal(await page.locator(".home-court .court-count").count(), 37);
+    for (let load = 0; load < 2; load++) {
+      if (load) await page.reload();
+      const links = await page.locator(".home-court").evaluateAll(cards => cards.map(c => c.getAttribute("href")).sort());
+      assert.equal(new Set(links).size, 4);
+      assert.equal(await page.locator(".home-court .court-count").count(), 4);
+      assert.ok(links.every(link => clubs.some(c => link === `/clubs/${c.id}`)));
+      selections.add(links.join("|"));
+    }
+    assert.equal(await page.locator(".home-court-section details").count(), 0);
+    assert.equal(await page.locator(".home-section-heading a").getAttribute("href"), "/admin/clubs");
+    assert.equal(await page.locator(".discovery-totals dd").last().innerText(), "37");
     const tiles = page.locator(".city-tiles");
     await tiles.scrollIntoViewIfNeeded();
     await page.waitForFunction(() => [...document.querySelectorAll(".city-cover")].every(i => i.complete && i.naturalWidth > 0));
     if (process.env.QA_OUTPUT) await tiles.screenshot({ path: `${process.env.QA_OUTPUT}/discovery-${width}.png` });
     await page.locator(".footer-entities").scrollIntoViewIfNeeded();
     await page.waitForFunction(() => [...document.querySelectorAll(".footer-entities img")].length === 3 && [...document.querySelectorAll(".footer-entities img")].every(i => i.complete && i.naturalWidth > 0));
+    const credits = page.getByRole("link", { name: creditsLabel, exact: true });
+    assert.equal(await credits.count(), 1);
+    assert.equal(await page.locator(".footer-brand span + a").innerText(), creditsLabel);
+    await credits.click();
+    await page.waitForURL("**/photo-credits");
+    assert.equal(await page.locator("main h1").innerText(), creditsLabel);
+    assert.equal(await page.locator('.photo-credits li a[href^="https://commons.wikimedia.org/wiki/File:"]').count(), 5);
+    assert.equal(await page.locator('.photo-credits li a[href^="https://creativecommons.org/"]').count(), 5);
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.goBack();
     await page.locator('.city-tile[href$="Terrassa"]').click();
     await page.waitForURL("**/admin/clubs?city=Terrassa");
     await page.locator(".court-card").first().waitFor();
@@ -72,6 +93,12 @@ try {
     await page.goto(new URL(`/admin/clubs?city=Terrassa&date=${nextDay}&map=0`, app).href);
     await page.evaluate(() => document.fonts.ready);
     assert.equal(await page.locator(".court-card-manager").count(), 1);
+    const title = page.locator(`.court-card-title h2 a[href*="${publicClub.id}"]`);
+    assert.equal(await title.getByRole("img").count(), 0); // Adjacent to the linked name, the crest is decorative.
+    assert.equal(await title.locator("img").getAttribute("src"), "/icon.svg");
+    await title.locator("img").evaluate(img => img.decode());
+    const otherClub = clubs.find(c => c.city === "Terrassa" && c.id !== publicClub.id);
+    assert.equal(await page.locator(`.court-card-title h2 a[href*="${otherClub.id}"] img`).count(), otherClub.logoUrl ? 1 : 0);
     const checkAlignment = async () => {
       const positions = await page.locator(".court-card").evaluateAll(items => items.map(card => {
         const box = card.getBoundingClientRect();
@@ -96,6 +123,7 @@ try {
     assert.equal(await page.locator(".open-match-card").count(), 0);
     await ctx.close();
   }
+  assert.ok(selections.size > 1, "Featured court selection should vary across fresh page loads");
   const ctx = await context(1100, joiner.token);
   const page = await ctx.newPage();
   await page.goto(new URL("/open-matches?create=1", app).href);
@@ -138,10 +166,10 @@ try {
   const proposed = await prisma.courtReservation.findFirstOrThrow({ where: { userId: joiner.user.id, startsAt: courtLocalDateTimeToUtc(nextDay, 11, 45), matchProposal: { is: { type: "friendly" } } } });
   assert.equal(+proposed.endsAt, +courtSlotEnd(proposed.startsAt));
   await ctx.close();
-  console.log("Desktop, tablet, mobile: slot rows and card footers aligned; 45-minute filtering, booking, proposals, joining and QR confirmed.");
+  console.log("Desktop, tablet, mobile: four random courts per load, club crests, translated footer credits, aligned slots, 45-minute bookings and QR verified.");
 } finally {
   await browser.close();
-  if (restoreManager) await prisma.club.update({ where: { id: restoreManager.id }, data: { managerPlayerId: restoreManager.managerPlayerId } });
+  if (restoreClub) await prisma.club.update({ where: { id: restoreClub.id }, data: restoreClub.data });
   await prisma.courtReservation.deleteMany({ where: { OR: [{ id: { in: reservationIds } }, { userId: { in: actors.map(u => u.id) } }] } });
   await prisma.user.deleteMany({ where: { id: { in: actors.map(u => u.id) } } });
   await prisma.player.deleteMany({ where: { id: { in: actors.map(u => u.player.id) } } });

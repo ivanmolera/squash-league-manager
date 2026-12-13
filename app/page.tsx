@@ -10,6 +10,7 @@ import { activePlayerWhere, catalunyaCatalogueWhere } from "@/src/lib/entity-act
 import { getFeatureSettings } from "@/src/lib/features";
 import { getDictionary } from "@/src/lib/i18n";
 import { prisma } from "@/src/lib/prisma";
+import { shuffle } from "@/src/lib/schedule";
 
 export const dynamic = "force-dynamic";
 
@@ -91,6 +92,7 @@ export default async function Home() {
     ...(features.tournaments ? [{ title: t.tournaments, count: tournamentCount, icon: Trophy, href: "/manager/tournaments" }] : [])
   ];
   const slides = tournamentSlides({ tournaments: homeTournaments, locale, labels: t });
+  const featuredClubs = shuffle(clubs).slice(0, 4);
   const courtCard = (club: typeof clubs[number]) => {
     const photo = courtPhotos(club.courtPhotos)[0];
     return <Link href={`/clubs/${club.id}`} className="home-court" key={club.id}>
@@ -118,10 +120,7 @@ export default async function Home() {
       <CityDiscovery clubs={clubs} t={t} />
       <section className="home-court-section">
         <div className="home-section-heading"><h2>{t.courtsInCatalunya}</h2><Link href="/admin/clubs">{t.viewAllCourts}</Link></div>
-        <div className="home-courts">{clubs.slice(0, 4).map(courtCard)}</div>
-        {clubs.length > 4 ? <details className="home-more-clubs"><summary>{t.allClubs} ({clubs.length})</summary>
-          <div className="home-courts">{clubs.slice(4).map(courtCard)}</div>
-        </details> : null}
+        <div className="home-courts">{featuredClubs.map(courtCard)}</div>
       </section>
 
       <section className="module-grid" aria-label={t.publicAccess}>
