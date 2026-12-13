@@ -67,6 +67,12 @@ body {
   line-height: 1.5;
 }
 
+.court-date-strip { display: flex; gap: 10px; overflow-x: auto; padding: 8px 3px 16px; }
+.court-date-strip a { display: grid; justify-items: center; flex: 0 0 76px; padding: 10px 6px; border-radius: 8px; background: var(--surface); color: var(--foreground); text-decoration: none; border: 1px solid var(--line); }
+.court-date-strip strong { font-size: 24px; }
+.court-date-strip a[aria-current], .booking-duration-options a[aria-current] { background: var(--foreground); color: var(--background); }
+.court-date-strip a:focus-visible { outline: 3px solid var(--accent-strong); }
+.booking-duration-options { display: flex; gap: 12px; margin: 12px 0; }
 .court-home-hero {
   position: relative;
   min-height: 490px;

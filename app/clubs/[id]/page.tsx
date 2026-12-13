@@ -319,8 +319,20 @@ export default async function ClubDetailPage({
             {selectedDayUserReservationCount >= 3 || query?.bookingNotice === "limit" ? <p className="warning-box">{t.activeCourtReservationWarning}</p> : null}
             {query?.bookingNotice === "overlap" ? <p className="warning-box">{t.courtBookingOverlapWarning}</p> : null}
             {query?.bookingNotice === "unavailable" ? <p className="warning-box" role="alert">{t.bookingSlotUnavailable}</p> : null}
+            {query?.bookingNotice === "consecutive" ? <p className="warning-box" role="alert">{t.maxConsecutiveSlots}</p> : null}
             {query?.bookingNotice === "proposed" ? <p className="success-message" role="status">{t.proposalCreated}</p> : null}
             {query?.bookingNotice === "proposalFailed" ? <p className="warning-box" role="alert">{t.proposalFailed}</p> : null}
+            <div className="court-date-strip">
+              {Array.from({ length: 14 }, (_, offset) => addDays(bookingStart, offset)).filter(day => dateKey(day) >= dateKey(new Date())).map(day => {
+                const key = dateKey(day);
+                return <Link key={key} href={`/clubs/${club.id}?bookingDate=${key}#reservas`} aria-label={formatDay(day, locale)} aria-current={query?.bookingDate && key === selectedBookingDateKey ? "date" : undefined}>
+                  <span>{day.toLocaleDateString(locale, { weekday: "short", timeZone: "Europe/Madrid" })}</span>
+                  <strong>{day.toLocaleDateString(locale, { day: "numeric", timeZone: "Europe/Madrid" })}</strong>
+                  <small>{day.toLocaleDateString(locale, { month: "short", timeZone: "Europe/Madrid" })}</small>
+                </Link>;
+              })}
+            </div>
+            {query?.bookingDate ? <>
             <div className="court-booking-toolbar">
               {previousBookingDate ? (
                 <Link aria-label={t.previousDay} className="court-booking-arrow" href={`/clubs/${club.id}?bookingDate=${previousBookingDate}#reservas`}>‹</Link>
@@ -432,6 +444,7 @@ export default async function ClubDetailPage({
                 </tbody>
               </table>
             </div>
+            </> : null}
             {showMatchProposals ? (
               <section className="match-proposal-list">
                 <h3>{t.matchProposals}</h3>

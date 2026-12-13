@@ -3499,9 +3499,11 @@ export async function reserveCourtAction(formData: FormData) {
     startsAt: textValue(formData.get("startsAt"))
   });
   const startsAt = new Date(parsed.startsAt);
-  const endsAt = courtSlotEnd(startsAt);
+  const slots = z.coerce.number().int().min(1).max(2).parse(formData.get("slots") ?? 1);
+  const secondStart = courtSlotEnd(startsAt);
+  const endsAt = slots === 2 ? courtSlotEnd(secondStart) : secondStart;
 
-  if (!isBookableCourtSlot(startsAt)) {
+  if (!isBookableCourtSlot(startsAt) || (slots === 2 && !isBookableCourtSlot(secondStart))) {
     throw new Error("La franja seleccionada no se puede reservar.");
   }
 
@@ -3515,9 +3517,11 @@ export async function reserveCourtAction(formData: FormData) {
   }
 
   await assertCourtSlotAvailable({ clubId: club.id, startsAt, courtNumber: parsed.courtNumber });
+  if (slots === 2) await assertCourtSlotAvailable({ clubId: club.id, startsAt: secondStart, courtNumber: parsed.courtNumber });
   let player: Awaited<ReturnType<typeof assertCourtBookingAllowed>>;
   try {
     player = await assertCourtBookingAllowed({ currentUserId: currentUser.id, club, startsAt });
+    if (slots === 2) await assertCourtBookingAllowed({ currentUserId: currentUser.id, club, startsAt: secondStart });
   } catch (error) {
     if (error instanceof CourtBookingNotice) {
       redirect(courtBookingNoticeUrl(club.id, startsAt, error.notice));
@@ -3525,6 +3529,25 @@ export async function reserveCourtAction(formData: FormData) {
     throw error;
   }
 
+  const adjacentReservations = await prisma.courtReservation.findMany({
+    where: { userId: currentUser.id, status: "active", startsAt: { lt: new Date(endsAt.getTime() + 86400000) }, endsAt: { gt: new Date(startsAt.getTime() - 86400000) } },
+    select: { startsAt: true, endsAt: true }
+  });
+  let chainStart = startsAt.getTime(), chainEnd = endsAt.getTime();
+  for (let pass = 0; pass <= adjacentReservations.length; pass++) {
+    const previousStart = chainStart, previousEnd = chainEnd;
+    for (const reservation of adjacentReservations) {
+      if (reservation.startsAt.getTime() <= chainEnd && reservation.endsAt.getTime() >= chainStart) {
+        chainStart = Math.min(chainStart, reservation.startsAt.getTime());
+        chainEnd = Math.max(chainEnd, reservation.endsAt.getTime());
+      }
+    }
+    if (chainStart === previousStart && chainEnd === previousEnd) break;
+  }
+  const consecutiveMinutes = (chainEnd - chainStart) / 60_000;
+  if (consecutiveMinutes > 90) {
+    redirect(`/clubs/${club.id}?bookingDate=${courtDateKey(startsAt)}&bookingNotice=consecutive#reservas`);
+  }
   const reservation = await prisma.courtReservation.create({
     data: {
       clubId: club.id,
