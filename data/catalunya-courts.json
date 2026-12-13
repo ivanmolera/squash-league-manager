@@ -231,9 +231,9 @@
     "restricted": false,
     "photos": [
       {
-        "url": "/courts/c05-c982747e5fe875be.webp",
-        "alt": "DiR Rocafort · Zona d’escalfament de la pista 6",
-        "court": "6"
+        "url": "/courts/c05-908525338cb6e336.webp",
+        "alt": "DiR Rocafort · Paret de la zona del boast",
+        "court": null
       }
     ],
     "courts": [
@@ -330,19 +330,19 @@
         "court": "2"
       },
       {
-        "url": "/courts/c07-14e4a295c4371489.webp",
-        "alt": "Club Natació Sant Andreu · Vista general · pista 1",
-        "court": "1"
-      },
-      {
-        "url": "/courts/c07-2de4b2f0b89e90d7.webp",
-        "alt": "Club Natació Sant Andreu · Vista inversa · pista 1",
-        "court": "1"
-      },
-      {
         "url": "/courts/c07-e3c5b12d92a94a0a.webp",
         "alt": "Club Natació Sant Andreu · Vista general · pista 3",
         "court": "3"
+      },
+      {
+        "url": "/courts/c07-c6c1b1ce732646a7.webp",
+        "alt": "Club Natació Sant Andreu · Vista inversa · pista 3",
+        "court": "3"
+      },
+      {
+        "url": "/courts/c07-d454eeb06828753e.webp",
+        "alt": "Club Natació Sant Andreu · Vista general · pista 4",
+        "court": "4"
       }
     ],
     "courts": [

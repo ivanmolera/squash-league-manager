@@ -15,7 +15,9 @@ const catalogue = [];
 for (const club of clubs) {
   const photoScore = (photo) => (/vista general|vista.*pista|pistes.*dalt|dues pistes|^pista$/i.test(photo.caption) ? 5 : 0)
     + (photo.court ? 1 : 0) - (/detall|passad|entrada|manteniment|parquet|humitat|piscina/i.test(photo.caption) ? 4 : 0);
-  const publicPhotos = club.availableCount > 0 ? (photos[club.id] ?? []).filter((photo) => photo.public).sort((a, b) => photoScore(b) - photoScore(a)) : [];
+  const publicPhotos = club.availableCount > 0 ? (photos[club.id] ?? []).filter((photo) => photo.public &&
+    (!photo.court || club.courts.some((court) => court.id === photo.court && ["full", "partial"].includes(court.availability))))
+    .sort((a, b) => photoScore(b) - photoScore(a)) : [];
   const selected = [];
   for (const photo of [publicPhotos[0], ...publicPhotos.filter((photo) => /vista general|^pista$|vista inversa/i.test(photo.caption))]) {
     if (photo && !selected.some((item) => item.id === photo.id)) selected.push(photo);

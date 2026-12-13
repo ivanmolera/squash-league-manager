@@ -41,4 +41,7 @@ test("the census contains 39 usable facilities and 85 courts without private pho
   assert.equal(privateCourt.latitude, null);
   assert.deepEqual(privateCourt.photos, []);
   assert.equal(privateCourt.restricted, true);
+  for (const club of catalogue) for (const photo of club.photos) {
+    if (photo.court) assert.ok(club.courts.some((court) => court.id === photo.court && ["full", "partial"].includes(court.availability)), photo.url);
+  }
 });
