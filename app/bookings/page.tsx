@@ -83,9 +83,8 @@ export default async function BookingsPage() {
     <main className="app-shell">
       <Navigation />
       <ProfileTabs active="bookings" />
-      <section className="page-heading"><h1>{t.courtBookings}</h1></section>
+      <section className="page-heading"><h1 id="my-bookings-heading">{t.myReservations}</h1></section>
       <section className="booking-reservations" aria-labelledby="my-bookings-heading">
-        <h2 id="my-bookings-heading">{t.myReservations}</h2>
         {user ? (
           <>
             <h3>{t.upcomingReservations}</h3>
