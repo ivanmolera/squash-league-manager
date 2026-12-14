@@ -109,7 +109,7 @@ body {
 .discovery-totals img { grid-area: icon; align-self: center; filter: drop-shadow(0 2px 2px #14282033); transition: transform 160ms ease; }
 .discovery-totals span { grid-area: label; font-size: 13px; color: var(--muted); }
 .city-discovery h2 { font-size: 24px; margin: 0 0 14px; }
-.city-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap: 12px; }
+.city-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 .city-tile { position: relative; display: block; min-width: 0; aspect-ratio: 2 / 1; overflow: hidden; border-radius: 8px; background: #244337; }
 .city-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
 .city-tile > span { position: absolute; bottom: 10px; left: 8px; max-width: calc(100% - 16px); display: inline-flex; gap: 4px; align-items: center; padding: 3px 8px 3px 2px; color: white; background: #10251ce6; border-radius: 4px; font-size: 17px; font-weight: 850; line-height: 1.2; text-transform: uppercase; }
